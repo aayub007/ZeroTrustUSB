@@ -1,12 +1,18 @@
 #include <Arduino.h>
 
+const int SWITCH_PIN = 2;
+
 void setup() {
-    Serial.begin(115200);
-    delay(1000);
-    Serial.println("ZeroTrustUSB ESP32-S3 started");
+  Serial.begin(115200);
+  pinMode(SWITCH_PIN, INPUT_PULLUP);
 }
 
 void loop() {
-    Serial.println("System status: READY");
-    delay(1000);
+  if (digitalRead(SWITCH_PIN) == LOW) {
+    Serial.println("PRESSED");
+  } else {
+    Serial.println("RELEASED");
+  }
+
+  delay(200);
 }

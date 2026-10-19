@@ -1,0 +1,224 @@
+{
+  "method": "All 27 overlap locations reviewed against intended bosses; measured overlap volumes checked against pi*(shank_radius^2-pilot_radius^2)*engagement_length.",
+  "count": 27,
+  "passed": true,
+  "checks": [
+    {
+      "name": "ASSUMED_M3_Lid_Shafts_1",
+      "shank_diameter_mm": 3,
+      "pilot_diameter_mm": 2.5,
+      "engagement_mm": 11,
+      "expected_annulus_volume_mm3": 23.758294442772808,
+      "measured_interference_mm3": 23.75829444277175
+    },
+    {
+      "name": "ASSUMED_M3_Lid_Shafts_2",
+      "shank_diameter_mm": 3,
+      "pilot_diameter_mm": 2.5,
+      "engagement_mm": 11,
+      "expected_annulus_volume_mm3": 23.758294442772808,
+      "measured_interference_mm3": 23.758294442770293
+    },
+    {
+      "name": "ASSUMED_M3_Lid_Shafts_3",
+      "shank_diameter_mm": 3,
+      "pilot_diameter_mm": 2.5,
+      "engagement_mm": 11,
+      "expected_annulus_volume_mm3": 23.758294442772808,
+      "measured_interference_mm3": 23.758294442771792
+    },
+    {
+      "name": "ASSUMED_M3_Lid_Shafts_4",
+      "shank_diameter_mm": 3,
+      "pilot_diameter_mm": 2.5,
+      "engagement_mm": 11,
+      "expected_annulus_volume_mm3": 23.758294442772808,
+      "measured_interference_mm3": 23.758294442770293
+    },
+    {
+      "name": "ASSUMED_M3_PCB_Shafts_1",
+      "shank_diameter_mm": 3,
+      "pilot_diameter_mm": 2.5,
+      "engagement_mm": 6.4,
+      "expected_annulus_volume_mm3": 13.82300767579509,
+      "measured_interference_mm3": 13.823007675794454
+    },
+    {
+      "name": "ASSUMED_M3_PCB_Shafts_2",
+      "shank_diameter_mm": 3,
+      "pilot_diameter_mm": 2.5,
+      "engagement_mm": 6.4,
+      "expected_annulus_volume_mm3": 13.82300767579509,
+      "measured_interference_mm3": 13.823007675793635
+    },
+    {
+      "name": "ASSUMED_M3_PCB_Shafts_1 (1)",
+      "shank_diameter_mm": 3,
+      "pilot_diameter_mm": 2.5,
+      "engagement_mm": 6.4,
+      "expected_annulus_volume_mm3": 13.82300767579509,
+      "measured_interference_mm3": 13.82300767579444
+    },
+    {
+      "name": "ASSUMED_M3_PCB_Shafts_2 (1)",
+      "shank_diameter_mm": 3,
+      "pilot_diameter_mm": 2.5,
+      "engagement_mm": 6.4,
+      "expected_annulus_volume_mm3": 13.82300767579509,
+      "measured_interference_mm3": 13.823007675793635
+    },
+    {
+      "name": "ASSUMED_M2_Shaft_Host_1",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4.43,
+      "expected_annulus_volume_mm3": 5.010211963945,
+      "measured_interference_mm3": 5.010211963944671
+    },
+    {
+      "name": "ASSUMED_M2_Shaft_Host_2",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4.43,
+      "expected_annulus_volume_mm3": 5.010211963945,
+      "measured_interference_mm3": 5.010211963944671
+    },
+    {
+      "name": "ASSUMED_M2_Shaft_TPS2116_1",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4.984,
+      "expected_annulus_volume_mm3": 5.6367712027769485,
+      "measured_interference_mm3": 5.636771202777582
+    },
+    {
+      "name": "ASSUMED_M2_Shaft_TPS2116_2",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4.984,
+      "expected_annulus_volume_mm3": 5.6367712027769485,
+      "measured_interference_mm3": 5.636771202777582
+    },
+    {
+      "name": "ASSUMED_M2_Shaft_PAM8302_1",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4.4,
+      "expected_annulus_volume_mm3": 4.976282763286231,
+      "measured_interference_mm3": 4.976282763286786
+    },
+    {
+      "name": "ASSUMED_M2_Shaft_PAM8302_2",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4.4,
+      "expected_annulus_volume_mm3": 4.976282763286231,
+      "measured_interference_mm3": 4.976282763286786
+    },
+    {
+      "name": "ASSUMED_M2_Shaft_TS3_24_1",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4.4,
+      "expected_annulus_volume_mm3": 4.976282763286231,
+      "measured_interference_mm3": 4.976282763286023
+    },
+    {
+      "name": "ASSUMED_M2_Shaft_TS3_24_2",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4.4,
+      "expected_annulus_volume_mm3": 4.976282763286231,
+      "measured_interference_mm3": 4.976282763286023
+    },
+    {
+      "name": "ASSUMED_M2_Shaft_TS3_25_1",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4.4,
+      "expected_annulus_volume_mm3": 4.976282763286231,
+      "measured_interference_mm3": 4.976282763285994
+    },
+    {
+      "name": "ASSUMED_M2_Shaft_TS3_25_2",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4.4,
+      "expected_annulus_volume_mm3": 4.976282763286231,
+      "measured_interference_mm3": 4.976282763285994
+    },
+    {
+      "name": "ASSUMED_M2_5_Display_Shaft_1",
+      "shank_diameter_mm": 2.5,
+      "pilot_diameter_mm": 2.1,
+      "engagement_mm": 3.4,
+      "expected_annulus_volume_mm3": 4.9134509102144355,
+      "measured_interference_mm3": 4.913450910214227
+    },
+    {
+      "name": "ASSUMED_M2_5_Display_Shaft_2",
+      "shank_diameter_mm": 2.5,
+      "pilot_diameter_mm": 2.1,
+      "engagement_mm": 3.4,
+      "expected_annulus_volume_mm3": 4.9134509102144355,
+      "measured_interference_mm3": 4.913450910214227
+    },
+    {
+      "name": "ASSUMED_M2_5_Display_Shaft_3",
+      "shank_diameter_mm": 2.5,
+      "pilot_diameter_mm": 2.1,
+      "engagement_mm": 3.4,
+      "expected_annulus_volume_mm3": 4.9134509102144355,
+      "measured_interference_mm3": 4.91345091021413
+    },
+    {
+      "name": "ASSUMED_M2_5_Display_Shaft_4",
+      "shank_diameter_mm": 2.5,
+      "pilot_diameter_mm": 2.1,
+      "engagement_mm": 3.4,
+      "expected_annulus_volume_mm3": 4.9134509102144355,
+      "measured_interference_mm3": 4.91345091021413
+    },
+    {
+      "name": "ASSUMED_M2_LED_Retainer_Shaft_1",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4,
+      "expected_annulus_volume_mm3": 4.5238934211693005,
+      "measured_interference_mm3": 4.523893421169803
+    },
+    {
+      "name": "ASSUMED_M2_LED_Retainer_Shaft_2",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4,
+      "expected_annulus_volume_mm3": 4.5238934211693005,
+      "measured_interference_mm3": 4.523893421168995
+    },
+    {
+      "name": "ASSUMED_M2_LED_Retainer_Shaft_3",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4,
+      "expected_annulus_volume_mm3": 4.5238934211693005,
+      "measured_interference_mm3": 4.523893421168995
+    },
+    {
+      "name": "ASSUMED_NYLON_M2_RFID_Shaft_Left",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4,
+      "expected_annulus_volume_mm3": 4.5238934211693005,
+      "measured_interference_mm3": 4.523893421169812
+    },
+    {
+      "name": "ASSUMED_NYLON_M2_RFID_Shaft_Right",
+      "shank_diameter_mm": 2,
+      "pilot_diameter_mm": 1.6,
+      "engagement_mm": 4,
+      "expected_annulus_volume_mm3": 4.5238934211693005,
+      "measured_interference_mm3": 4.523893421169812
+    }
+  ],
+  "limitation": "Simplified nominal screws and pilots, not actual threads, tapping strength or purchased hardware fit."
+}

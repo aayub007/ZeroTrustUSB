@@ -1,0 +1,85 @@
+{
+  "groups": [
+    {
+      "name": "Custom_PCB_and_Actual_ESP32_PROVISIONAL",
+      "children": [
+        "PROVISIONAL_CustomPCB_Outline_Thickness_ASSUMED",
+        "PLACEHOLDER_Actual_ESP32_Clone_UNVERIFIED"
+      ]
+    },
+    {
+      "name": "Display_Assembly_SOURCE_BASED",
+      "children": [
+        "CAD_2050_Resistive_PCB_Simplified_Thickness_ASSUMED",
+        "DRAWING_2050_LCD_OuterEnvelope_REVISION_PENDING"
+      ]
+    },
+    {
+      "name": "RFID_Assembly_UNVERIFIED",
+      "children": [
+        "PLACEHOLDER_HiLetgo_RC522_B07VLDSYRW_UNVERIFIED",
+        "PROVISIONAL_RFID_Removable_End_Retainer"
+      ]
+    },
+    {
+      "name": "RGB_Assembly_UNVERIFIED",
+      "children": [
+        "PLACEHOLDER_RGB_Ring_ASSUMED_OD50_ID35",
+        "RGB_Diffuser_PROVISIONAL",
+        "PROVISIONAL_RGB_Removable_Retainer",
+        "PROVISIONAL_RGB_Foam_Gasket_ASSUMED"
+      ]
+    },
+    {
+      "name": "USB_Data_Assembly",
+      "children": [
+        "MFR_5858_MAX3421E_STEP",
+        "CAD_5871_TS3USB30_Simplified_PopulatedEnvelope",
+        "PLACEHOLDER_USB_Panel_Assembly_UNIDENTIFIED"
+      ]
+    },
+    {
+      "name": "Power_Assembly",
+      "children": [
+        "MFR_3729_TPS2116_STEP",
+        "MFR_4999_CurrentLimit5_v101_STEP",
+        "PLACEHOLDER_INA219_Breakout_UNIDENTIFIED"
+      ]
+    },
+    {
+      "name": "VEML_Light_Detection_UNVERIFIED",
+      "children": [
+        "PLACEHOLDER_VEML7700_Breakout_UNIDENTIFIED"
+      ]
+    },
+    {
+      "name": "Amplifier_and_Speaker_Assembly",
+      "children": [
+        "MFR_2130_PAM8302_STEP",
+        "PLACEHOLDER_Speaker_UNIDENTIFIED"
+      ]
+    },
+    {
+      "name": "Insertion_Microswitch_Assembly_PROVISIONAL",
+      "children": [
+        "PLACEHOLDER_Omron_D2F_SUFFIX_UNKNOWN",
+        "PROVISIONAL_Insertion_Microswitch_Adjustable_Clamp"
+      ]
+    },
+    {
+      "name": "Mounting_Hardware_PROVISIONAL",
+      "children": [
+        "Mounting_Hardware_ASSUMED",
+        "Lid_Module_Hardware_ASSUMED"
+      ]
+    },
+    {
+      "name": "Hidden_References_and_Cable_Clearances",
+      "children": [
+        "Wiring_And_ScrewAccess_PROVISIONAL",
+        "PROVISIONAL_EnclosureEnvelope_NO_FINAL_CUTOUTS"
+      ]
+    }
+  ],
+  "manufacturer_positions_preserved": true
+}

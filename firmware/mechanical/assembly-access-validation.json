@@ -1,0 +1,110 @@
+{
+  "assumed_driver_checks": [
+    {
+      "fastener": "ASSUMED_M3_PCB_Shafts_1",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.4,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M3_PCB_Shafts_2",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.4,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M3_PCB_Shafts_1 (1)",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.4,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M3_PCB_Shafts_2 (1)",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.4,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M2_Shaft_Host_1",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.93,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M2_Shaft_Host_2",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.93,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M2_Shaft_TPS2116_1",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 69.48400000000001,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M2_Shaft_TPS2116_2",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 69.48400000000001,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M2_Shaft_PAM8302_1",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.9,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M2_Shaft_PAM8302_2",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.9,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M2_Shaft_TS3_24_1",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.9,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M2_Shaft_TS3_24_2",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.9,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M2_Shaft_TS3_25_1",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.9,
+      "intersections": []
+    },
+    {
+      "fastener": "ASSUMED_M2_Shaft_TS3_25_2",
+      "assumed_driver_shaft_diameter_mm": 3,
+      "reach_to_open_rim_mm": 68.9,
+      "intersections": []
+    }
+  ],
+  "vertical_lid_removal_checks": [
+    {
+      "lift_mm": 0.2,
+      "intersections": []
+    },
+    {
+      "lift_mm": 1,
+      "intersections": []
+    },
+    {
+      "lift_mm": 5,
+      "intersections": []
+    },
+    {
+      "lift_mm": 12,
+      "intersections": []
+    }
+  ],
+  "limitations": [
+    "Driver tested as a 3 mm shaft only; actual tip and handle, insertion sequence and switch actuation remain unverified.",
+    "Rigid geometric lid lifts do not simulate flexible wires; disconnectable harness loop is reserved separately."
+  ]
+}

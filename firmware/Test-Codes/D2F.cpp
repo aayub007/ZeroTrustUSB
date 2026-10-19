@@ -1,3 +1,4 @@
+// ZeroTrustUSB: developed with ChatGPT assistance. Existing source credits and licenses remain applicable.
 const int SWITCH_PIN = 2;
 
 void setup() {

@@ -1,0 +1,1427 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v47",
+  "id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "history_enabled": true,
+  "case_size_mm": [
+    250.0,
+    210.0,
+    85.0
+  ],
+  "parameters": 172,
+  "physical_body_count": 221,
+  "native_extrusions": 272,
+  "timeline_messages": [],
+  "bounds": [
+    {
+      "name": "Enclosure_Base_PROVISIONAL",
+      "min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_mm": [
+        250.0,
+        210.0,
+        82.0
+      ]
+    },
+    {
+      "name": "Removable_Lid_PROVISIONAL",
+      "min_mm": [
+        0.0,
+        0.0,
+        60.0
+      ],
+      "max_mm": [
+        250.0,
+        210.0,
+        85.0
+      ]
+    },
+    {
+      "name": "PROVISIONAL_CustomPCB_Outline_Thickness_ASSUMED",
+      "min_mm": [
+        15.0,
+        17.0,
+        10.0
+      ],
+      "max_mm": [
+        175.0,
+        117.0,
+        11.600000000000001
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_Actual_ESP32_Clone_UNVERIFIED",
+      "min_mm": [
+        15.0,
+        30.0,
+        13.600000000000001
+      ],
+      "max_mm": [
+        85.0,
+        60.0,
+        31.6
+      ]
+    },
+    {
+      "name": "CAD_2050_Resistive_PCB_Simplified_Thickness_ASSUMED",
+      "min_mm": [
+        20.0,
+        20.0,
+        77.1
+      ],
+      "max_mm": [
+        116.52,
+        86.04,
+        78.69999999999999
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_HiLetgo_RC522_B07VLDSYRW_UNVERIFIED",
+      "min_mm": [
+        182.0,
+        72.5,
+        71.0
+      ],
+      "max_mm": [
+        242.0,
+        112.5,
+        81.0
+      ]
+    },
+    {
+      "name": "PROVISIONAL_RFID_Removable_End_Retainer",
+      "min_mm": [
+        172.0,
+        112.8,
+        70.0
+      ],
+      "max_mm": [
+        246.0,
+        118.79999999999998,
+        72.0
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_RGB_Ring_ASSUMED_OD50_ID35",
+      "min_mm": [
+        125.0,
+        25.0,
+        73.0
+      ],
+      "max_mm": [
+        175.0,
+        75.0,
+        81.0
+      ]
+    },
+    {
+      "name": "RGB_Diffuser_PROVISIONAL",
+      "min_mm": [
+        125.0,
+        25.0,
+        82.0
+      ],
+      "max_mm": [
+        175.0,
+        75.0,
+        84.99999999999999
+      ]
+    },
+    {
+      "name": "PROVISIONAL_RGB_Removable_Retainer",
+      "min_mm": [
+        118.0,
+        16.000000000000014,
+        71.0
+      ],
+      "max_mm": [
+        184.0,
+        83.99999999999999,
+        73.0
+      ]
+    },
+    {
+      "name": "PROVISIONAL_RGB_Foam_Gasket_ASSUMED",
+      "min_mm": [
+        125.0,
+        25.0,
+        81.0
+      ],
+      "max_mm": [
+        175.0,
+        75.0,
+        82.0
+      ]
+    },
+    {
+      "name": "MFR_5858_MAX3421E_STEP",
+      "min_mm": [
+        3.000001019302998,
+        138.0,
+        10.0
+      ],
+      "max_mm": [
+        54.21374,
+        160.86,
+        18.499999999999993
+      ]
+    },
+    {
+      "name": "CAD_5871_TS3USB30_Simplified_PopulatedEnvelope",
+      "min_mm": [
+        3.0000000000000004,
+        174.00000000000003,
+        10.0
+      ],
+      "max_mm": [
+        25.860000000000003,
+        194.32000000000002,
+        14.900000000000002
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_USB_Panel_Assembly_UNIDENTIFIED",
+      "min_mm": [
+        65.0,
+        187.0,
+        10.0
+      ],
+      "max_mm": [
+        90.0,
+        207.0,
+        25.0
+      ]
+    },
+    {
+      "name": "MFR_3729_TPS2116_STEP",
+      "min_mm": [
+        206.6,
+        193.305,
+        10.0
+      ],
+      "max_mm": [
+        232.0,
+        207.0,
+        14.275999999999993
+      ]
+    },
+    {
+      "name": "MFR_4999_CurrentLimit5_v101_STEP",
+      "min_mm": [
+        215.99999917964516,
+        12.000000057220001,
+        8.000000874597312
+      ],
+      "max_mm": [
+        241.7799844603927,
+        54.92600112915,
+        26.610200054819103
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_INA219_Breakout_UNIDENTIFIED",
+      "min_mm": [
+        200.0,
+        150.0,
+        10.0
+      ],
+      "max_mm": [
+        230.0,
+        175.0,
+        25.0
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_VEML7700_Breakout_UNIDENTIFIED",
+      "min_mm": [
+        185.0,
+        120.0,
+        10.0
+      ],
+      "max_mm": [
+        215.0,
+        140.0,
+        22.0
+      ]
+    },
+    {
+      "name": "MFR_2130_PAM8302_STEP",
+      "min_mm": [
+        170.0,
+        165.0,
+        10.0
+      ],
+      "max_mm": [
+        194.13,
+        180.24,
+        13.100000000000001
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_Speaker_UNIDENTIFIED",
+      "min_mm": [
+        115.0,
+        135.0,
+        8.0
+      ],
+      "max_mm": [
+        165.0,
+        185.0,
+        33.0
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_Omron_D2F_SUFFIX_UNKNOWN",
+      "min_mm": [
+        65.0,
+        146.53000000000003,
+        12.000000000000002
+      ],
+      "max_mm": [
+        77.8,
+        152.33000000000004,
+        22.0
+      ]
+    },
+    {
+      "name": "PROVISIONAL_Insertion_Microswitch_Adjustable_Clamp",
+      "min_mm": [
+        59.5,
+        144.53000000000003,
+        10.0
+      ],
+      "max_mm": [
+        83.5,
+        156.53000000000003,
+        24.400000000000006
+      ]
+    }
+  ],
+  "exact_solid_interferences": [
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M3_Lid_Shafts_1",
+      "volume_mm3": 23.75829444277175,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        5.5,
+        5.5,
+        71.0
+      ],
+      "max_mm": [
+        8.5,
+        8.5,
+        82.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M3_Lid_Shafts_2",
+      "volume_mm3": 23.758294442770293,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        241.50000000000003,
+        5.500000000000015,
+        71.0
+      ],
+      "max_mm": [
+        244.5,
+        8.499999999999986,
+        82.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M3_Lid_Shafts_3",
+      "volume_mm3": 23.758294442771792,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        5.5,
+        201.50000000000003,
+        71.0
+      ],
+      "max_mm": [
+        8.5,
+        204.5,
+        82.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M3_Lid_Shafts_4",
+      "volume_mm3": 23.758294442770293,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        241.50000000000003,
+        201.50000000000003,
+        71.0
+      ],
+      "max_mm": [
+        244.5,
+        204.5,
+        82.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M3_PCB_Shafts_1",
+      "volume_mm3": 13.823007675794454,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        18.5,
+        20.500000000000004,
+        3.600000000000001
+      ],
+      "max_mm": [
+        21.5,
+        23.5,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M3_PCB_Shafts_2",
+      "volume_mm3": 13.823007675793635,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        168.5,
+        20.500000000000014,
+        3.600000000000001
+      ],
+      "max_mm": [
+        171.5,
+        23.499999999999986,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M3_PCB_Shafts_1 (1)",
+      "volume_mm3": 13.82300767579444,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        18.5,
+        110.49999999999999,
+        3.600000000000001
+      ],
+      "max_mm": [
+        21.5,
+        113.5,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M3_PCB_Shafts_2 (1)",
+      "volume_mm3": 13.823007675793635,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        168.5,
+        110.5,
+        3.600000000000001
+      ],
+      "max_mm": [
+        171.5,
+        113.49999999999997,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M2_Shaft_Host_1",
+      "volume_mm3": 5.010211963944671,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        50.67374000000001,
+        139.54000000000002,
+        5.569999999999999
+      ],
+      "max_mm": [
+        52.67374,
+        141.54,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M2_Shaft_Host_2",
+      "volume_mm3": 5.010211963944671,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        50.67374000000001,
+        157.32000000000002,
+        5.569999999999999
+      ],
+      "max_mm": [
+        52.67374,
+        159.32,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M2_Shaft_TPS2116_1",
+      "volume_mm3": 5.636771202777582,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        208.14,
+        198.655,
+        5.015999999999998
+      ],
+      "max_mm": [
+        210.14000000000004,
+        200.65500000000003,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M2_Shaft_TPS2116_2",
+      "volume_mm3": 5.636771202777582,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        228.46,
+        198.655,
+        5.015999999999998
+      ],
+      "max_mm": [
+        230.46000000000004,
+        200.65500000000003,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M2_Shaft_PAM8302_1",
+      "volume_mm3": 4.976282763286786,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        190.58999999999997,
+        166.286,
+        5.6000000000000005
+      ],
+      "max_mm": [
+        192.59,
+        168.286,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M2_Shaft_PAM8302_2",
+      "volume_mm3": 4.976282763286786,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        190.58999999999997,
+        176.954,
+        5.6000000000000005
+      ],
+      "max_mm": [
+        192.59,
+        178.954,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M2_Shaft_TS3_24_1",
+      "volume_mm3": 4.976282763286023,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        22.319999999999997,
+        175.54000000000002,
+        5.6000000000000005
+      ],
+      "max_mm": [
+        24.32,
+        177.54000000000005,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M2_Shaft_TS3_24_2",
+      "volume_mm3": 4.976282763286023,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        22.319999999999997,
+        190.78,
+        5.6000000000000005
+      ],
+      "max_mm": [
+        24.32,
+        192.78000000000003,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M2_Shaft_TS3_25_1",
+      "volume_mm3": 4.976282763285994,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        4.540000000000001,
+        175.54000000000002,
+        5.6000000000000005
+      ],
+      "max_mm": [
+        6.54,
+        177.54000000000005,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Enclosure_Base_PROVISIONAL:1 / Enclosure_Base_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Mounting_Hardware_ASSUMED:1 / ASSUMED_M2_Shaft_TS3_25_2",
+      "volume_mm3": 4.976282763285994,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        4.540000000000001,
+        190.78,
+        5.6000000000000005
+      ],
+      "max_mm": [
+        6.54,
+        192.78000000000003,
+        10.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Removable_Lid_PROVISIONAL:1 / Removable_Lid_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Lid_Module_Hardware_ASSUMED:1 / ASSUMED_M2_5_Display_Shaft_1",
+      "volume_mm3": 4.913450910214227,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        21.29,
+        21.29,
+        78.69999999999999
+      ],
+      "max_mm": [
+        23.79,
+        23.79,
+        82.1
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Removable_Lid_PROVISIONAL:1 / Removable_Lid_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Lid_Module_Hardware_ASSUMED:1 / ASSUMED_M2_5_Display_Shaft_2",
+      "volume_mm3": 4.913450910214227,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        21.29,
+        82.25000000000001,
+        78.69999999999999
+      ],
+      "max_mm": [
+        23.79,
+        84.75000000000001,
+        82.1
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Removable_Lid_PROVISIONAL:1 / Removable_Lid_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Lid_Module_Hardware_ASSUMED:1 / ASSUMED_M2_5_Display_Shaft_3",
+      "volume_mm3": 4.91345091021413,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        112.73000000000002,
+        21.29,
+        78.69999999999999
+      ],
+      "max_mm": [
+        115.23000000000002,
+        23.79,
+        82.1
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Removable_Lid_PROVISIONAL:1 / Removable_Lid_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Lid_Module_Hardware_ASSUMED:1 / ASSUMED_M2_5_Display_Shaft_4",
+      "volume_mm3": 4.91345091021413,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        112.73000000000002,
+        82.25000000000001,
+        78.69999999999999
+      ],
+      "max_mm": [
+        115.23000000000002,
+        84.75000000000001,
+        82.1
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Removable_Lid_PROVISIONAL:1 / Removable_Lid_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Lid_Module_Hardware_ASSUMED:1 / ASSUMED_M2_LED_Retainer_Shaft_1",
+      "volume_mm3": 4.523893421169803,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        180.0,
+        48.999999999999986,
+        73.0
+      ],
+      "max_mm": [
+        182.00000000000003,
+        51.000000000000014,
+        77.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Removable_Lid_PROVISIONAL:1 / Removable_Lid_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Lid_Module_Hardware_ASSUMED:1 / ASSUMED_M2_LED_Retainer_Shaft_2",
+      "volume_mm3": 4.523893421168995,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        149.0,
+        80.0,
+        73.0
+      ],
+      "max_mm": [
+        151.0,
+        82.0,
+        77.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Removable_Lid_PROVISIONAL:1 / Removable_Lid_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Lid_Module_Hardware_ASSUMED:1 / ASSUMED_M2_LED_Retainer_Shaft_3",
+      "volume_mm3": 4.523893421168995,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        149.0,
+        18.000000000000004,
+        73.0
+      ],
+      "max_mm": [
+        151.0,
+        19.999999999999996,
+        77.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Removable_Lid_PROVISIONAL:1 / Removable_Lid_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Lid_Module_Hardware_ASSUMED:1 / ASSUMED_NYLON_M2_RFID_Shaft_Left",
+      "volume_mm3": 4.523893421169812,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        174.0,
+        114.79999999999998,
+        72.0
+      ],
+      "max_mm": [
+        176.0,
+        116.80000000000001,
+        76.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "Removable_Lid_PROVISIONAL:1 / Removable_Lid_PROVISIONAL",
+      "b": "Mounting_Hardware_PROVISIONAL:1+Lid_Module_Hardware_ASSUMED:1 / ASSUMED_NYLON_M2_RFID_Shaft_Right",
+      "volume_mm3": 4.523893421169812,
+      "category": "ASSUMED_FASTENER_ENGAGEMENT_REVIEW",
+      "min_mm": [
+        242.0,
+        114.79999999999998,
+        72.0
+      ],
+      "max_mm": [
+        244.00000000000003,
+        116.80000000000001,
+        76.0
+      ],
+      "review_resolution": "INTENTIONAL_NOMINAL_PILOT_ENGAGEMENT; measured volume matches cylindrical shank minus pilot over intended engagement."
+    },
+    {
+      "a": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+USB_HOST-SMT:1 / Body1",
+      "b": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+USB_HOST-SMT:1 / Body6",
+      "volume_mm3": 2.444416165254214,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        5.130001019303001,
+        152.12886422868453,
+        15.39999999999999
+      ],
+      "max_mm": [
+        15.180001019302978,
+        153.72886422868453,
+        16.624999999999993
+      ]
+    },
+    {
+      "a": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+USB_HOST-SMT:1 / Body2",
+      "b": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+USB_HOST-SMT:1 / Body6",
+      "volume_mm3": 2.444416165254842,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        5.130001019303001,
+        147.62886422868453,
+        15.39999999999999
+      ],
+      "max_mm": [
+        15.180001019302976,
+        149.22886422868453,
+        16.624999999999993
+      ]
+    },
+    {
+      "a": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+USB_HOST-SMT:1 / Body3",
+      "b": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+USB_HOST-SMT:1 / Body6",
+      "volume_mm3": 2.4444161652546463,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        5.130001019302997,
+        145.12886422868456,
+        15.39999999999999
+      ],
+      "max_mm": [
+        15.180001019302974,
+        146.72886422868456,
+        16.624999999999993
+      ]
+    },
+    {
+      "a": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+USB_HOST-SMT:1 / Body4",
+      "b": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+USB_HOST-SMT:1 / Body6",
+      "volume_mm3": 0.33577542388894366,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        9.588180326179101,
+        143.32886422868452,
+        12.780000000000031
+      ],
+      "max_mm": [
+        11.40275678245359,
+        155.52886422868457,
+        12.8
+      ]
+    },
+    {
+      "a": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+USB_HOST-SMT:1 / Body5",
+      "b": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+USB_HOST-SMT:1 / Body6",
+      "volume_mm3": 2.444416165254532,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        5.130001019303001,
+        149.62886422868453,
+        15.39999999999999
+      ],
+      "max_mm": [
+        15.180001019302978,
+        151.22886422868453,
+        16.624999999999993
+      ]
+    },
+    {
+      "a": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+INDUCTOR_5045_SMALLTABS:1 / Body1",
+      "b": "USB_Data_Assembly:1+MFR_5858_MAX3421E_STEP:1+PCB Component:1+INDUCTOR_5045_SMALLTABS:1 / Body2",
+      "volume_mm3": 2.400000000000004,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        41.279740000000004,
+        144.744,
+        12.270000000000001
+      ],
+      "max_mm": [
+        43.779740000000004,
+        149.544,
+        12.47
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "volume_mm3": 20.205892153390426,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        238.85998489137995,
+        22.159967274679513,
+        15.890163800000002
+      ],
+      "max_mm": [
+        241.52698916076702,
+        34.85996718725677,
+        16.510000803915833
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 4.546634137600092,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        239.93998486996136,
+        23.10996724233309,
+        15.890163800000002
+      ],
+      "max_mm": [
+        240.5799848419861,
+        33.909967214357835,
+        18.1102
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "volume_mm3": 20.205892153390444,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        238.85998489137995,
+        14.539972157492526,
+        15.890163800000002
+      ],
+      "max_mm": [
+        241.52698916076702,
+        27.239972070069783,
+        16.510000803915833
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 4.546634137600099,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        239.93998486996136,
+        15.489972125146101,
+        15.890163800000002
+      ],
+      "max_mm": [
+        240.5799848419861,
+        26.289972097170846,
+        18.1102
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "volume_mm3": 20.98691116455159,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        216.12699001907302,
+        22.159967274679513,
+        15.890163800000002
+      ],
+      "max_mm": [
+        218.91999902489974,
+        34.85996718725677,
+        16.510000681872608
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 4.546634137600092,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        217.07999951840137,
+        23.10996724233309,
+        15.890163800000002
+      ],
+      "max_mm": [
+        217.7199994904261,
+        33.909967214357835,
+        18.1102
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "volume_mm3": 20.98691116455166,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        216.12699001907302,
+        14.539972157492526,
+        15.890163800000002
+      ],
+      "max_mm": [
+        218.91999902489974,
+        27.239972070069783,
+        16.510000681872608
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 4.546634137600206,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        217.07999951840137,
+        15.489972125146101,
+        15.890163800000002
+      ],
+      "max_mm": [
+        217.7199994904261,
+        26.289972097170846,
+        18.1102
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C1:1+User_Library-SMD_CAPACITOR0603:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C2:1+User_Library-SMD_CAPACITOR0603:2 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C3:1+User_Library-SMD_CAPACITOR0603:3 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C4:1+User_Library-SMD_CAPACITOR0603:4 / Body1",
+      "volume_mm3": 0.005528091046991048,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        224.39489276384126,
+        41.91970353460051,
+        18.100199032021
+      ],
+      "max_mm": [
+        225.99489290022075,
+        42.7197035346005,
+        18.110199032021
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C1:1+User_Library-SMD_CAPACITOR0603:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C2:1+User_Library-SMD_CAPACITOR0603:2 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C3:1+User_Library-SMD_CAPACITOR0603:3 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C4:1+User_Library-SMD_CAPACITOR0603:4 / Body1",
+      "volume_mm3": 0.005547760401036378,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        231.65911398934213,
+        41.919459511996266,
+        18.100199032021
+      ],
+      "max_mm": [
+        233.2591140575319,
+        42.719459511996256,
+        18.110199032021
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C1:1+User_Library-SMD_CAPACITOR0603:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C2:1+User_Library-SMD_CAPACITOR0603:2 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C3:1+User_Library-SMD_CAPACITOR0603:3 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C4:1+User_Library-SMD_CAPACITOR0603:4 / Body1",
+      "volume_mm3": 0.005547760401035042,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        231.65911398934213,
+        40.403468301059256,
+        18.100199032021
+      ],
+      "max_mm": [
+        233.2591140575319,
+        41.203468301059246,
+        18.110199032021
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C1:1+User_Library-SMD_CAPACITOR0603:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C2:1+User_Library-SMD_CAPACITOR0603:2 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C3:1+User_Library-SMD_CAPACITOR0603:3 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+C4:1+User_Library-SMD_CAPACITOR0603:4 / Body1",
+      "volume_mm3": 0.005544947684714634,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        228.02691184090514,
+        25.56985013699625,
+        18.100199032021
+      ],
+      "max_mm": [
+        229.62691190909487,
+        26.36985013699625,
+        18.110199032021
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body1",
+      "volume_mm3": 1.9634953741628365,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        229.85099856700816,
+        53.80373424386583,
+        16.860199867117316
+      ],
+      "max_mm": [
+        233.39099856700815,
+        54.80373424386583,
+        18.110199867117316
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body2",
+      "volume_mm3": 0.7104115812024735,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        232.49099877157747,
+        51.56373418179405,
+        15.890163800000002
+      ],
+      "max_mm": [
+        233.29099877157745,
+        51.96373411185582,
+        18.11019999125772
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body7",
+      "volume_mm3": 0.7104115812024735,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        229.95099877157747,
+        51.56373395974019,
+        15.890163800000002
+      ],
+      "max_mm": [
+        230.75099877157749,
+        51.96373388980197,
+        18.11019999125772
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body1",
+      "volume_mm3": 1.9634953741628365,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        224.26298587169615,
+        53.80373424386583,
+        16.860199867117316
+      ],
+      "max_mm": [
+        227.80298587169614,
+        54.80373424386583,
+        18.110199867117316
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body2",
+      "volume_mm3": 0.7104115812024834,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        226.90298607626545,
+        51.56373418179405,
+        15.890163800000002
+      ],
+      "max_mm": [
+        227.70298607626543,
+        51.96373411185582,
+        18.11019999125772
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body7",
+      "volume_mm3": 0.7104115812024735,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        224.36298607626549,
+        51.56373395974019,
+        15.890163800000002
+      ],
+      "max_mm": [
+        225.16298607626544,
+        51.96373388980197,
+        18.11019999125772
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+Board (1):1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+LD2:1+CHIPLED-0805-RED:1 / Body1",
+      "volume_mm3": 0.010020767652492353,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        224.17395510246635,
+        35.479493640169444,
+        18.1002
+      ],
+      "max_mm": [
+        226.21583056159565,
+        36.72949364613188,
+        18.1102
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 8.31488,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        239.93998495389437,
+        23.10996707446726,
+        13.9700015298307
+      ],
+      "max_mm": [
+        240.5799849259191,
+        33.90996707446721,
+        16.51000069756624
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "volume_mm3": 35.52749296094581,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        238.85998464223218,
+        22.159967328867367,
+        13.970000947595224
+      ],
+      "max_mm": [
+        241.7799844603928,
+        27.23997190220386,
+        16.510001035018462
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 3.248130000000227,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        239.93998462081353,
+        22.159967153997275,
+        13.97000152983026
+      ],
+      "max_mm": [
+        240.57998459283826,
+        26.289972179334026,
+        16.51000136372705
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "volume_mm3": 3.248130000000215,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        239.9399848428675,
+        23.10996704649191,
+        13.970000669591396
+      ],
+      "max_mm": [
+        240.57998484286747,
+        27.23997200883508,
+        16.51000061364083
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 10.527622333333928,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        239.93998441407098,
+        23.109967153997268,
+        8.000000874597312
+      ],
+      "max_mm": [
+        240.57998458104873,
+        26.28997203681036,
+        20.190000646423908
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 8.314879999999999,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        239.93998495389437,
+        15.489971957280272,
+        13.9700015298307
+      ],
+      "max_mm": [
+        240.5799849259191,
+        26.289971957280223,
+        16.51000069756624
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 8.31488,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        217.07999960233437,
+        23.10996707446726,
+        13.9700015298307
+      ],
+      "max_mm": [
+        217.7199995743591,
+        33.90996707446721,
+        16.51000069756624
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "volume_mm3": 35.52749296094581,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        215.99999929067218,
+        22.159967328867367,
+        13.970000947595224
+      ],
+      "max_mm": [
+        218.91999910883277,
+        27.23997190220386,
+        16.510001035018462
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 3.248130000000227,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        217.07999926925353,
+        22.159967153997275,
+        13.97000152983026
+      ],
+      "max_mm": [
+        217.71999924127826,
+        26.289972179334026,
+        16.51000136372705
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "volume_mm3": 3.248130000000244,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        217.0799994913075,
+        23.10996704649191,
+        13.970000669591396
+      ],
+      "max_mm": [
+        217.71999949130748,
+        27.23997200883508,
+        16.51000061364083
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 10.527622333333928,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        217.07999906251098,
+        23.109967153997268,
+        8.000000874597312
+      ],
+      "max_mm": [
+        217.71999922948874,
+        26.28997203681036,
+        20.190000646423908
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Body_1:1 / Body1",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:1+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:1+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+MBD?:1+Header_1x8:2+PCB:1+Free-Models:1+1240637040:2+User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1:1 / Body1",
+      "volume_mm3": 8.314879999999999,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        217.07999960233437,
+        15.489971957280272,
+        13.9700015298307
+      ],
+      "max_mm": [
+        217.7199995743591,
+        26.289971957280223,
+        16.51000069756624
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body3",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body4",
+      "volume_mm3": 0.31219576995047105,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        232.190998789062,
+        51.063734449309464,
+        21.8102
+      ],
+      "max_mm": [
+        233.59099878906198,
+        52.46373444930946,
+        22.810199972680365
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body5",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body6",
+      "volume_mm3": 0.3121957699504698,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        229.65099878906202,
+        51.063734227255615,
+        21.810200013779493
+      ],
+      "max_mm": [
+        231.05099878906202,
+        52.463734227255614,
+        22.810200030597983
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body3",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body4",
+      "volume_mm3": 0.31219576995047105,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        226.60298609374996,
+        51.063734449309464,
+        21.8102
+      ],
+      "max_mm": [
+        228.00298609375,
+        52.46373444930946,
+        22.810199972680365
+      ]
+    },
+    {
+      "a": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body5",
+      "b": "Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN1:1+ScrewTerminal_2.54:1 | Power_Assembly:1+MFR_4999_CurrentLimit5_v101_STEP:1+PCB (1):1+CN2:1+ScrewTerminal_2.54:2 / Body6",
+      "volume_mm3": 0.3121957699504698,
+      "category": "INTERNAL_MANUFACTURER_GEOMETRY",
+      "min_mm": [
+        224.06298609375,
+        51.063734227255615,
+        21.810200013779493
+      ],
+      "max_mm": [
+        225.46298609375,
+        52.463734227255614,
+        22.810200030597983
+      ]
+    }
+  ],
+  "unresolved_interferences": 0,
+  "limitations": [
+    "Unknown physical versions and populated PCB geometry remain unverified; source-model fit is not physical-fit certification.",
+    "Fastener pilot engagement is intentional; manufacturer internal overlaps are preserved.",
+    "Printer build volume, material, shrinkage, overhang strategy, cable assemblies and insertion-switch actuation require confirmation."
+  ],
+  "fastener_interference_review_complete": true,
+  "native_extrusions_definition": "Sum of per-component native extrusion feature objects, including linked feature objects; not a count of unique timeline operations."
+}

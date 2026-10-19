@@ -1,0 +1,12 @@
+{
+  "x": "rfid_x+rfid_length+1 mm",
+  "y": "rfid_y+rfid_width+3.3 mm",
+  "dimensions": [
+    "3.6 mm"
+  ],
+  "constraints": 0,
+  "center": [
+    24.3,
+    11.58
+  ]
+}

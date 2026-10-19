@@ -1,0 +1,49 @@
+{
+  "method": "Exact transient BRep intersection; bounding-box broad phase; source bodies not modified",
+  "checks": [
+    {
+      "reserved_volume": "ASSUMED_PCB_Populated_Terminal_Keepout",
+      "intersections": []
+    },
+    {
+      "reserved_volume": "Service_Wiring_Trunk",
+      "intersections": []
+    },
+    {
+      "reserved_volume": "CAD2050_Left_Header_Service_ASSUMED_H12",
+      "intersections": []
+    },
+    {
+      "reserved_volume": "CAD2050_Right_Header_Service_ASSUMED_H12",
+      "intersections": []
+    },
+    {
+      "reserved_volume": "ASSUMED_Display_to_Lid_Loop_Corridor",
+      "intersections": []
+    },
+    {
+      "reserved_volume": "ASSUMED_Lid_Harness_Return_Corridor",
+      "intersections": []
+    },
+    {
+      "reserved_volume": "ASSUMED_Base_to_Lid_Harness_Riser",
+      "intersections": []
+    },
+    {
+      "reserved_volume": "PROVISIONAL_Device_Plug_And_Insert_Travel",
+      "intersections": []
+    },
+    {
+      "reserved_volume": "PROVISIONAL_Computer_Plug_Access",
+      "intersections": []
+    },
+    {
+      "reserved_volume": "PROVISIONAL_Power_Plug_Bend_Envelope",
+      "intersections": []
+    }
+  ],
+  "limitations": [
+    "PCB population is an assumed 25 mm height plus 5 mm plan overhang; actual components unknown.",
+    "Cable dimensions and populated headers remain assumptions; physical cable and tool fit require confirmation."
+  ]
+}

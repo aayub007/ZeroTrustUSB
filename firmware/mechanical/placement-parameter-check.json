@@ -1,0 +1,18 @@
+[
+  {
+    "model": "MFR_5858_MAX3421E_STEP",
+    "placement_updates_whole_model": true
+  },
+  {
+    "model": "MFR_2130_PAM8302_STEP",
+    "placement_updates_whole_model": true
+  },
+  {
+    "model": "MFR_3729_TPS2116_STEP",
+    "placement_updates_whole_model": true
+  },
+  {
+    "model": "MFR_4999_CurrentLimit5_v101_STEP",
+    "placement_updates_whole_model": true
+  }
+]

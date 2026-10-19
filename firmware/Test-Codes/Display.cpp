@@ -1,3 +1,4 @@
+// ZeroTrustUSB: developed with ChatGPT assistance. Existing source credits and licenses remain applicable.
 #include <Arduino.h>
 #include <SPI.h>
 #include <Adafruit_GFX.h>

@@ -1,0 +1,2566 @@
+<!-- ZeroTrustUSB: developed with ChatGPT assistance. Existing source credits and licenses remain applicable. -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZeroTrustUSB Dashboard</title>
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --bg:#0b0f14; --surface:#141a22; --surface-2:#1b2430; --surface-3:#222d3b;
+  --edge:#2a3644; --edge-soft:#1f2936;
+  --text:#f1f5f9; --text-2:#94a3b8; --text-3:#64748b;
+  --cyan:#22d3ee; --green:#34d399; --amber:#fbbf24; --red:#fb7185; --indigo:#818cf8;
+  --ok-bg:rgba(52,211,153,.12); --warn-bg:rgba(251,191,36,.12);
+  --err-bg:rgba(251,113,133,.12); --info-bg:rgba(34,211,238,.10);
+  --r:12px; --r-sm:8px;
+  --gap:16px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+:focus-visible{outline:2px solid var(--cyan); outline-offset:2px; border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============================================================
+   DEMO BANNER
+   ============================================================ */
+.demo-banner{
+  background:repeating-linear-gradient(45deg,#3b2f0a,#3b2f0a 12px,#443715 12px,#443715 24px);
+  border-bottom:1px solid var(--amber);
+  padding:10px 16px; display:flex; gap:10px; align-items:center;
+  flex-wrap:wrap; position:sticky; top:0; z-index:50;
+}
+.demo-banner strong{color:var(--amber); letter-spacing:.06em; font-size:12px}
+.demo-banner span{color:#e7d9a8; font-size:13px}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header.app{
+  padding:20px 16px 0; max-width:1240px; margin:0 auto;
+  display:flex; justify-content:space-between; align-items:flex-start;
+  gap:16px; flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{
+  width:40px;height:40px;border-radius:10px;background:var(--surface-2);
+  border:1px solid var(--edge); display:grid;place-items:center;
+  color:var(--cyan); font-weight:700; font-size:18px; flex:0 0 auto;
+}
+.brand h1{font-size:19px;margin:0;font-weight:650;letter-spacing:-.01em}
+.brand p{margin:2px 0 0;font-size:12.5px;color:var(--text-3)}
+.conn{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.conn-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface-2);border:1px solid var(--edge);
+  border-radius:999px;padding:7px 14px;font-size:13px;color:var(--text-2);
+}
+.dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.dot.live{background:var(--green);box-shadow:0 0 0 3px rgba(52,211,153,.18)}
+.dot.stale{background:var(--amber);box-shadow:0 0 0 3px rgba(251,191,36,.18)}
+.dot.off{background:var(--red);box-shadow:0 0 0 3px rgba(251,113,133,.18)}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+main{max-width:1240px;margin:0 auto;padding:18px 16px 56px}
+.grid{display:grid;gap:var(--gap);grid-template-columns:repeat(12,1fr)}
+.col-4{grid-column:span 4}
+.col-6{grid-column:span 6}
+.col-8{grid-column:span 8}
+.col-12{grid-column:span 12}
+@media (max-width:1000px){ .col-4,.col-6,.col-8{grid-column:span 12} }
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card{
+  background:var(--surface); border:1px solid var(--edge);
+  border-radius:var(--r); padding:18px; min-width:0;
+}
+.card h2{
+  font-size:11.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--text-3); margin:0 0 14px; font-weight:650;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+}
+.metric{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.metric .v{font-size:30px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.metric .u{font-size:14px;color:var(--text-3)}
+.card[aria-labelledby="h-power"] .metric{flex-wrap:wrap}
+@media(max-width:600px){.card[aria-labelledby="h-power"] .metric .v{font-size:20px}}
+.sub{font-size:12.5px;color:var(--text-3);margin:0}
+
+/* key/value rows */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:9px 14px;align-items:baseline}
+.kv dt{font-size:12.5px;color:var(--text-3);white-space:nowrap}
+.kv dd{margin:0;font-size:13.5px;font-family:var(--mono);word-break:break-all;text-align:right}
+
+/* badges */
+.badge{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  padding:4px 11px;font-size:12px;font-weight:600;border:1px solid transparent;
+  white-space:nowrap;
+}
+.badge.ok{background:var(--ok-bg);color:var(--green);border-color:rgba(52,211,153,.3)}
+.badge.warn{background:var(--warn-bg);color:var(--amber);border-color:rgba(251,191,36,.3)}
+.badge.err{background:var(--err-bg);color:var(--red);border-color:rgba(251,113,133,.3)}
+.badge.info{background:var(--info-bg);color:var(--cyan);border-color:rgba(34,211,238,.3)}
+.badge.idle{background:var(--surface-3);color:var(--text-2);border-color:var(--edge)}
+
+/* ============================================================
+   CONTROLS
+   ============================================================ */
+.ctl{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:14px 0;border-bottom:1px solid var(--edge-soft);flex-wrap:wrap;
+}
+.ctl:last-of-type{border-bottom:none;padding-bottom:4px}
+.ctl-label{min-width:0}
+.ctl-label .t{font-size:14px;font-weight:600;display:block}
+.ctl-label .d{font-size:12px;color:var(--text-3);display:block;margin-top:2px}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--edge);border-radius:var(--r-sm);padding:3px;gap:3px}
+.seg button{
+  background:transparent;border:none;color:var(--text-2);
+  font:inherit;font-size:12.5px;font-weight:600;padding:7px 13px;
+  border-radius:6px;cursor:pointer;white-space:nowrap;
+}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--surface-3);color:var(--cyan)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.btn{
+  background:var(--surface-2);border:1px solid var(--edge);color:var(--text);
+  font:inherit;font-size:13px;font-weight:600;padding:9px 16px;
+  border-radius:var(--r-sm);cursor:pointer;
+}
+.btn:hover{background:var(--surface-3)}
+.btn.danger{border-color:rgba(251,113,133,.45);color:var(--red)}
+.btn.danger:hover{background:var(--err-bg)}
+
+/* ============================================================
+   CHART
+   ============================================================ */
+.chart-wrap{position:relative;width:100%;height:150px}
+canvas{display:block;width:100%;height:100%}
+.legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--text-3);flex-wrap:wrap}
+.legend i{display:inline-block;width:16px;height:2.5px;vertical-align:middle;margin-right:6px;border-radius:2px}
+
+/* ============================================================
+   LOG
+   ============================================================ */
+.log{max-height:300px;overflow-y:auto;margin:0;padding:0;list-style:none}
+.log li{
+  display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:start;
+  padding:9px 0;border-bottom:1px solid var(--edge-soft);font-size:13px;
+}
+.log li:last-child{border-bottom:none}
+.log time{font-family:var(--mono);font-size:12px;color:var(--text-3);white-space:nowrap}
+.log .lvl{font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.lvl.info{background:var(--info-bg);color:var(--cyan)}
+.lvl.ok{background:var(--ok-bg);color:var(--green)}
+.lvl.warn{background:var(--warn-bg);color:var(--amber)}
+.lvl.err{background:var(--err-bg);color:var(--red)}
+.log .msg{color:var(--text-2);word-break:break-word}
+
+/* states */
+.empty,.skeleton-note{
+  text-align:center;color:var(--text-3);font-size:13px;padding:26px 10px;
+}
+.skeleton{background:var(--surface-2);border-radius:6px;animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:.9}}
+.notice{
+  border-radius:var(--r-sm);padding:11px 13px;font-size:12.5px;line-height:1.5;
+  border:1px solid; margin-top:14px;
+}
+.notice.caution{background:var(--warn-bg);border-color:rgba(251,191,36,.3);color:#f3dfa6}
+.notice.neutral{background:var(--surface-2);border-color:var(--edge);color:var(--text-2)}
+
+footer.app{
+  max-width:1240px;margin:0 auto;padding:0 16px 40px;
+  color:var(--text-3);font-size:12px;line-height:1.6;
+}
+@media (max-width:560px){
+  .metric .v{font-size:26px}
+  .kv{grid-template-columns:1fr;gap:3px 0}
+  .kv dd{text-align:left}
+  .ctl{align-items:flex-start;flex-direction:column}
+}
+
+/* ============================================================
+   ADMINISTRATION
+   ============================================================ */
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.role-chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface-2);border:1px solid var(--edge);border-radius:999px;padding:6px 13px;font-size:12.5px}
+.role-chip.admin{border-color:rgba(34,211,238,.4);color:var(--cyan)}
+.role-chip.viewer{color:var(--text-2)}
+.tabs{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--edge);border-radius:var(--r-sm);padding:3px;margin:14px 0;flex-wrap:wrap}
+.tabs button{background:transparent;border:none;color:var(--text-2);font:inherit;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:6px;cursor:pointer}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected="true"]{background:var(--surface-3);color:var(--cyan)}
+.panel[hidden]{display:none}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input[type="search"]{flex:1 1 180px;min-width:0}
+input,select{background:var(--surface-2);border:1px solid var(--edge);color:var(--text);font:inherit;font-size:13.5px;padding:9px 11px;border-radius:var(--r-sm);width:100%}
+input::placeholder{color:var(--text-3)}
+input:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+.form-row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end;margin-bottom:12px}
+.field label{display:block;font-size:11.5px;color:var(--text-3);margin-bottom:5px;letter-spacing:.03em}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:460px}
+th{text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3);font-weight:650;padding:9px 10px;border-bottom:1px solid var(--edge)}
+td{padding:10px;border-bottom:1px solid var(--edge-soft);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+td.mono{font-family:var(--mono);font-size:12.5px}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn-sm{background:var(--surface-2);border:1px solid var(--edge);color:var(--text-2);font:inherit;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.btn-sm:hover{background:var(--surface-3);color:var(--text)}
+.btn-sm.danger{border-color:rgba(251,113,133,.4);color:var(--red)}
+.btn-sm.danger:hover{background:var(--err-bg)}
+.btn-sm:disabled{opacity:.35;cursor:not-allowed}
+.btn.primary{border-color:rgba(34,211,238,.45);color:var(--cyan)}
+.btn.primary:hover{background:var(--info-bg)}
+.err-txt{color:var(--red);font-size:12px;margin:6px 0 0;min-height:1em}
+.file-btn{position:relative;overflow:hidden;display:inline-block}
+.file-btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+
+
+/* ============================================================
+   LOGIN GATE
+   ============================================================ */
+.gate{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:24px;overflow-y:auto}
+.gate[hidden]{display:none}
+.gate-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--edge);border-radius:var(--r);padding:28px}
+.gate-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.gate-brand .mark{width:42px;height:42px;border-radius:10px;background:var(--surface-2);border:1px solid var(--edge);display:grid;place-items:center;color:var(--cyan);font-weight:700;font-size:19px}
+.gate-brand h1{font-size:19px;margin:0;font-weight:650}
+.gate-brand p{margin:2px 0 0;font-size:12px;color:var(--text-3)}
+.gate .field{margin-bottom:14px}
+.gate .btn{width:100%;justify-content:center;text-align:center;padding:11px}
+.app-shell[hidden]{display:none}
+
+/* device history */
+.hist-tabs{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--edge);border-radius:var(--r-sm);padding:3px;margin-bottom:12px;width:fit-content}
+.hist-tabs button{background:transparent;border:none;color:var(--text-2);font:inherit;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:6px;cursor:pointer}
+.hist-tabs button[aria-pressed="true"]{background:var(--surface-3)}
+.hist-tabs button.ok[aria-pressed="true"]{color:var(--green)}
+.hist-tabs button.bad[aria-pressed="true"]{color:var(--red)}
+
+/* Professional workspace: neutral surfaces, blue accents, and outline icons. */
+:root{
+  --bg:#070910;--surface:#0e121d;--surface-2:#171d2c;--surface-3:#222a3d;
+  --edge:#242c3d;--edge-soft:#1b2231;--text:#f5f7fc;--text-2:#a1abc0;--text-3:#78859e;
+  --cyan:#6398ff;--green:#49c795;--amber:#e3b56a;--red:#ed7a87;--indigo:#8ea8da;
+  --ok-bg:#153329;--warn-bg:#302719;--err-bg:#341f28;--info-bg:#182a46;
+  --r:14px;--r-sm:8px;--gap:20px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{background:var(--bg);font-size:14px;letter-spacing:-.015em}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:var(--sans)}
+button{transition:background .15s,border-color .15s}
+.icon{width:20px;height:20px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon-library{position:absolute;width:0;height:0;overflow:hidden}
+.app-shell{min-height:100vh;margin-left:276px;background:var(--bg)}
+.sidebar{position:fixed;left:16px;top:16px;bottom:16px;width:244px;background:#0c101b;border:1px solid #151b29;border-radius:20px;display:flex;flex-direction:column;padding:28px 18px;z-index:70;overflow-y:auto}
+.sidebar-brand{display:flex;align-items:center;font-size:21px;font-weight:650;letter-spacing:-.8px;margin:0 0 29px;gap:10px;padding:0 8px}
+.sidebar-mark,.gate-brand .mark{border-radius:10px;width:35px;height:35px;background:#246bfd;color:white;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #6295ff}
+.sidebar-mark .icon{width:23px;height:23px;stroke-width:1.5}
+.sidebar-search{position:relative;margin:0 0 28px}
+.sidebar-search .icon{position:absolute;left:12px;top:11px;width:16px;height:16px;color:var(--text-3)}
+.sidebar-search input{border-radius:999px;border:1px solid #202839;background:#171d2c;font-size:12px;padding:10px 10px 10px 36px;height:38px}
+.nav-label,.eyebrow{font-size:10px;letter-spacing:.1em;font-weight:600;color:var(--text-3);margin:0 0 14px}
+.nav-label{padding-left:13px}
+.sidebar nav{display:flex;flex-direction:column;gap:7px}
+.sidebar nav a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:9px;color:#a1acc3;font-size:13px;font-weight:500}
+.sidebar nav a .icon{color:#8795b1}
+.sidebar nav a.active{background:#172542;color:#80acff}
+.sidebar nav a.active .icon{color:#80acff}
+.sidebar nav a:hover{background:#171e2d;color:#f5f7fc}
+.sidebar nav .nav-arrow{margin-left:auto;width:14px;height:14px;color:#7886a2}
+.search-empty{font-size:12px;color:var(--text-3);padding:12px}
+.sidebar-bottom{margin-top:auto;padding-top:28px;font-size:12px;color:var(--text-2)}
+.sidebar-device{padding:16px 12px;border:1px solid var(--edge-soft);border-radius:10px;background:#101623}
+.sidebar-device strong{display:block;font-size:12px;color:var(--text);font-weight:550;margin-bottom:5px}
+.sidebar-device p{font-size:11px;line-height:1.7;margin:0;color:var(--text-3)}
+.sidebar-account{border-top:1px solid var(--edge);padding:20px 6px 0;margin-top:22px;display:flex;gap:10px;align-items:center}
+.avatar{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:50%;background:#1b2b49;color:#9abdff;font-size:11px;font-weight:650;letter-spacing:.03em}
+.sidebar-account strong{display:block;font-size:12px;font-weight:550;color:var(--text);max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.sidebar-account small{font-size:10px;color:var(--text-3)}
+header.app{max-width:1480px;margin:auto;padding:28px 32px 20px;align-items:center;min-height:82px}
+.brand .mark{display:none}.brand h1{font-size:15px;font-weight:550}.brand p{font-size:11px;margin-top:4px}
+.conn-pill{background:var(--surface);border:1px solid var(--edge-soft);font-size:11px;padding:8px 12px}
+.conn{gap:10px}.conn .btn{font-size:12px;padding:8px 14px}
+.demo-banner{position:static;max-width:1416px;margin:0 32px;background:#111a2b;border:1px solid #263750;border-radius:9px;padding:10px 14px;gap:10px}
+.demo-banner .icon{color:#739aca;width:16px;height:16px}
+.demo-banner strong{color:#b6c9e6;font-size:10px;letter-spacing:.06em}
+.demo-banner span{color:#91a2bb;font-size:11px}
+main{max-width:1480px;padding:30px 32px 32px;margin:auto}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}
+.page-heading h1{font-size:28px;font-weight:600;letter-spacing:-.8px;margin:0 0 8px}
+.page-heading .eyebrow{margin-bottom:8px;font-size:10px;letter-spacing:.05em}.page-heading .sub{font-size:13px}
+.page-heading .btn{display:flex;align-items:center;gap:9px;white-space:nowrap}
+.summary-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.summary-card{padding:20px;background:var(--surface);border:1px solid var(--edge-soft);border-radius:var(--r);min-width:0}
+.summary-top{display:flex;align-items:center;justify-content:space-between;color:var(--text-2);gap:8px;margin-bottom:17px}
+.summary-top h2{font-size:12px;font-weight:500;margin:0}.summary-top .icon{width:18px;height:18px;color:#73839f}
+.summary-value{display:flex;align-items:baseline;gap:6px;white-space:nowrap;margin-bottom:9px}
+.summary-value>span:first-child{font-size:28px;font-weight:600;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.summary-value .stat-unit{font-size:12px;color:var(--text-3)}
+.summary-card .sub{font-size:10px;display:flex;align-items:center;gap:6px}
+.summary-card .dot{width:6px;height:6px;box-shadow:none}
+.card{background:var(--surface);border-color:var(--edge-soft);padding:23px;box-shadow:none}
+.card h2{font-size:13px;color:var(--text);text-transform:none;letter-spacing:-.01em;font-weight:550}
+.metric .v{font-size:30px;font-weight:600}.metric .u{font-size:12px}
+.kv dt{font-size:12px}.kv dd{font-size:12px;font-weight:450}.sub{font-size:12px}
+.badge{font-size:10px;font-weight:500;padding:4px 9px}
+.chart-wrap{height:210px;margin-top:20px}.legend{font-size:11px;gap:22px}
+.log li{font-size:12px;padding:12px 0}.log time{font-size:10px}.log .lvl{font-size:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:550;padding:10px 15px;border-radius:8px}
+.btn.primary{background:#246bfd;color:#fff;border-color:#246bfd}.btn.primary:hover{background:#397afb;border-color:#397afb}
+.btn .icon{width:16px;height:16px}.btn:disabled{opacity:.5;cursor:wait}
+.btn-sm{font-size:11px;font-weight:500;border-color:#303a50}.btn.danger{color:#ed919b;border-color:#59343e}
+.seg{padding:3px;border-color:var(--edge)}.seg button{font-size:11px;font-weight:500;padding:7px 10px}
+.seg button[aria-pressed="true"]{color:#b8d1ff;background:#253656}
+.ctl-label .t{font-size:13px;font-weight:500}.ctl-label .d{font-size:11px}
+input,select{border-color:#2a344a;font-size:12px;padding:10px 12px;border-radius:8px}.field label{font-size:11px}
+.tabs{background:#0b0f19;gap:4px;border-color:var(--edge-soft);padding:5px;margin:20px 0}
+.tabs button{font-size:12px;font-weight:500;padding:9px 13px}.tabs button[aria-selected="true"]{background:#1b2d4b;color:#a8c7ff}
+th{font-size:10px;letter-spacing:.04em;text-transform:none;font-weight:500;background:#101624;padding:13px 10px}td{font-size:12px;padding:14px 10px}
+.tbl-wrap{border:1px solid var(--edge-soft);border-radius:9px}.tbl-wrap table{min-width:520px}
+.notice{font-size:11px;line-height:1.7}.notice.caution{background:#1e1c17;border-color:#3b3326;color:#baaa8c}
+.notice.neutral{background:#111824;border-color:#253044;color:#92a0b6}
+.gate{background:var(--bg)}.gate-card{max-width:420px;background:var(--surface);border-color:var(--edge);padding:36px;border-radius:18px;box-shadow:0 24px 80px #0005}
+.gate-brand .mark{border:none}.gate-brand h1{font-size:22px;font-weight:600}.gate-brand p{font-size:12px}
+.gate .field{margin-bottom:18px}.gate input{padding:12px;font-size:14px}.gate .btn{display:block;margin-top:5px;background:#246bfd;border-color:#246bfd;color:#fff}
+.gate .err-txt{line-height:1.7;font-size:12px}.gate .notice{background:#111824;color:#92a0b6;border-color:#253044}
+footer.app{max-width:1480px;padding:0 32px 28px;font-size:11px;margin:auto;color:var(--text-3)}
+@media(max-width:1200px){.app-shell{margin-left:248px}.sidebar{width:216px;padding:24px 14px}.sidebar-brand{font-size:18px}.summary-card{padding:16px}.summary-value>span:first-child{font-size:24px}.summary-top h2{font-size:11px}}
+@media(max-width:1000px){.summary-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.summary-card .sub{font-size:11px}header.app{gap:14px}.conn #lastUpdate{display:none}}
+@media(max-width:760px){
+  .app-shell{margin-left:0}.sidebar{position:static;width:auto;margin:12px 12px 0;padding:16px;border-radius:14px;gap:16px;overflow:visible}
+  .sidebar-brand{margin:0;padding:0;font-size:19px}.nav-label,.sidebar-bottom,.nav-arrow,.sidebar-search{display:none}
+  .sidebar nav{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:3px}.sidebar nav a{white-space:nowrap;padding:9px 10px;font-size:11px;gap:7px}
+  .sidebar nav a>.icon{width:16px;height:16px}.sidebar nav a .nav-arrow{display:none}
+  header.app{padding:20px 18px 16px;min-height:0;gap:12px}.brand h1{font-size:14px}.brand p{display:none}.conn{gap:6px}.conn-pill{font-size:10px;padding:7px 9px}.conn .btn{font-size:11px;padding:7px 10px}
+  .demo-banner{margin:0 18px;font-size:10px;padding:10px;flex-wrap:nowrap;align-items:flex-start}.demo-banner strong{display:none}.demo-banner span{font-size:10px}
+  main{padding:24px 18px}.page-heading{align-items:flex-start;gap:14px;margin-bottom:20px}.page-heading h1{font-size:24px}.page-heading .sub{font-size:11px;max-width:210px}.page-heading .btn{font-size:10px;padding:9px 11px}
+  .summary-strip{gap:12px;margin-bottom:16px}.summary-card{padding:16px}.summary-top{margin-bottom:12px}.summary-value>span:first-child{font-size:25px}.summary-top h2{font-size:11px}.summary-card .sub{font-size:10px}
+  .grid{gap:16px}.card{padding:19px}.card h2{font-size:13px}.kv{grid-template-columns:auto 1fr;gap:10px}.kv dd{text-align:right}
+  .chart-wrap{height:180px}.tabs{gap:2px}.tabs button{padding:8px 10px;font-size:11px}.ctl{gap:10px}footer.app{padding:0 18px 24px}.gate{padding:20px}.gate-card{padding:28px}
+}
+@media(max-width:360px){.page-heading{flex-direction:column}.summary-value>span:first-child{font-size:22px}.summary-card{padding:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skeleton{animation:none}button{transition:none}}
+
+/* print */
+@media print{
+  body{background:#fff;color:#000}
+  .sidebar,.summary-strip,.demo-banner,.conn,.tabs,.toolbar,.ctl,.seg,.btn,.btn-sm,.row-actions,
+  .hist-tabs,.notice,footer.app,#pan-config,#pan-device,#pan-cards,#pan-policy{display:none !important}
+  .card{border:1px solid #bbb;break-inside:avoid;page-break-inside:avoid;background:#fff}
+  .card h2,.sub,.log .msg,td,th,.kv dt,.kv dd{color:#000 !important}
+  .log{max-height:none;overflow:visible}
+  header.app{padding-top:0}
+  .app-shell{margin-left:0;background:#fff}
+  .print-head{display:block !important;margin-bottom:14px}
+}
+.print-head{display:none}
+
+.scan-feature{grid-column:span 12!important;background:radial-gradient(ellipse at 0 50%,#7fc0b114,transparent 55%),var(--surface)!important}
+.scan-hero{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:center}
+.scan-art{position:relative;min-height:255px;display:grid;place-items:center;border-right:1px solid var(--edge-soft)}
+.reader-ring{width:218px;height:218px;border:5px solid #24333c;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 12px #96b7b407,0 0 0 13px #96b7b415;transition:border-color .35s,box-shadow .35s}
+.reader-ring.unavailable{border-style:dashed;box-shadow:0 0 0 12px #96b7b407}
+.reader-card{position:relative;width:105px;height:148px;border-radius:11px;transform:rotate(-9deg);border:1px solid #b8c7bb6b;background:linear-gradient(140deg,#426362,#20333e);box-shadow:12px 16px 24px #0004;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#e7e7ca}
+.reader-card .icon{width:32px;height:32px;stroke-width:1.2}.reader-card>span{font:9px var(--mono);letter-spacing:2px}
+.reader-card::before{content:"";position:absolute;top:13px;left:18px;right:18px;height:3px;border-radius:2px;background:#b3c8b166}
+.reader-card::after{content:"";position:absolute;bottom:16px;left:23px;right:23px;height:1px;background:#b3c8b144;box-shadow:0 6px 0 #b3c8b144}
+.scan-art-caption{font:9px var(--mono);color:var(--text-2);letter-spacing:1px;margin:15px 0 0;text-align:center}
+.scan-data .metric .v{font-size:28px!important}.scan-data .kv{grid-template-columns:auto 1fr}
+.scan-data .notice{font-size:10px}.scan-data .toolbar{margin:16px 0 0}
+.scan-data .sub{font-size:11px}.scan-data .kv dd{font-size:12px}
+.scan-data .scan-facts{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.scan-pulse .reader-card{animation:new-scan .5s ease-out}
+@keyframes new-scan{50%{transform:rotate(-5deg) translateY(-4px);box-shadow:12px 16px 30px #91c9b533}}
+.presentation-note{margin:0 0 20px;padding:13px 17px;border:1px solid #a1c3b848;border-radius:9px;background:#a1c3b810;font-size:12px;color:#c0d6c9}
+body.presentation-mode .operator-only{display:none!important}
+body.presentation-mode .sidebar nav a[href="#h-admin"],body.presentation-mode .sidebar nav a[href="#h-hist"]{display:none!important}
+body.presentation-mode .scan-data .toolbar{display:none}
+.hardware-details{grid-column:span 12;border:1px solid var(--edge-soft);border-radius:12px;background:var(--surface);min-width:0}
+.hardware-details>summary{cursor:pointer;display:flex;justify-content:space-between;gap:15px;align-items:center;padding:19px 23px;color:var(--text);font-size:13px;font-weight:500;list-style:none}
+.hardware-details>summary::-webkit-details-marker{display:none}.hardware-details>summary::after{content:"＋";color:var(--text-2)}
+.hardware-details[open]>summary::after{content:"−"}.hardware-details>summary .badge{margin-left:auto}
+.hardware-details>.grid{padding:0 20px 20px}.hardware-details .card{box-shadow:none}.hardware-details .col-8{grid-column:span 6}
+.log .event-icon{width:22px;height:22px;border:1px solid var(--edge-soft);border-radius:6px;display:grid;place-items:center;font-size:12px;color:var(--cyan);background:var(--info-bg)}
+.log .event-icon.err{color:var(--red);background:var(--err-bg)}.log .event-icon.warn{color:var(--amber);background:var(--warn-bg)}
+.log li{grid-template-columns:24px auto auto minmax(0,1fr)}
+@media(max-width:1000px){.scan-hero{grid-template-columns:220px minmax(0,1fr);gap:24px}.scan-data .scan-facts{grid-template-columns:1fr;gap:0}.reader-ring{width:185px;height:185px}.hardware-details .col-8{grid-column:span 12}}
+@media(max-width:760px){.scan-hero{grid-template-columns:1fr;gap:16px}.scan-art{border-right:0;border-bottom:1px solid var(--edge-soft);padding:15px 0 25px;min-height:230px}.scan-data .metric .v{font-size:24px!important}.scan-data .kv dd{font-size:11px}.hardware-details>.grid{padding:0 12px 12px}.hardware-details>summary{padding:16px;font-size:12px}.presentation-note{font-size:11px}.log li{grid-template-columns:22px auto minmax(0,1fr);gap:8px}.log .lvl{display:none}}
+@media(prefers-reduced-motion:reduce){.reader-ring{transition:none}.scan-pulse .reader-card{animation:none}}
+
+.heading-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.attempt-layout{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.attempt-chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:end;padding:12px 6px 0}
+.attempt-column{text-align:center;min-width:0}
+.attempt-column>strong{display:block;font:500 19px var(--mono);color:var(--text);margin-bottom:12px}
+.attempt-track{height:138px;border-bottom:1px solid var(--edge);display:flex;align-items:flex-end;justify-content:center;background:repeating-linear-gradient(to top,transparent 0,transparent 33px,var(--edge-soft) 34px,transparent 35px)}
+.attempt-fill{width:55%;max-width:66px;height:0;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--cyan),#56828c);transition:height .3s ease}
+.attempt-column:nth-child(2) .attempt-fill{background:linear-gradient(180deg,var(--green),#487f6d)}
+.attempt-column:nth-child(3) .attempt-fill{background:linear-gradient(180deg,var(--red),#925766)}
+.attempt-column:nth-child(4) .attempt-fill{background:linear-gradient(180deg,var(--amber),#927b54)}
+.attempt-column>span{display:block;font-size:11px;color:var(--text-2);margin-top:12px;line-height:1.5;min-height:32px}
+.attempt-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.attempt-summary article{border:1px solid var(--edge-soft);background:var(--surface-2);border-radius:9px;padding:15px}
+.attempt-summary small{display:block;font-size:10px;color:var(--text-2);margin-bottom:8px}
+.attempt-summary strong{font:500 23px var(--mono);color:var(--text)}
+.attempt-scope{margin-top:20px!important;border-top:1px solid var(--edge-soft);padding-top:14px}
+.export-feedback{min-height:0;margin:0 0 14px;font-size:12px;color:var(--text-2)}
+.export-feedback:empty{display:none}
+@media(max-width:760px){.heading-actions{justify-content:flex-start}.attempt-layout{grid-template-columns:1fr;gap:25px}.attempt-chart{gap:10px}.attempt-column>span{font-size:10px}.attempt-track{height:120px}.attempt-summary{gap:10px}}
+@media(prefers-reduced-motion:reduce){.attempt-fill{transition:none}}
+
+/* Presentation refinement. Existing device state and controls remain unchanged. */
+@media screen {
+  :root{
+    --bg:#0c1118;--surface:#131c27;--surface-2:#1a2634;--surface-3:#253447;
+    --edge:#344353;--edge-soft:#24323f;
+    --text:#f0eee7;--text-2:#aab9c4;--text-3:#8a9dab;
+    --cyan:#92cbd0;--green:#7ad0b1;--amber:#d9b579;--red:#e997a5;--indigo:#9baed4;
+    --ok-bg:#18352e;--warn-bg:#302a20;--err-bg:#35232d;--info-bg:#1b323a;
+    --r:16px;--gap:22px;
+  }
+  html{color-scheme:dark;scroll-padding-top:35px}
+  body{background:radial-gradient(ellipse at 75% 0,#36536817,transparent 45%),var(--bg);letter-spacing:-.01em}
+  .app-shell{margin-left:272px;background:transparent}
+  .sidebar{
+    left:18px;top:18px;bottom:18px;width:236px;border:1px solid #52637533;
+    border-radius:18px;padding:30px 18px;background:linear-gradient(155deg,#1c2934,#111b27 65%);
+    box-shadow:0 15px 50px #0002;
+  }
+  .sidebar-brand{font-size:20px;letter-spacing:-.65px;gap:11px;margin-bottom:31px;padding:0 5px}
+  .sidebar-mark,.gate-brand .mark{
+    background:linear-gradient(140deg,#e0d0a1,#a3c7bf);color:#16262c;
+    border:1px solid #e0ddbd77;box-shadow:0 3px 12px #0002,inset 0 1px 0 #fff4;
+    width:36px;height:36px;border-radius:10px;
+  }
+  .sidebar-search input{background:#0e18248c;border-color:#667d883b;border-radius:8px;height:39px;font-size:12px}
+  .sidebar-search .icon{top:12px;color:#96a6b0}
+  .nav-label{font-size:9px;letter-spacing:1.8px;color:#9aaaad;margin-bottom:12px}
+  .sidebar nav{gap:6px}
+  .sidebar nav a{padding:13px 12px;color:#b0bcc8;border:1px solid transparent;border-radius:8px;transition:background .18s,border-color .18s,color .18s}
+  .sidebar nav a .icon{width:18px;height:18px;color:#8fa5b5}
+  .sidebar nav a.active{background:linear-gradient(90deg,#9ac9c020,#93bfc410);border-color:#93bfc435;color:#d1e6df;box-shadow:inset 3px 0 0 #aecac0}
+  .sidebar nav a.active .icon{color:#b5d5cc}
+  .sidebar nav a:hover{background:#94bcc912;border-color:#94bcc92a;color:#f0eee7}
+  .sidebar nav .nav-arrow{width:12px;height:12px;color:#9cb6bb}
+  .sidebar-device{background:#0d172159;border-color:#738d8f2a;border-radius:10px;padding:16px 13px}
+  .sidebar-device strong{color:#cad9d9;font-size:12px}
+  .sidebar-device p{color:#96aab7}
+  .sidebar-account{border-color:#738d8f2a;padding-top:20px}
+  .avatar{background:linear-gradient(135deg,#c4b991,#87afb0);color:#132329;border:1px solid #c6d4c788}
+  header.app{padding:29px 36px 24px;max-width:1500px;border-bottom:1px solid #9ab3b012;margin-bottom:18px;min-height:90px}
+  .brand h1{font-size:14px;color:#e3e8e4;letter-spacing:.1px}
+  .brand p{font-size:11px;color:#a1b0bd;letter-spacing:.3px;margin-top:5px}
+  .conn-pill{background:#1b2731a6;border:1px solid #6d899333;border-radius:7px;padding:8px 12px;color:#b8c6d0;font-size:11px}
+  .dot.live{background:#8ed0b4;box-shadow:0 0 0 3px #8ed0b418}
+  .conn .btn{background:transparent;border-color:#6d899333;color:#c1cdd4}
+  .demo-banner{margin:0 36px;background:linear-gradient(90deg,#92cbd00a,#92cbd004);border:1px solid #92cbd02c;border-radius:7px;padding:11px 15px;align-items:center}
+  .demo-banner .icon{color:#92cbd0;width:17px;height:17px}
+  .demo-banner strong{color:#b6d6d1;font-size:9px;letter-spacing:1px;white-space:nowrap}
+  .demo-banner span{color:#a0b4c1;font-size:11px;line-height:1.6}
+  main{padding:34px 36px 36px;max-width:1500px}
+  .page-heading{margin-bottom:29px;gap:24px;align-items:center}
+  .page-heading .eyebrow{font-size:9px;letter-spacing:1.8px;color:#b5c4ba;margin-bottom:10px}
+  .page-heading h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(31px,3vw,43px);font-weight:400;letter-spacing:-1.1px;line-height:1.2;margin-bottom:11px;color:#f4eee0}
+  .page-heading .sub{font-size:13px;color:#a5b5c1;line-height:1.7}
+  .page-heading .btn{padding:12px 17px;border-radius:8px;font-size:12px;box-shadow:0 4px 15px #0002;flex-shrink:0}
+  .summary-strip{gap:15px;margin-bottom:24px}
+  .summary-card{position:relative;overflow:hidden;padding:22px;background:linear-gradient(140deg,#1c2934,#131c27);border:1px solid #738d8f2b;border-radius:12px;box-shadow:0 8px 20px #0001;min-height:169px}
+  .summary-card::after{content:"";position:absolute;left:22px;bottom:0;width:37px;height:2px;background:#a7bcaf70}
+  .summary-card:first-child{background:linear-gradient(125deg,#32464266,#192934);border-color:#a1c3b848}
+  .summary-top{gap:10px;margin-bottom:18px;align-items:center}
+  .summary-top h2{font-size:11px;color:#bdcbd1;font-weight:500;letter-spacing:.15px}
+  .summary-top .icon{color:#c2c5a7;width:17px;height:17px}
+  .summary-value{white-space:normal;min-height:36px;margin-bottom:12px;gap:8px;align-items:baseline}
+  .summary-value>span:first-child{font-size:clamp(19px,1.7vw,27px);font-weight:500;line-height:1.25;letter-spacing:-.7px;overflow-wrap:anywhere;color:#f3eddf}
+  .summary-value .stat-unit{font:11px var(--mono);color:#aabbb9}
+  .summary-card .sub{font-size:10px;color:#99acb7;line-height:1.6}
+  .card{border:1px solid #738d8f2b;background:linear-gradient(145deg,#17222e,#121c28);border-radius:14px;padding:25px;box-shadow:0 9px 26px #0001}
+  .card h2{font-size:13px;color:#e0e6e2;font-weight:550;letter-spacing:.1px;margin-bottom:20px;line-height:1.6;justify-content:flex-start}
+  .card h2::before{content:"";width:3px;height:13px;border-radius:3px;background:#acbca3;flex-shrink:0}
+  .card h2 .badge,.card h2>span{margin-left:auto}
+  .card[aria-labelledby="h-rfid"]{background:linear-gradient(145deg,#293d3d55,#15252d);border-color:#9ac9c042}
+  .metric .v{font-weight:500;font-size:32px;letter-spacing:-.9px;color:#eee7d8}
+  .metric .u{font:11px var(--mono);color:#a8b9c5}
+  .sub{color:#9dafbc;font-size:12px;line-height:1.65}
+  .kv{row-gap:0;column-gap:17px;margin-bottom:0}
+  .kv dt,.kv dd{padding:8px 0;border-bottom:1px solid #728b8f14;line-height:1.7}
+  .kv dt{font-size:11px;color:#9badba;white-space:normal}
+  .kv dd{font-size:11px;color:#dce5e3;word-break:normal;overflow-wrap:anywhere}
+  .badge{padding:4px 9px;font-size:10px;font-weight:500;letter-spacing:.15px}
+  .badge.ok{background:#83ccb215;border-color:#83ccb23b;color:#96d7bb}
+  .badge.warn{background:#d9b57912;border-color:#d9b57935;color:#d9bc8c}
+  .badge.err{background:#e997a512;border-color:#e997a537;color:#eca6b2}
+  .badge.info{background:#92cbd013;border-color:#92cbd036;color:#a5d3d6}
+  .badge.idle{background:#a5b6bd0b;border-color:#a5b6bd2a;color:#aabdc8}
+  .empty{min-height:153px;display:grid;place-items:center;border:1px dashed #80969e3b;border-radius:10px;background:radial-gradient(ellipse at 50% 50%,#9cbfc509,transparent 75%);font-size:13px;color:#a4b6c1;line-height:1.8;padding:30px 24px}
+  .notice{border-radius:8px;font-size:11px;line-height:1.8;padding:12px 14px}
+  .notice.caution{background:#c4a36c08;border-color:#c4a36c30;color:#c5bda4}
+  .notice.neutral{background:#91bdc808;border-color:#91bdc82b;color:#a6bac6}
+  .chart-wrap{height:225px;background:linear-gradient(180deg,#90b3c006,#90b3c000);border:1px solid #6f89921f;border-radius:9px;padding:10px;margin-top:20px}
+  .legend{font-size:11px;color:#a5b8c3}
+  .legend i{height:2px;width:18px}
+  .btn{background:#20303e;border-color:#6d899348;color:#d9e3df;font-size:12px;font-weight:550;min-height:37px;padding:10px 15px;transition:background .18s,border-color .18s,box-shadow .18s}
+  .btn:hover{background:#293e4b;border-color:#a3bfc36b;box-shadow:0 3px 10px #0002}
+  .btn.primary,.gate .btn{background:linear-gradient(125deg,#d6d0b2,#a8c8c0);border:1px solid #d8ddc977;color:#19272c;box-shadow:inset 0 1px 0 #fff3,0 4px 15px #0002}
+  .btn.primary:hover,.gate .btn:hover{background:linear-gradient(125deg,#e8dfc0,#bad9d0);border-color:#e0e6d2}
+  .btn.danger{border-color:#c57f8b50;color:#e6a2ad;background:#d88a9909}
+  .btn.danger:hover{background:#d88a991b}
+  .btn-sm{border-color:#6d899341;background:#20303e;color:#bacdd2;padding:6px 10px;border-radius:6px}
+  .btn-sm:hover{background:#2a3e4a;color:#e8ede7}
+  .ctl{padding:17px 0;border-color:#728b8f1c;gap:14px}
+  .ctl-label .t{color:#dae3df;font-size:12px;font-weight:550}
+  .ctl-label .d{color:#9badba;font-size:11px;line-height:1.7;max-width:300px}
+  .seg{background:#0f1b26;border-color:#728b8f33;padding:4px}
+  .seg button{color:#a8b9c5;font-size:11px;padding:7px 10px}
+  .seg button[aria-pressed="true"]{background:#accbc020;color:#c8e1d6;box-shadow:inset 0 0 0 1px #accbc026}
+  .log{max-height:335px}
+  .log li{font-size:12px;padding:13px 0;gap:10px;border-color:#728b8f20}
+  .log time{color:#9bacb7;font-size:10px}
+  .log .msg{color:#c3d0d6;line-height:1.7}
+  .log .lvl{font-size:9px;font-weight:550;border-radius:4px;padding:3px 6px}
+  .lvl.info{background:#92cbd012;color:#a5d3d6}.lvl.ok{background:#83ccb215;color:#96d7bb}
+  .lvl.warn{background:#d9b57912;color:#d9bc8c}.lvl.err{background:#e997a512;color:#eca6b2}
+  input,select{background:#0f1b26;border:1px solid #718a9640;padding:11px 12px;color:#e4ebe6;border-radius:7px;font-size:12px}
+  input::placeholder{color:#849ba9}
+  input:focus-visible,select:focus-visible{outline:2px solid #accbc0;outline-offset:2px}
+  .field label{color:#a9bac3;font-size:11px;letter-spacing:.15px;margin-bottom:7px}
+  .tabs,.hist-tabs{background:#0c1721;border-color:#6f89922d;border-radius:9px;padding:5px}
+  .tabs button{color:#a5b7c3;padding:10px 15px;font-size:12px}
+  .tabs button[aria-selected="true"]{background:#a8c8c01b;color:#c8e1d6;box-shadow:inset 0 0 0 1px #accbc026}
+  .hist-tabs button[aria-pressed="true"]{background:#a8c8c01b}
+  .role-chip{background:#92cbd008;border-color:#92cbd033;font-size:11px}
+  .role-chip.admin{color:#a5d3d6;border-color:#92cbd03c}
+  .tbl-wrap{border-color:#6f89922d;border-radius:9px;background:#0f1a2480}
+  th{background:#1b2a35;color:#a8bbc6;font-size:10px;letter-spacing:.2px;padding:14px 12px}
+  td{padding:16px 12px;font-size:12px;border-color:#728b8f1c;color:#d3dfdf}
+  tbody tr:hover{background:#9ac9c006}
+  .toolbar{gap:12px;margin-bottom:15px}
+  .gate{background:radial-gradient(ellipse at 25% 35%,#405d5d2a,transparent 55%),radial-gradient(ellipse at 90% 80%,#ba9c6412,transparent 50%),#0c1118;grid-template-columns:minmax(0,500px) minmax(0,430px);gap:80px;justify-content:center;padding:48px}
+  .gate-intro{max-width:480px}
+  .gate-intro .eyebrow{color:#b9c9bd;letter-spacing:2px;font-size:10px;display:flex;align-items:center;gap:12px}
+  .gate-intro .eyebrow::before{content:"";height:1px;width:28px;background:#b9c9bd}
+  .gate-intro h2{font:400 clamp(44px,5vw,65px)/1.1 Georgia,"Times New Roman",serif;letter-spacing:-2px;color:#f3ecdc;margin:25px 0 24px}
+  .gate-intro h2 span{color:#b5cec4}
+  .gate-intro p{color:#a2b6c1;font-size:14px;line-height:1.9;max-width:355px}
+  .gate-insignia{height:150px;width:150px;color:#b4c7b7;margin:35px 0 22px}
+  .gate-intro .gate-caption{font:9px var(--mono);letter-spacing:1.4px;color:#9eafa8;border-top:1px solid #7c958e30;padding-top:20px}
+  .gate-card{max-width:430px;position:relative;background:linear-gradient(150deg,#20313bc4,#121e2bf2);border:1px solid #a3bfc33b;border-radius:16px;padding:36px;box-shadow:0 24px 90px #0004,inset 0 1px 0 #ffffff05}
+  .gate-brand{margin-bottom:30px;gap:13px}
+  .gate-brand .mark{width:40px;height:40px}
+  .gate-brand h1{font-size:21px;letter-spacing:-.5px;color:#eee9da}
+  .gate-brand p{color:#a3b5c1;font-size:12px;margin-top:5px}
+  .gate .field{margin-bottom:20px}
+  .gate input{background:#0b17218c;border-color:#8aa3aa3b;font-size:14px;padding:13px}
+  .gate .btn{padding:13px;min-height:44px;margin-top:5px;font-size:13px;letter-spacing:.1px}
+  .gate .notice{background:#92cbd006;border-color:#92cbd022;color:#9eb4c1;padding:14px;font-size:11px;line-height:1.8}
+  .gate .err-txt{font-size:12px;line-height:1.6;margin-top:10px}
+  footer.app{padding:0 36px 32px;color:#91a4af;font-size:11px;max-width:1500px}
+  :focus-visible{outline-color:#b7d2c6}
+  @media(min-width:1500px){header.app,main{padding-left:46px;padding-right:46px}.demo-banner{margin-left:46px;margin-right:46px}}
+  @media(max-width:1200px){.app-shell{margin-left:246px}.sidebar{width:214px;left:16px;top:16px;bottom:16px;padding:26px 14px}.sidebar-brand{font-size:18px}.summary-card{padding:18px}.summary-card::after{left:18px}.summary-top h2{font-size:10px}.gate{gap:45px;padding:40px}}
+  @media(max-width:1000px){.summary-card{min-height:156px}.summary-value>span:first-child{font-size:25px}.gate{gap:28px;grid-template-columns:minmax(0,360px) minmax(0,400px)}.gate-intro h2{font-size:48px}.gate-card{padding:30px}}
+  @media(max-width:760px){
+    .app-shell{margin-left:0}.sidebar{position:static;width:auto;margin:12px 12px 0;padding:18px;border-radius:12px;gap:16px;overflow:visible}
+    .sidebar-brand{font-size:20px;margin:0;padding:0}.sidebar nav{gap:6px}.sidebar nav a{padding:10px 12px;font-size:11px}.sidebar nav a.active{box-shadow:none}
+    header.app{margin-bottom:14px;padding:21px 18px 17px;gap:12px;min-height:0}.brand h1{font-size:13px}.conn{gap:7px}.conn-pill{font-size:10px;padding:7px 9px}.conn .btn{padding:7px 10px;font-size:11px}
+    .demo-banner{margin:0 18px;padding:12px;align-items:flex-start}.demo-banner span{font-size:10px;line-height:1.7}.demo-banner .icon{width:16px;height:16px;margin-top:1px}
+    main{padding:26px 18px}.page-heading{align-items:flex-start;margin-bottom:24px;gap:14px}.page-heading h1{font-size:32px;letter-spacing:-.8px}.page-heading .eyebrow{font-size:8px;letter-spacing:1.4px}.page-heading .sub{font-size:11px;max-width:215px}.page-heading .btn{font-size:10px;padding:10px 12px;margin-top:19px}
+    .summary-strip{gap:11px;margin-bottom:20px}.summary-card{padding:17px;min-height:156px}.summary-top h2{font-size:10px}.summary-top .icon{width:16px;height:16px}.summary-value>span:first-child{font-size:23px}.summary-card .sub{font-size:10px}.summary-card::after{left:17px}
+    .grid{gap:17px}.card{padding:22px;border-radius:12px}.card h2{font-size:13px}.kv{grid-template-columns:auto 1fr;column-gap:12px}.kv dt,.kv dd{font-size:11px}.kv dd{text-align:right}
+    .chart-wrap{height:190px}.ctl{padding:16px 0}.ctl-label .t{font-size:12px}.ctl-label .d{font-size:11px}.tabs button{padding:9px 11px;font-size:11px}.log li{gap:8px;grid-template-columns:auto auto 1fr}.log .msg{font-size:11px}
+    .gate{grid-template-columns:minmax(0,430px);gap:25px;padding:30px 20px}.gate-intro{display:none}.gate-card{padding:30px}.gate-brand h1{font-size:22px}
+    footer.app{padding:0 18px 27px;font-size:10px}
+  }
+  @media(max-width:380px){.page-heading{flex-direction:column;gap:12px}.page-heading .btn{margin-top:0}.summary-card{padding:14px}.summary-top h2{font-size:9px}.summary-value>span:first-child{font-size:21px}.card{padding:19px}.gate-card{padding:26px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+}
+
+@media screen and (max-width:760px){
+  .page-heading{flex-direction:column;gap:16px}
+  .page-heading .sub{max-width:none}
+  .heading-actions{width:100%;justify-content:flex-start;gap:8px}
+  .page-heading .heading-actions .btn{margin-top:0;flex:1 1 calc(50% - 8px);font-size:11px;padding:10px 12px;min-width:0}
+}
+/* Research-led refinement: warm surfaces, clear layers, and purposeful motion. */
+@media screen{
+  :root{--bg:#111717;--surface:#1b2524;--surface-2:#25312e;--surface-3:#34443d;--edge:#40524b;--edge-soft:#2f403a;--text:#f2eee4;--text-2:#bac7bd;--text-3:#a0b3a7;--cyan:#b4d6c0;--green:#9ed4b4;--amber:#e4bd89;--red:#efb0b4;--indigo:#b9c5d2;--ok-bg:#233e31;--warn-bg:#3b3124;--err-bg:#402c30;--info-bg:#283c35;--motion-ease:cubic-bezier(.2,0,.2,1)}
+  body{background:radial-gradient(ellipse at 86% 0,#668b741d,transparent 45%),radial-gradient(ellipse at 0 80%,#c7a67108,transparent 40%),var(--bg)}
+  .sidebar{background:linear-gradient(155deg,#293b32,#192822);border-color:#91ad9033;box-shadow:0 20px 50px #0002}
+  .sidebar-brand{color:#f2eee4}.sidebar nav a{color:#b9cbbd}.sidebar nav a .icon{color:#9cb5a6}.sidebar nav a.active{background:#c2d8b819;border-color:#c2d8b836;color:#deebd6;box-shadow:inset 3px 0 0 #d0ddba}.sidebar nav a:hover{background:#c2d8b810;border-color:#c2d8b829}
+  .sidebar-search input{background:#12251b88;border-color:#95b9a332}.sidebar-device{background:#14271d66;border-color:#9fbda62c}.sidebar-device strong{color:#d0e1cc}.sidebar-device p,.sidebar-account small{color:#a6bfad}.sidebar-account{border-color:#96b09a2d}.sidebar-account strong{color:#eef1df}
+  .sidebar-mark,.gate-brand .mark{background:linear-gradient(135deg,#efe1b2,#b9d7b9);color:#213b2c;border-color:#e1e5bf99}.avatar{background:linear-gradient(135deg,#e2d5ac,#bdd4b8);color:#28412f}
+  header.app{border-color:#b6c7a91a}.brand h1{color:#e7eee0}.brand p{color:#a6bea9}.conn-pill{background:#22362a66;border-color:#8ba99538;color:#b9d0be}.conn .btn{border-color:#8ba99538;color:#d1e1d0}
+  .demo-banner{background:linear-gradient(110deg,#b5d0a70c,#b5d0a704);border-color:#a5c2912d;border-radius:10px}.demo-banner strong{color:#cadcc0}.demo-banner span{color:#b2c5b3}.demo-banner .icon{color:#bfd6b6}
+  .page-heading{position:relative;padding:9px 0 4px}.page-heading .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#b6cdb010;border:1px solid #b6cdb020;border-radius:999px;padding:6px 10px;font-size:8px;letter-spacing:1.2px}.page-heading .eyebrow::before{content:"";width:4px;height:4px;border-radius:50%;background:#d7d3aa}.page-heading h1{font-size:clamp(31px,3.1vw,46px);letter-spacing:-1.4px;color:#f7f0dc;margin-top:9px}.page-heading .sub{color:#adbeaf}
+  .summary-card{background:linear-gradient(135deg,#30403988,#1e2b25);border-color:#a1b69c2c;border-radius:13px;box-shadow:0 6px 18px #0001,inset 0 1px 0 #ffffff03;transition:transform .18s var(--motion-ease),border-color .18s}
+  .summary-card:first-child{background:linear-gradient(125deg,#455e4788,#243c2c);border-color:#c2d1aa50}.summary-card::after{background:#d7ceaa70}.summary-top h2{color:#c5d3c3}.summary-top .icon{color:#d5cdab}.summary-value>span:first-child{color:#f3ecd8}.summary-card .sub{color:#a9bcaa}
+  .card{background:linear-gradient(145deg,#26362be6,#1c2b22f2);border-color:#a6b6992d;border-radius:16px;box-shadow:0 10px 30px #0001,inset 0 1px 0 #ffffff03;transition:border-color .2s var(--motion-ease)}.card h2{color:#e3eddb}.card h2::before{background:#d6c398}.card[aria-labelledby="h-rfid"]{border-color:#c1cf9d48}
+  .scan-feature{background:radial-gradient(ellipse at 4% 35%,#aac89916,transparent 55%),linear-gradient(135deg,#293d2cf5,#1e2f25f7)!important}.scan-art{background:radial-gradient(ellipse at 50% 50%,#c3d59b0b,transparent 70%);border-color:#bed0a322}.reader-card{border-color:#d9dcc27a;background:linear-gradient(145deg,#648765,#355442);color:#fff1cf;box-shadow:12px 16px 26px #0003}.scan-art-caption{color:#c0cfae}.scan-data .metric .v{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.6px}.scan-data .kv dt{color:#a8c0a7}.scan-data .kv dd{color:#e0e9cf}.scan-data .sub{color:#b6c9b1}
+  .kv dt{color:#a9bfa9}.kv dd{color:#e0ead4}.kv dt,.kv dd{border-color:#b9c29f15}.sub{color:#a9bda9}.metric .v{color:#efe7d1}.metric .u{color:#bed0ad}
+  .btn{background:#344c37;border-color:#9bb5934d;color:#e2ecd4;transition:background .15s var(--motion-ease),border-color .15s,transform .15s var(--motion-ease),box-shadow .15s}.btn:hover{background:#466149;border-color:#bed4a376;box-shadow:0 4px 12px #0002}.btn:active:not(:disabled){transform:translateY(1px)}.btn.primary,.gate .btn{background:linear-gradient(120deg,#ebdfb3,#c6d9b0);border-color:#e0e8ba;color:#293b24}.btn.primary:hover,.gate .btn:hover{background:linear-gradient(120deg,#f7edc6,#d8e8c4);border-color:#f0f1d5}
+  .btn-sm{background:#2c4532;border-color:#9bb59342;color:#ccdec5}.btn-sm:hover{background:#405b44;color:#edf0da}.btn.danger{color:#efb0b4;border-color:#d2949b55;background:#d2949b09}.btn.danger:hover{background:#d2949b19}.btn-sm.danger{color:#efb0b4}
+  input,select{background:#15271c;border-color:#8eaf963d;color:#e3ead3}input::placeholder{color:#a0b99d}.field label{color:#b8cdb1}.seg,.tabs,.hist-tabs{background:#15271c;border-color:#8eaf962d}.seg button[aria-pressed="true"],.tabs button[aria-selected="true"]{background:#c1d9b01c;color:#d5e8c8;box-shadow:inset 0 0 0 1px #bed4a328}.tabs button,.seg button{color:#b4c9b2}
+  .badge.ok{background:#a6d5a916;border-color:#a6d5a935;color:#bcdfb2}.badge.info{background:#c8d9b314;border-color:#c8d9b330;color:#d2e0b9}.badge.warn{background:#e1c79b11;border-color:#e1c79b33;color:#e4cfa8}.badge.err{background:#efb0b414;border-color:#efb0b433;color:#f1b8bb}.badge.idle{background:#bfd1af09;border-color:#bfd1af27;color:#b7cbad}
+  .notice.caution{background:#dbc09a08;border-color:#dbc09a2d;color:#dccbad}.notice.neutral{background:#b3d0aa08;border-color:#b3d0aa2a;color:#b8cdb4}.hardware-details{background:#213326;border-color:#a6b6992d;border-radius:13px}.hardware-details>summary{color:#d7e6cc}.hardware-details[open]>.grid{animation:surface-enter .22s var(--motion-ease)}
+  .attempt-summary article{background:#2a4030;border-color:#9fb7942a}.attempt-summary small{color:#b7cdb0}.attempt-summary strong{color:#e5eed4}.attempt-track{border-color:#78936a}.attempt-fill{background:linear-gradient(180deg,#c4dab0,#668e65)}.attempt-column:nth-child(2) .attempt-fill{background:linear-gradient(180deg,#9ed4b4,#4b8b68)}.attempt-column:nth-child(3) .attempt-fill{background:linear-gradient(180deg,#efb0b4,#ad777e)}.attempt-column:nth-child(4) .attempt-fill{background:linear-gradient(180deg,#e4bd89,#a68355)}
+  .log .msg{color:#d0ddc7}.log time{color:#a1b89d}.log li{border-color:#acbd9c1c}.log .event-icon{background:#bdd2a90b;border-color:#b3caa02b;color:#d7e4bd}.log .event-icon.err{color:#efb0b4;background:#efb0b40c}.log .event-icon.warn{color:#e4bd89;background:#e4bd890c}.lvl.info{background:#b4d6c010;color:#c4dec1}.lvl.warn{color:#e4cfa8}.lvl.err{color:#efb0b4}.log.log-updated li:first-child{animation:activity-arrive .35s var(--motion-ease)}
+  .tbl-wrap{border-color:#a6b6992d;background:#16291c80}th{background:#2d4231;color:#c2d6b9}td{border-color:#b9c29f15;color:#dbe6cc}tbody tr:hover{background:#c3d2a807}.role-chip{background:#bdd2a908;border-color:#b3caa02b}.role-chip.admin{color:#d7e4bd;border-color:#b3caa035}
+  .appearance-tools{display:flex;gap:7px}.appearance-tools .btn{padding:8px 10px;font-size:10px;min-height:33px;background:transparent}.appearance-tools .btn[aria-pressed="true"]{background:#bdd2a911}
+  .gate{background:radial-gradient(ellipse at 20% 30%,#7e9d5623,transparent 55%),radial-gradient(ellipse at 88% 80%,#caba8813,transparent 50%),#111717}.gate-card{background:linear-gradient(145deg,#334b37ce,#1d3225f2);border-color:#c1cf9d3d;box-shadow:0 25px 90px #0003,inset 0 1px 0 #ffffff05}.gate-intro h2{color:#f2ecd7}.gate-intro h2 span{color:#d1ddbc}.gate-intro p{color:#b9c9ae}.gate-intro .eyebrow{color:#d1ddbc}.gate-insignia{color:#c3d6b0}.gate-brand h1{color:#f1ecd5}.gate-brand p{color:#b7cbb0}.gate input{background:#15291d;border-color:#a4bf9240}.gate .notice{background:#b3d0aa06;border-color:#b3d0aa25;color:#b9cdb3}
+  .panel:not([hidden]){animation:surface-enter .2s var(--motion-ease)}
+  #appShell:not([hidden]) .page-heading{animation:surface-enter .4s var(--motion-ease) both}
+  #appShell:not([hidden]) .summary-card{animation:surface-enter .4s var(--motion-ease) both}
+  #appShell:not([hidden]) .summary-card:nth-child(2){animation-delay:.04s}#appShell:not([hidden]) .summary-card:nth-child(3){animation-delay:.08s}#appShell:not([hidden]) .summary-card:nth-child(4){animation-delay:.12s}
+  #appShell:not([hidden]) .scan-feature{animation:surface-enter .45s .1s var(--motion-ease) both}
+  .gate-card{animation:surface-enter .4s var(--motion-ease) both}
+  @media(hover:hover){.summary-card:hover{transform:translateY(-2px);border-color:#c2d1aa66}.btn:hover:not(:disabled){transform:translateY(-1px)}.card:hover{border-color:#a6b69950}}
+  @keyframes surface-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes activity-arrive{from{background:#bdd2a916}to{background:transparent}}
+  :root[data-theme="light"]{color-scheme:light;--bg:#f1f3eb;--surface:#fbfcf7;--surface-2:#eaf0e4;--surface-3:#dce7d5;--edge:#b3c3af;--edge-soft:#d8e0d1;--text:#243b2d;--text-2:#49614f;--text-3:#586d58;--cyan:#3d7064;--green:#427762;--amber:#97672c;--red:#a74954;--indigo:#5b6487;--ok-bg:#e0eddf;--warn-bg:#f4e8d3;--err-bg:#f4dfe1;--info-bg:#e3eee2}
+  html[data-theme="light"] body{background:radial-gradient(ellipse at 90% 0,#c6d9b843,transparent 48%),var(--bg)}
+  html[data-theme="light"] .sidebar{background:linear-gradient(150deg,#e3ebda,#f5f7ef);border-color:#c8d4c0;box-shadow:0 15px 40px #354c2710}
+  html[data-theme="light"] .sidebar-brand,html[data-theme="light"] .brand h1{color:#263c2d}html[data-theme="light"] .sidebar nav a{color:#49614f}html[data-theme="light"] .sidebar nav a .icon{color:#637a63}html[data-theme="light"] .sidebar nav a.active{background:#ccdcc333;border-color:#a6b99a;color:#294c32;box-shadow:inset 3px 0 0 #5c7d56}html[data-theme="light"] .sidebar nav a:hover{background:#d2e1ca55;border-color:#a9bc9e}
+  html[data-theme="light"] .sidebar-device,html[data-theme="light"] .sidebar-search input{background:#eef3e8;border-color:#c3d1b9}html[data-theme="light"] .sidebar-device strong,html[data-theme="light"] .sidebar-account strong{color:#304936}html[data-theme="light"] .sidebar-device p,html[data-theme="light"] .sidebar-account small,html[data-theme="light"] .brand p{color:#597356}
+  html[data-theme="light"] .demo-banner{background:#e8f0e255;border-color:#c3d1b9}html[data-theme="light"] .demo-banner strong,html[data-theme="light"] .demo-banner .icon{color:#3d6145}html[data-theme="light"] .demo-banner span{color:#4e6953}
+  html[data-theme="light"] .conn-pill{background:#eef3e8;border-color:#c3d1b9;color:#3c5b45}html[data-theme="light"] .conn .btn{color:#3c5b45;border-color:#b7c9ad}html[data-theme="light"] header.app{border-color:#c3d1b944}
+  html[data-theme="light"] .page-heading h1{color:#2b402e}html[data-theme="light"] .page-heading .sub,html[data-theme="light"] .sub{color:#586d58}html[data-theme="light"] .page-heading .eyebrow{color:#426348;background:#dde8d466;border-color:#c3d1b9}
+  html[data-theme="light"] .summary-card{background:linear-gradient(145deg,#fffdf5,#f2f6ea);border-color:#c3d1b9;box-shadow:0 5px 15px #354c2708}html[data-theme="light"] .summary-card:first-child{background:linear-gradient(140deg,#e1eccf,#f1f5e8);border-color:#b5c899}html[data-theme="light"] .summary-value>span:first-child{color:#2d4730}html[data-theme="light"] .summary-top h2,html[data-theme="light"] .summary-card .sub{color:#526c53}html[data-theme="light"] .summary-top .icon{color:#638055}
+  html[data-theme="light"] .card{background:linear-gradient(145deg,#fbfcf7,#f6f8f0);border-color:#c3d1b9;box-shadow:0 10px 25px #354c2707}html[data-theme="light"] .card h2{color:#304936}html[data-theme="light"] .scan-feature{background:radial-gradient(ellipse at 5% 40%,#bdcc9740,transparent 55%),linear-gradient(145deg,#f7fbeb,#f2f6e8)!important;border-color:#b5c899}
+  html[data-theme="light"] .scan-art{border-color:#b4c6a644}html[data-theme="light"] .scan-art-caption,html[data-theme="light"] .scan-data .sub{color:#536e4f}html[data-theme="light"] .metric .v{color:#29432c}html[data-theme="light"] .metric .u{color:#536e4f}html[data-theme="light"] .kv dt,html[data-theme="light"] .scan-data .kv dt{color:#586d58}html[data-theme="light"] .kv dd,html[data-theme="light"] .scan-data .kv dd{color:#2d4831}html[data-theme="light"] .kv dt,html[data-theme="light"] .kv dd{border-color:#b8c9ac33}
+  html[data-theme="light"] .btn,html[data-theme="light"] .btn-sm{background:#e7efdf;border-color:#b0c39f;color:#3b5839}html[data-theme="light"] .btn:hover,html[data-theme="light"] .btn-sm:hover{background:#d9e6ce;border-color:#91ad79}html[data-theme="light"] .btn.primary{background:linear-gradient(120deg,#485f37,#3d6250);color:#faf8e7;border-color:#4d6f41}html[data-theme="light"] .btn.danger,html[data-theme="light"] .btn-sm.danger{color:#9a3949;border-color:#d7a8ac;background:#f2e3e0}
+  html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] .seg,html[data-theme="light"] .tabs,html[data-theme="light"] .hist-tabs{background:#f4f7ef;border-color:#b8c9ac;color:#314b36}html[data-theme="light"] input::placeholder{color:#60785c}html[data-theme="light"] .field label{color:#526c53}html[data-theme="light"] .tabs button,html[data-theme="light"] .seg button{color:#526c53}html[data-theme="light"] .tabs button[aria-selected="true"],html[data-theme="light"] .seg button[aria-pressed="true"]{background:#dce8d0;color:#314e35}
+  html[data-theme="light"] .badge.ok{background:#e0eddf;border-color:#a8c9a2;color:#2d633c}html[data-theme="light"] .badge.warn{background:#f4e8d3;border-color:#d9c195;color:#805215}html[data-theme="light"] .badge.err{background:#f4dfe1;border-color:#d9b0b6;color:#963b49}html[data-theme="light"] .badge.info,html[data-theme="light"] .badge.idle{background:#e8efdf;border-color:#b9c9a4;color:#476146}
+  html[data-theme="light"] .notice.caution{background:#f5ecd94d;border-color:#d9c7a0;color:#775b33}html[data-theme="light"] .notice.neutral{background:#e4eede66;border-color:#bdd0ad;color:#466447}html[data-theme="light"] .hardware-details,html[data-theme="light"] .attempt-summary article{background:#f4f8ec;border-color:#c3d1b9}html[data-theme="light"] .hardware-details>summary,html[data-theme="light"] .attempt-summary strong{color:#314d33}html[data-theme="light"] .attempt-summary small{color:#586d58}
+  html[data-theme="light"] .log .msg{color:#3d5a42}html[data-theme="light"] .log time{color:#586d58}html[data-theme="light"] .log .event-icon,html[data-theme="light"] .lvl.info{color:#3d6145;background:#e5efdd;border-color:#bdd0ad}html[data-theme="light"] .log .event-icon.err,html[data-theme="light"] .lvl.err{color:#963b49;background:#f4dfe1}html[data-theme="light"] .log .event-icon.warn,html[data-theme="light"] .lvl.warn{color:#805215;background:#f4e8d3}
+  html[data-theme="light"] .tbl-wrap{background:#f8fbf3;border-color:#c3d1b9}html[data-theme="light"] th{background:#e7efdc;color:#4c694b}html[data-theme="light"] td{color:#314d33;border-color:#bdd0ad44}html[data-theme="light"] .ctl-label .t{color:#314d33}html[data-theme="light"] .ctl-label .d,html[data-theme="light"] .role-chip.admin{color:#526c53}html[data-theme="light"] .presentation-note{background:#e4eddb;border-color:#b5c899;color:#3c5a36}
+  html[data-theme="light"] .gate{background:radial-gradient(ellipse at 20% 30%,#ccddb456,transparent 55%),#f1f3eb}html[data-theme="light"] .gate-card{background:linear-gradient(140deg,#fffdf5,#f3f8e9);border-color:#c3d1b9;box-shadow:0 25px 60px #354c2717}html[data-theme="light"] .gate-intro h2,html[data-theme="light"] .gate-brand h1{color:#304530}html[data-theme="light"] .gate-intro h2 span{color:#58764f}html[data-theme="light"] .gate-intro p,html[data-theme="light"] .gate-brand p,html[data-theme="light"] .gate-intro .eyebrow{color:#586d58}html[data-theme="light"] .gate-insignia{color:#5c7d56}html[data-theme="light"] .gate input{background:#f4f7ef;color:#314b36;border-color:#b8c9ac}html[data-theme="light"] .gate .notice{background:#e4eede66;color:#466447;border-color:#bdd0ad}html[data-theme="light"] .gate .btn{background:linear-gradient(120deg,#485f37,#3d6250);color:#faf8e7;border-color:#4d6f41}
+  html[data-theme="light"] .nav-label,html[data-theme="light"] footer.app,html[data-theme="light"] .gate-intro .gate-caption{color:#586d58}
+  body.motion-off *,body.motion-off *::before,body.motion-off *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  @media(max-width:760px){.appearance-tools{width:100%;justify-content:flex-end}.page-heading h1{font-size:34px}.scan-data .metric .v{font-size:26px!important}.summary-card:hover{transform:none}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+}
+</style>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 3v18M9 10h12"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-8h6v8"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 3-.7 2.2-2 .8-2.1-1L3 9l1.8 1.5v3L3 15l2.2 4 2.1-1 2 .8L10 21h4l.7-2.2 2-.8 2.1 1 2.2-4-1.8-1.5v-3L21 9l-2.2-4-2.1 1-2-.8L14 3z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4" rx="1"/></symbol>
+  </defs>
+</svg>
+
+<!-- LOGIN GATE -->
+<div class="gate" id="loginGate">
+  <div class="gate-intro" aria-hidden="true">
+    <p class="eyebrow">ZEROTRUSTUSB / LOCAL WORKSPACE</p>
+    <h2>Access, with<br><span>intention.</span></h2>
+    <p>A considered view of your gateway.<br>Card recognition, device activity, and the controls that matter.</p>
+    <svg class="gate-insignia" viewBox="0 0 150 150" fill="none">
+      <circle cx="75" cy="75" r="69" stroke="currentColor" opacity=".12"/>
+      <circle cx="75" cy="75" r="55" stroke="currentColor" opacity=".3" stroke-dasharray="2 7"/>
+      <path d="M75 35L104 47V75C104 94 88 108 75 115C62 108 46 94 46 75V47Z" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M64 73L72 81L88 64" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M6 75H27M123 75H144M75 6V27M75 123V144" stroke="currentColor" opacity=".4"/>
+      <circle cx="75" cy="6" r="2" fill="currentColor"/><circle cx="75" cy="144" r="2" fill="currentColor"/>
+    </svg>
+    <p class="gate-caption">DESIGNED FOR THE DEVICE. BUILT FOR CLARITY.</p>
+  </div>
+  <div class="gate-card">
+    <div class="gate-brand">
+      <div class="mark" aria-hidden="true"><svg class="icon"><use href="#i-grid"/></svg></div>
+      <div><h1>ZeroTrustUSB</h1><p>Dashboard sign-in</p></div>
+    </div>
+    <form id="gateForm" autocomplete="off">
+      <div class="field">
+        <label for="gUser">Username</label>
+        <input type="text" id="gUser" name="username" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="gPass">Password</label>
+        <input type="password" id="gPass" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn primary" id="gateSubmit">Sign in</button>
+      <p class="err-txt" id="gateErr" role="alert"></p>
+    </form>
+    <div class="notice caution" style="margin-top:18px">
+      Connect to the device Wi-Fi and open <strong>http://192.168.4.1</strong>.
+      Sign-in is verified by the ESP32. RFID, RGB and enclosure light telemetry are live; INA219 power telemetry is live; USB hardware control is not integrated.
+    </div>
+  </div>
+</div>
+
+<div class="app-shell" id="appShell" hidden>
+<aside class="sidebar" aria-label="Dashboard navigation">
+  <a class="sidebar-brand" href="#h-state"><span class="sidebar-mark"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>ZeroTrustUSB</a>
+  <div class="sidebar-search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="navSearch" type="search" placeholder="Search workspace…" aria-label="Search navigation"></div>
+  <p class="nav-label">WORKSPACE</p>
+  <nav>
+    <a class="active" aria-current="location" href="#h-state"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Overview<svg class="icon nav-arrow" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    <a href="#h-power"><svg class="icon" aria-hidden="true"><use href="#i-power"/></svg>Power monitor<svg class="icon nav-arrow" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    <a href="#h-rfid"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Authorization<svg class="icon nav-arrow" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    <a href="#h-attempts"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>Access analytics<svg class="icon nav-arrow" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    <a href="#h-log"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>Activity log<svg class="icon nav-arrow" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    <a href="#h-hist"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Device decisions<svg class="icon nav-arrow" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    <a href="#h-admin"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Administration<svg class="icon nav-arrow" aria-hidden="true"><use href="#i-chevron"/></svg></a>
+  </nav>
+  <p class="search-empty" id="navSearchEmpty" hidden>No matching sections.</p>
+  <div class="sidebar-bottom"><div class="sidebar-device"><strong>ZeroTrustUSB gateway</strong><p>Local device workspace<br>192.168.4.1</p></div><div class="sidebar-account"><span class="avatar" aria-hidden="true">ZT</span><div><strong id="sidebarUser">Administrator</strong><small>Device administrator</small></div></div></div>
+</aside>
+
+<header class="app">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">Z</div>
+    <div>
+      <h1>Device workspace</h1>
+      <p>ZeroTrustUSB / Overview</p>
+    </div>
+  </div>
+  <div class="conn">
+    <div class="appearance-tools"><button type="button" class="btn" id="btnAppearance" aria-pressed="false">Daylight view</button><button type="button" class="btn" id="btnMotion" aria-pressed="true">Motion on</button></div>
+    <span class="conn-pill"><span class="dot live" id="connDot" aria-hidden="true"></span>
+      <span id="connText">Connecting to ESP32</span></span>
+    <span class="conn-pill" id="lastUpdate">Updated —</span>
+    <button type="button" class="btn" id="btnSignOutTop">Sign out</button>
+  </div>
+</header>
+<div class="demo-banner" role="status">
+  <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><strong>LIVE RFID + RGB</strong>
+  <span>Live RFID, RGB, VEML7700, INA219 and MAX3421E USB identification. New USB enrollment requires an admin card; approved devices accept employee cards. Physical USB routing is simulated.</span>
+</div>
+
+<div class="print-head"><strong>ZeroTrustUSB — demo log export.</strong> Real RFID, RGB and enclosure light telemetry; INA219 telemetry live; USB hardware control not integrated.</div>
+<main>
+  <div class="page-heading"><div><p class="eyebrow">WORKSPACE / DEVICE OVERVIEW</p><h1>Your gateway, at a glance.</h1><p class="sub">Device activity, access decisions, and the details that matter.</p></div><div class="heading-actions"><button type="button" class="btn" id="btnPresentation" aria-pressed="false">Presentation mode</button><button type="button" class="btn operator-only" id="btnExcel" disabled>Download Excel <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="btn primary operator-only" href="#h-admin">Manage device <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+  <p class="presentation-note" id="presentationNote" hidden>Presentation mode · read-only view. Card identities are masked and exports are disabled. Live errors and connection status remain visible.</p>
+  <p id="excelFeedback" class="export-feedback" role="status" aria-live="polite"></p>
+  <div class="summary-strip" aria-label="Dashboard summary">
+    <article class="summary-card"><div class="summary-top"><h2>Gateway status</h2><svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg></div><div class="summary-value"><span id="summaryState">Idle</span></div><p class="sub">Current inspection state</p></article>
+    <article class="summary-card"><div class="summary-top"><h2>RFID scans</h2><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><div class="summary-value"><span id="summaryScans">—</span></div><p class="sub">Device counter · current boot</p></article>
+    <article class="summary-card"><div class="summary-top"><h2>Reader status</h2><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></div><div class="summary-value"><span id="summaryReader">Waiting</span></div><p class="sub">Reported RC522 response</p></article>
+    <article class="summary-card"><div class="summary-top"><h2>Card denials</h2><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><div class="summary-value"><span id="summaryDenials">—</span></div><p class="sub">In the available device log</p></article>
+  </div>
+  <div class="grid">
+
+    <!-- OVERVIEW -->
+    <section class="card col-4" aria-labelledby="h-state">
+      <h2 id="h-state">System state</h2>
+      <div class="metric"><span class="v" id="sysState">—</span></div>
+      <p class="sub" id="sysStateNote">Waiting for first sample…</p>
+      <div id="tamperAlert" class="notice caution" role="alert" hidden>
+        <strong>TAMPERED</strong>
+        <p id="tamperMessage"></p>
+      </div>
+      <button type="button" class="btn danger" id="btnClearTamper" hidden disabled>Clear tamper (admin)</button>
+      <p class="sub" id="tamperFeedback" role="status"></p>
+      <dl class="kv" style="margin-top:16px">
+        <dt>Uptime</dt><dd id="uptime">—</dd>
+        <dt>Wi-Fi signal</dt><dd id="rssi">—</dd>
+        <dt>Device port</dt><dd id="portState">—</dd>
+        <dt>Enclosure light</dt><dd id="lightLux">Sensor unavailable.</dd>
+        <dt>Light sensor</dt><dd><span id="lightStatus" class="badge idle" role="status">Sensor unavailable.</span></dd>
+        <dt>Light sample</dt><dd id="lightSample">—</dd>
+        <dt>INA219</dt><dd id="powerSummary">Sensor unavailable.</dd>
+      </dl>
+      <p class="sub">Below 5.00 lux latches a tamper alert and blocks USB requests by policy. Threshold uncalibrated. Physical USB cutoff is not integrated.</p>
+      <h3>USB protection demo <span class="badge warn">SIMULATION</span></h3>
+      <dl class="kv">
+        <dt>Simulated USB data</dt><dd id="simUsbData">Waiting for telemetry</dd>
+        <dt>Simulated USB power</dt><dd id="simUsbPower">Waiting for telemetry</dd>
+      </dl>
+      <div class="toolbar">
+        <button type="button" class="btn" id="btnRequestUsbSimulation" disabled>Request simulated device</button>
+        <button type="button" class="btn" id="btnStartUsbSimulation" disabled>Approve simulated USB</button>
+        <button type="button" class="btn danger" id="btnRejectUsbSimulation" disabled>Reject simulated device</button>
+        <button type="button" class="btn" id="btnStopUsbSimulation" disabled>Stop USB simulation</button>
+      </div>
+      <p class="sub">Uses the real light sensor. USB data and power states here are simulated; no USB switching hardware is controlled.</p>
+      <p class="sub" id="usbSimFeedback" role="status"></p>
+    </section>
+
+    <!-- USB DEVICE -->
+    <section class="card col-8" aria-labelledby="h-usb">
+      <h2 id="h-usb">USB device <span id="usbBadge" class="badge idle">No device</span></h2>
+      <div id="usbEmpty" class="empty">No USB device present. Insert a device to begin inspection.</div>
+      <dl class="kv" id="usbBody" hidden>
+        <dt>Vendor ID</dt><dd id="vid">—</dd>
+        <dt>Product ID</dt><dd id="pid">—</dd>
+        <dt>Manufacturer</dt><dd id="mfr">—</dd>
+        <dt>Product</dt><dd id="prod">—</dd>
+        <dt>Serial</dt><dd id="serial">—</dd>
+        <dt>Declared class</dt><dd id="devclass">—</dd>
+        <dt>Interfaces</dt><dd id="ifaces">—</dd>
+        <dt>Inspection</dt><dd id="inspect">—</dd>
+      </dl>
+      <div class="notice caution">
+        Descriptor inspection reports what a device <em>claims</em> to be. It is not proof that a device is
+        free of malware, and reported identifiers can be copied or spoofed.
+      </div>
+    </section>
+
+    <!-- POWER -->
+    <section class="card col-12" aria-labelledby="h-usb-host">
+      <h2 id="h-usb-host">USB host &amp; card authorization <span id="usbHostReady" class="badge idle">Unavailable</span></h2>
+      <div class="metric"><span class="k">Connected device</span><span id="usbHostIdentity" class="v">No device</span></div>
+      <p id="usbHostDecision" role="status">Waiting for MAX3421E telemetry.</p>
+      <p id="usbHostDiagnostics">Controller communication unavailable. USB VBUS: unverified.</p>
+      <p id="usbHostApproval">New devices require an admin card. Approved devices accept an employee card.</p>
+      <p class="hint">Identification and card checks are real. Computer USB data/power access is simulated; no physical bridge or cutoff is connected. Devices without a USB serial number need an admin card on every connection.</p>
+    </section>
+    <section class="card col-12" aria-labelledby="h-audio">
+      <h2 id="h-audio">Physical speaker test <span id="audioState" class="badge idle">Unavailable</span></h2>
+      <p>GPIO16 → PAM8302. Start with the amplifier trimmer at minimum and use the brief Test Tone first. Fit the PWM filter before testing voice clips.</p>
+      <p>Selected: <span id="audioSelected">None</span> · Software gain: 6.25%</p>
+      <div class="button-row" style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" id="audioTone" class="btn">Test Tone (200 ms)</button>
+        <button type="button" id="audioFah" class="btn">Play Fah</button>
+        <button type="button" id="audioNope" class="btn">Play Nope</button>
+        <button type="button" id="audioApproved" class="btn">Play Approved</button>
+        <button type="button" id="audioStop" class="btn">Stop</button>
+      </div>
+      <p id="audioError" role="status"></p>
+      <p id="audioFiles" class="hint"></p>
+      <p class="hint">These buttons control the physical speaker. They do not grant USB access. Playback is not verified by a microphone.</p>
+    </section>
+    <section class="card col-12" aria-labelledby="h-power">
+      <h2 id="h-power">Live current &amp; power <span id="faultBadge" class="badge idle">Sensor unavailable.</span></h2>
+      <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px">
+        <div>
+          <div class="metric"><span class="v" id="volts">—</span><span class="u">V</span></div>
+          <p class="sub">Bus voltage</p>
+        </div>
+        <div>
+          <div class="metric"><span class="v" id="amps">—</span><span class="u">mA</span></div>
+          <p class="sub">Current draw</p>
+        </div>
+        <div>
+          <div class="metric"><span class="v" id="watts">—</span><span class="u">mW</span></div>
+          <p class="sub">Power</p>
+        </div>
+      </div>
+      <h3>Live current <span class="badge idle" id="currentTrendStatus">Sensor unavailable.</span></h3>
+      <div class="chart-wrap"><canvas id="chart" role="img"
+        aria-label="Live INA219 current graph. Sensor unavailable."></canvas></div>
+      <p class="sub" id="currentWindow">Waiting for INA219 samples.</p>
+      <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px">
+        <div><div class="metric"><span class="v" style="font-size:22px" id="currentMin">—</span><span class="u">mA</span></div><p class="sub">Minimum</p></div>
+        <div><div class="metric"><span class="v" style="font-size:22px" id="currentAverage">—</span><span class="u">mA</span></div><p class="sub">Average</p></div>
+        <div><div class="metric"><span class="v" style="font-size:22px" id="currentPeak">—</span><span class="u">mA</span></div><p class="sub">Peak</p></div>
+      </div>
+      <dl class="kv" style="margin-top:16px">
+        <dt>Selected source</dt><dd id="pwrSource">—</dd>
+        <dt>Current limit</dt><dd id="climit">—</dd>
+        <dt>Power sample</dt><dd id="powerSample">—</dd>
+      </dl>
+      <p class="sub">Real INA219 measurements, separate from USB simulation. Current requires a load wired through VIN+ and VIN−. Calibration assumes a 0.1 ohm (R100) shunt.</p>
+    </section>
+
+    <!-- RFID -->
+    <section class="card col-12 scan-feature" aria-labelledby="h-rfid">
+      <h2 id="h-rfid">RFID recognition &amp; RGB <span class="badge idle" id="scanFreshness">Awaiting telemetry</span></h2>
+      <div class="scan-hero"><div class="scan-art"><div><div class="reader-ring unavailable" id="readerRing" role="img" aria-label="Physical RGB ring status unknown"><div class="reader-card" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg><span>ACCESS CARD</span></div></div><p class="scan-art-caption" id="ringCaption">PHYSICAL RING · UNKNOWN</p></div></div><div class="scan-data">
+      <div class="metric"><span class="v" id="authState" style="font-size:22px">—</span></div>
+      <p class="sub" id="authNote">—</p>
+      <div class="scan-facts"><dl class="kv" style="margin-top:16px">
+        <dt>Badge UID</dt><dd id="badgeUid">—</dd>
+        <dt>Card name / role</dt><dd id="approvedBy">—</dd>
+        <dt>Scanned at boot time</dt><dd id="sessionStart">—</dd>
+      </dl>
+      <dl class="kv" style="margin-top:12px">
+        <dt>Reader</dt><dd id="liveReader">Waiting</dd>
+        <dt>Reader version</dt><dd id="liveReaderVersion">Unavailable</dd>
+        <dt>Physical ring</dt><dd><span id="liveRgbDot" style="display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid #888;margin-right:6px"></span><span id="liveRgb">OFF</span></dd>
+        <dt>Ring state</dt><dd id="liveRingReason">Waiting</dd>
+        <dt>Ring wiring</dt><dd id="liveRingConfig">GPIO42 DIN through 330 ohms</dd>
+        <dt>Card colour</dt><dd id="liveCardColour">OFF</dd>
+        <dt>USB approval</dt><dd id="livePending">No request</dd>
+        <dt>Scan count</dt><dd id="liveScanCount">0</dd>
+      </dl></div>
+      <div class="toolbar"><button type="button" class="btn" id="btnResetCard">Reset last scan</button></div>
+      <p class="sub" id="liveRfidNote">Red: no scan/denied. Yellow: scanning or pending device approval. Blue: admin. Green: employee. Tamper and hardware faults override to red.</p>
+      <p class="sub">MFRC522 SPI: SS/SDA GPIO8, RST GPIO7, SCK GPIO12, MOSI GPIO11, MISO GPIO13; 3V3 power, IRQ unused. VEML7700 and INA219 stay on I2C GPIO17/18.</p>
+      <div class="notice neutral">
+        A badge UID identifies which card was presented. It is not cryptographic proof of identity.
+      </div>
+      </div></div>
+    </section>
+
+    <!-- OBSERVED RFID ATTEMPTS: THE AVAILABLE DEVICE LOG, NOT LIFETIME TOTALS -->
+    <section class="card col-12" aria-labelledby="h-attempts">
+      <h2 id="h-attempts">Access activity <span id="attemptStatus" class="badge idle">Awaiting telemetry</span></h2>
+      <div class="attempt-layout">
+        <div class="attempt-chart" id="attemptChart" role="img" aria-label="No RFID attempt data received">
+          <div class="attempt-column"><strong id="attemptAdmin">—</strong><div class="attempt-track"><div class="attempt-fill" id="attemptAdminBar"></div></div><span>Admin recognized</span></div>
+          <div class="attempt-column"><strong id="attemptEmployee">—</strong><div class="attempt-track"><div class="attempt-fill" id="attemptEmployeeBar"></div></div><span>Employee recognized</span></div>
+          <div class="attempt-column"><strong id="attemptDenied">—</strong><div class="attempt-track"><div class="attempt-fill" id="attemptDeniedBar"></div></div><span>Card denied</span></div>
+          <div class="attempt-column"><strong id="attemptOther">—</strong><div class="attempt-track"><div class="attempt-fill" id="attemptOtherBar"></div></div><span>Unclassified RFID</span></div>
+        </div>
+        <div class="attempt-summary"><article><small>RFID events in available log</small><strong id="attemptTotal">—</strong></article><article><small>Recognized in available log</small><strong id="attemptRecognized">—</strong></article><article><small>Denied in available log</small><strong id="attemptDeniedTotal">—</strong></article><article><small>Device scan counter · this boot</small><strong id="attemptBootCounter">—</strong></article></div>
+      </div>
+      <p class="sub attempt-scope" id="attemptScope">Waiting for device telemetry. Recognition outcomes are separate from USB device approvals.</p>
+    </section>
+
+    <!-- CONTROLS -->
+    <section class="card col-6" aria-labelledby="h-ctl">
+      <h2 id="h-ctl">Controls <span class="badge warn">USB not integrated</span></h2>
+
+      <div class="ctl">
+        <span class="ctl-label">
+          <span class="t" id="lbl-data">USB data routing</span>
+          <span class="d">Which host the data lines connect to</span>
+        </span>
+        <span class="seg" role="group" aria-labelledby="lbl-data">
+          <button type="button" data-ctl="data" data-val="none">Disconnected</button>
+          <button type="button" data-ctl="data" data-val="inspect">Inspection</button>
+          <button type="button" data-ctl="data" data-val="host">Computer</button>
+        </span>
+      </div>
+
+      <div class="ctl">
+        <span class="ctl-label">
+          <span class="t" id="lbl-src">Power source</span>
+          <span class="d">Board supply or the protected computer's VBUS</span>
+        </span>
+        <span class="seg" role="group" aria-labelledby="lbl-src">
+          <button type="button" data-ctl="source" data-val="board">Board 5 V</button>
+          <button type="button" data-ctl="source" data-val="vbus">Computer VBUS</button>
+        </span>
+      </div>
+
+      <div class="ctl">
+        <span class="ctl-label">
+          <span class="t" id="lbl-pwr">USB power</span>
+          <span class="d">Enable or disable power to the connected device</span>
+        </span>
+        <span class="seg" role="group" aria-labelledby="lbl-pwr">
+          <button type="button" data-ctl="power" data-val="off">Off</button>
+          <button type="button" data-ctl="power" data-val="on">On</button>
+        </span>
+      </div>
+
+      <div class="ctl">
+        <span class="ctl-label">
+          <span class="t">Emergency disconnect</span>
+          <span class="d">Cuts data and power together. May interrupt a transfer.</span>
+        </span>
+        <button type="button" class="btn danger" id="btnEmergency">Disconnect now</button>
+      </div>
+
+
+      <div class="ctl">
+        <span class="ctl-label">
+          <span class="t">NeoPixel ring / live hardware</span>
+          <span class="d">GPIO42 now carries NeoPixel data. The separate LED blink is disabled.</span>
+        </span>
+        <span class="seg" role="group" aria-label="Inspection process">
+          <button type="button" id="btnPause">Separate LED demo disabled</button>
+          <button type="button" id="btnResume">Refresh live status</button>
+        </span>
+      </div>
+
+      <div class="ctl">
+        <span class="ctl-label">
+          <span class="t">Active session</span>
+          <span class="d">Ends the current authorization and returns to disconnected</span>
+        </span>
+        <button type="button" class="btn" id="btnEndSession">End session</button>
+      </div>
+
+      <div class="notice caution" id="ctlFeedback" role="status" aria-live="polite">
+        USB data and power are simulated. The real NeoPixel ring uses GPIO42; no separate LED blink runs on that pin.
+      </div>
+    </section>
+
+    <!-- LOG -->
+    <section class="card col-6" aria-labelledby="h-log">
+      <h2 id="h-log">Activity log <span class="badge idle" id="logClock">Uptime clock</span></h2>
+      <ul class="log" id="log" aria-live="polite"></ul>
+      <p class="sub" style="margin-top:12px">
+        Timestamps are elapsed time since boot, not wall-clock time. The device has no real-time clock
+        and is not synchronised to an NTP server.
+      </p>
+    </section>
+
+
+
+    <!-- DEVICE HISTORY -->
+    <section class="card col-12" aria-labelledby="h-hist">
+      <h2 id="h-hist">Device decisions
+        <span>
+          <button type="button" class="btn-sm" id="btnPrintLogs">Print</button>
+          <button type="button" class="btn-sm" id="btnEmailLogs">Email</button>
+        </span>
+      </h2>
+      <div class="hist-tabs" role="group" aria-label="Filter device decisions">
+        <button type="button" class="ok"  id="hTabOk"  aria-pressed="true">Approved <span id="okCount">(0)</span></button>
+        <button type="button" class="bad" id="hTabBad" aria-pressed="false">Blocked <span id="badCount">(0)</span></button>
+      </div>
+      <div class="toolbar">
+        <input type="search" id="histSearch" placeholder="Search by VID, PID, product or person" aria-label="Search device decisions">
+      </div>
+      <div class="tbl-wrap">
+        <table><caption class="sr-only">History of approved and blocked USB devices</caption>
+          <thead><tr>
+            <th scope="col">Time</th><th scope="col">VID</th><th scope="col">PID</th>
+            <th scope="col">Product</th><th scope="col">Serial</th>
+            <th scope="col">Interfaces</th><th scope="col">Decided by</th><th scope="col">Reason</th>
+          </tr></thead>
+          <tbody id="histRows"></tbody></table>
+      </div>
+    </section>
+
+    <details id="hardwareDetails" class="hardware-details col-12"><summary>Hardware details <span class="badge idle">INA219 telemetry / USB hardware pending</span></summary><div class="grid" id="hardwareGrid"></div></details>
+
+    <!-- ADMINISTRATION -->
+    <section class="card col-12" aria-labelledby="h-admin">
+      <div class="admin-head">
+        <h2 id="h-admin" style="margin:0">Administration <span class="badge info">Firmware login</span></h2>
+        <div class="conn">
+          <span class="role-chip viewer" id="roleChip"><span class="dot off" aria-hidden="true"></span>
+            <span id="roleText">Signed out</span></span>
+          <button type="button" class="btn" id="btnSignOut" hidden>Sign out</button>
+        </div>
+      </div>
+
+      <!-- sign in -->
+      <div id="signInBox" class="notice neutral">Sign in through the device login screen to access this workspace.</div>
+
+      <!-- admin body -->
+      <div id="adminBody" hidden>
+        <div class="tabs" role="tablist" aria-label="Administration sections">
+          <button type="button" role="tab" id="tab-cards"  aria-controls="pan-cards"  aria-selected="true">RFID cards</button>
+          <button type="button" role="tab" id="tab-policy" aria-controls="pan-policy" aria-selected="false">Device policy</button>
+          <button type="button" role="tab" id="tab-device" aria-controls="pan-device" aria-selected="false">Current device</button>
+          <button type="button" role="tab" id="tab-config" aria-controls="pan-config" aria-selected="false">Configuration</button>
+          <button type="button" role="tab" id="tab-audit"  aria-controls="pan-audit"  aria-selected="false">Admin log</button>
+        </div>
+
+        <!-- cards -->
+        <div class="panel" id="pan-cards" role="tabpanel" aria-labelledby="tab-cards">
+          <div class="form-row">
+            <div class="field"><label for="cUid">Card UID</label>
+              <input type="text" id="cUid" placeholder="04:A3:2B:9C" autocomplete="off" maxlength="32"></div>
+            <div class="field"><label for="cOwner">Owner name</label>
+              <input type="text" id="cOwner" placeholder="Shreya Ranabhat" autocomplete="off" maxlength="60"></div>
+            <div class="field"><label for="cRole">Card role</label>
+              <select id="cRole"><option value="employee">Employee</option><option value="admin">Administrator</option></select></div>
+            <div class="field"><button type="button" class="btn primary" id="btnAddCard">Add card</button></div>
+          </div>
+          <p class="sub">Use the complete scanned UID (4, 7 or 10 bytes). Cards are saved on the ESP32; remove and retap after changes. Maximum: 32 cards.</p>
+          <p class="err-txt" id="cardErr"></p>
+          <div class="toolbar">
+            <input type="search" id="cardSearch" placeholder="Search by UID or owner" aria-label="Search RFID cards">
+            <span class="sub" id="cardCount">0 cards</span>
+          </div>
+          <div class="tbl-wrap">
+            <table><caption class="sr-only">Registered RFID cards</caption>
+              <thead><tr><th scope="col">UID</th><th scope="col">Owner</th><th scope="col">Role</th>
+                <th scope="col">Status</th><th scope="col" style="text-align:right">Actions</th></tr></thead>
+              <tbody id="cardRows"></tbody></table>
+          </div>
+        </div>
+
+        <!-- policy -->
+        <div class="panel" id="pan-policy" role="tabpanel" aria-labelledby="tab-policy" hidden>
+          <div class="form-row">
+            <div class="field"><label for="pVid">Vendor ID (hex)</label>
+              <input type="text" id="pVid" placeholder="0781" autocomplete="off" maxlength="6"></div>
+            <div class="field"><label for="pPid">Product ID (hex)</label>
+              <input type="text" id="pPid" placeholder="5583" autocomplete="off" maxlength="6"></div>
+            <div class="field"><label for="pSerial">Serial (optional)</label>
+              <input type="text" id="pSerial" placeholder="Any serial" autocomplete="off" maxlength="48"></div>
+            <div class="field"><label for="pList">List</label>
+              <select id="pList"><option value="allow">Allow</option><option value="block">Block</option></select></div>
+            <div class="field"><button type="button" class="btn primary" id="btnAddPolicy">Add entry</button></div>
+          </div>
+          <p class="err-txt" id="policyErr"></p>
+          <div class="toolbar">
+            <input type="search" id="policySearch" placeholder="Search by VID, PID, serial or note" aria-label="Search device policy">
+            <span class="sub" id="policyCount">0 entries</span>
+          </div>
+          <div class="tbl-wrap">
+            <table><caption class="sr-only">USB device policy entries</caption>
+              <thead><tr><th scope="col">VID</th><th scope="col">PID</th><th scope="col">Serial</th>
+                <th scope="col">List</th><th scope="col" style="text-align:right">Actions</th></tr></thead>
+              <tbody id="policyRows"></tbody></table>
+          </div>
+          <div class="notice caution">
+            A policy match means a device&rsquo;s reported identifiers matched an entry. Reported identifiers
+            can be copied or spoofed, so a match is not proof the device is safe.
+          </div>
+        </div>
+
+        <!-- current device -->
+        <div class="panel" id="pan-device" role="tabpanel" aria-labelledby="tab-device" hidden>
+          <dl class="kv" style="max-width:420px">
+            <dt>Device present</dt><dd id="adDevPresent">—</dd>
+            <dt>Vendor / Product</dt><dd id="adDevIds">—</dd>
+            <dt>Authorization</dt><dd id="adDevAuth">—</dd>
+          </dl>
+          <div class="toolbar" style="margin-top:16px">
+            <button type="button" class="btn primary" id="btnApprove">Approve this device</button>
+            <button type="button" class="btn" id="btnReject">Reject</button>
+            <button type="button" class="btn danger" id="btnRevoke">Revoke authorization</button>
+          </div>
+          <p class="err-txt" id="devErr"></p>
+          <div class="notice caution">
+            USB approval and routing are not integrated. Reject records request metadata only. A recognized card never approves a USB device.
+          </div>
+        </div>
+
+        <!-- config -->
+        <div class="panel" id="pan-config" role="tabpanel" aria-labelledby="tab-config" hidden>
+          <p class="sub" style="margin-bottom:14px">
+            Export the saved ESP32 card registry. Add, rename, enable/disable and remove cards in the RFID cards tab. Import and USB policy editing are unavailable.
+          </p>
+          <div class="toolbar">
+            <button type="button" class="btn primary" id="btnExport">Export JSON</button>
+            <span class="btn file-btn">Import JSON<input type="file" id="fileImport" accept="application/json,.json"></span>
+            <button type="button" class="btn danger" id="btnReset">Reset configuration</button>
+          </div>
+          <p class="err-txt" id="cfgErr"></p>
+          <div class="notice neutral">
+            Cards are saved in ESP32 nonvolatile storage and shared by connected browsers. Changes survive reboot and filesystem uploads. Removed, disabled and unregistered cards are denied. Admin cards enroll new USB devices; employee cards authorize previously approved devices. Cards do not grant browser login.
+          </div>
+        </div>
+
+        <!-- audit -->
+        <div class="panel" id="pan-audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+          <div class="toolbar">
+            <input type="search" id="auditSearch" placeholder="Search administrative events" aria-label="Search admin log">
+            <button type="button" class="btn" id="btnClearAudit">Clear log</button>
+          </div>
+          <ul class="log" id="auditLog" aria-live="polite"></ul>
+          <p class="sub" style="margin-top:12px">
+            Administrative events come from the firmware. Times are elapsed since boot; the latest 32 events are kept in RAM.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="app">
+  <p><strong>Live hardware telemetry.</strong> Hosted on this ESP32 from LittleFS and mirrored to the HX8357D TFT. MAX3421E identifies connected USB devices; RFID cards control registration and simulated access. Physical USB routing and power switching remain unimplemented. Sensor readings are real; USB VBUS is unverified.</p>
+</footer>
+</div><!-- /app-shell -->
+
+<script>
+"use strict";
+
+/* ============================================================================
+ * 1. DASHBOARD STATE
+ * --------------------------------------------------------------------------
+ * The single documented shape the UI renders from. Every field is either a
+ * real reading, or null when unknown/not implemented. Never substitute a
+ * placeholder number for a missing reading.
+ * ==========================================================================*/
+const DashboardState = {
+  meta: {
+    mode: "live",          // "demo" | "live"
+    link: "live",          // "live" | "stale" | "offline"
+    lastUpdate: null,      // epoch ms of last successful sample
+    uptimeSec: 0,
+    rssiDbm: null          // null when unknown
+  },
+  system: {
+    state: "IDLE",         // IDLE | INSPECTING | AWAITING_AUTH | AUTHORIZED | BLOCKED | FAULT
+    paused: false,         // operator hold on the inspection pipeline
+    note: "",
+    portState: "disconnected"   // disconnected | inspection | host
+  },
+  usb: {
+    present: false,
+    vid: null, pid: null,
+    manufacturer: null, product: null, serial: null,
+    deviceClass: null,
+    interfaces: [],        // array of strings
+    inspection: "none"     // none | running | passed | rejected
+  },
+  power: {
+    volts: null, milliamps: null, milliwatts: null,
+    source: null,          // "board" | "vbus" | null
+    currentLimitMa: null,
+    fault: false,
+    history: []            // [{t, v, mA}] bounded
+  },
+  auth: {
+    state: "none",         // none | awaiting | approved | denied
+    badgeUid: null,
+    approvedBy: null,
+    sessionStartSec: null
+  },
+  log: []                  // [{tSec, level, msg}] bounded, newest first
+};
+
+const LIMITS = { history: 60, log: 60 };
+
+/* ============================================================================
+ * 2. DATA ACCESS LAYER
+ * --------------------------------------------------------------------------
+ * Swap DEMO_SOURCE for LIVE_SOURCE when the firmware is ready. Nothing
+ * outside this section needs to change.
+ *
+ * PROPOSED future API (NOT yet implemented in firmware):
+ *   GET  /api/state      -> JSON matching DashboardState
+ *   GET  /api/events     -> Server-Sent Events stream of state deltas
+ *   POST /api/control    -> { control, value, csrf }  ->  { ok, state }
+ *
+ * Any state-changing request will need a CSRF token plus a local
+ * authorization step. Being on the same network is NOT authorization.
+ * ==========================================================================*/
+
+let liveHardware = null;
+let lastPowerSampleKey = "";
+function validPowerSample(raw) {
+  const p=raw?.sensors;
+  return p?.powerConnected===true &&
+    [p.voltage,p.current,p.power,p.powerSampledAtMs].every(Number.isFinite) &&
+    p.voltage>=0 && p.voltage<=26 && p.power>=0 &&
+    Number.isFinite(raw.uptimeMs) && raw.uptimeMs-p.powerSampledAtMs>=0 &&
+    raw.uptimeMs-p.powerSampledAtMs<=1500;
+}
+let liveCards = [], cardsEditable=false, cardsBusy=false, cardsRevision=null;
+function applyCards(data){
+  if(!Array.isArray(data.cards)) throw new Error("Upload the updated card-management firmware.");
+  liveCards=data.cards.map(c=>({uid:c.uid,owner:c.name,role:c.role.toLowerCase(),enabled:c.enabled!==false}));
+  cardsEditable=data.editable===true; cardsRevision=data.revision;
+}
+async function refreshCards(){
+  try{applyCards(await authRequest("/api/cards"));}
+  catch(e){cardsEditable=false;adminFeedback("cardErr",e.message,true);}
+  renderCards(); renderSession();
+}
+async function changeCard(operation,values){
+  ADMIN_SOURCE.requireAdmin();
+  if(!cardsEditable || cardsBusy || DashboardState.meta.link!=="live") throw new Error("Wait for a live, editable firmware registry.");
+  cardsBusy=true; renderSession(); renderCards();
+  try{applyCards(await authRequest("/api/cards/"+operation,{method:"POST",body:new URLSearchParams(values)}));}
+  finally{cardsBusy=false;renderSession();renderCards();}
+}
+const LIVE_SOURCE = {
+  async readState(){
+    const raw=await authRequest("/api/state");
+    if(!raw.card || !raw.rgb || !raw.usb) throw new Error("Upload the RFID/RGB firmware first.");
+    const newBoot=liveHardware?.bootId!==raw.bootId;
+    liveHardware=raw;
+    const s=DashboardState;
+    s.meta.mode="live"; s.meta.lastUpdate=Date.now(); s.meta.uptimeSec=raw.uptimeMs/1000;
+    s.meta.rssiDbm=null;
+    s.system.state=raw.tamper?.latched?"TAMPERED":raw.usb.state==="blocked_sensor"?"FAULT":raw.usb.state==="awaiting_approval"?"AWAITING_AUTH":"IDLE";
+    s.system.note=raw.tamper?.latched?
+      "Tamper lock active. USB requests blocked by policy; physical USB cutoff is not integrated.":
+      raw.usb.state==="blocked_sensor"?"Sensor unavailable. USB requests blocked by policy; physical USB cutoff is not integrated.":
+      raw.usbHost?.present?raw.usbHost.status+". Physical routing remains simulated.":
+      "RFID and sensor telemetry live. USB identification available through MAX3421E; physical routing remains simulated.";
+    if(raw.usbHost?.present && !raw.tamper?.latched && raw.usb.state!=="blocked_sensor")
+      s.system.state=raw.usbHost.accessGranted?"AUTHORIZED":raw.usbHost.status.startsWith("Denied")?"BLOCKED":"AWAITING_AUTH";
+    s.system.portState="disconnected";
+    Object.assign(s.usb,{present:false,inspection:"none",vid:null,pid:null,interfaces:[]});
+    if(raw.usbHost?.present) Object.assign(s.usb,{present:true,
+      inspection:raw.usbHost.identified?"passed":"running",
+      vid:Number(raw.usbHost.vid).toString(16).padStart(4,"0"),
+      pid:Number(raw.usbHost.pid).toString(16).padStart(4,"0")});
+    if(newBoot) { s.power.history=[]; lastPowerSampleKey=""; }
+    if(validPowerSample(raw)) {
+      const p=raw.sensors,key=raw.bootId+":"+p.powerSampleId;
+      Object.assign(s.power,{volts:p.voltage,milliamps:p.current,milliwatts:p.power,source:null,currentLimitMa:null,fault:false});
+      if(key!==lastPowerSampleKey) {
+        const t=p.powerSampledAtMs/1000,last=s.power.history.at(-1);
+        if(last && (t<=last.t || t-last.t>2.5)) s.power.history=[];
+        s.power.history.push({t,v:p.voltage,mA:p.current});
+        s.power.history=s.power.history.slice(-LIMITS.history);lastPowerSampleKey=key;
+      }
+    } else {
+      Object.assign(s.power,{volts:null,milliamps:null,milliwatts:null,source:null,currentLimitMa:null,fault:false,history:[]});
+      lastPowerSampleKey="";
+    }
+    s.auth.state=raw.usb.state==="awaiting_approval"?"awaiting":raw.usb.state==="denied"?"denied":"none";
+    s.auth.badgeUid=raw.card.uid || null; s.auth.approvedBy=null; s.auth.sessionStartSec=null;
+    s.log=[...raw.log].reverse().map(e=>({tSec:e.atMs/1000,kind:e.kind,level:e.kind==="tamper"||e.kind==="rfid"&&e.message.includes("access_denied")?"err":e.kind==="admin"?"warn":"info",msg:e.message}));
+    return s;
+  },
+  async sendCommand(){throw new Error("USB routing and power backend is not integrated.");}
+};
+const SOURCE=LIVE_SOURCE;
+const IS_DEMO=false;
+
+/* ============================================================================
+ * 3. HELPERS
+ * ==========================================================================*/
+const $ = id => document.getElementById(id);
+let presentationMode=false;
+let previousScan=null;
+let lastLogSignature="",lastLogHead="";
+function privateDisplay(value){return presentationMode && value ? "Hidden for presentation" : value;}
+function resetPresentation(){
+  presentationMode=false;document.body?.classList?.remove("presentation-mode");
+  $("btnPresentation").setAttribute("aria-pressed","false");
+  setText($("btnPresentation"),"Presentation mode");$("presentationNote").hidden=true;
+}
+
+/** Safe text write. Never use innerHTML for device-supplied strings. */
+function setText(el, value, fallback){
+  if(!el) return;
+  el.textContent = (value === null || value === undefined || value === "")
+    ? (fallback !== undefined ? fallback : "—")
+    : String(value);
+}
+
+function pushLog(s, level, msg){
+  s.log.unshift({ tSec:s.meta.uptimeSec, level, msg });
+  if(s.log.length > LIMITS.log) s.log.pop();
+}
+
+function fmtUptime(sec){
+  if(sec === null || sec === undefined) return "—";
+  const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), x=Math.floor(sec%60);
+  return (h?h+"h ":"") + (h||m?m+"m ":"") + x + "s";
+}
+
+function rssiLabel(d){
+  if(d === null) return "Unknown";
+  const q = d >= -55 ? "Excellent" : d >= -67 ? "Good" : d >= -78 ? "Fair" : "Weak";
+  return d + " dBm (" + q + ")";
+}
+
+const STATE_STYLE = {
+  TAMPERED: ["err", "TAMPERED"],
+  IDLE:          ["idle","Idle"],
+  INSPECTING:    ["info","Inspecting"],
+  AWAITING_AUTH: ["warn","Awaiting approval"],
+  AUTHORIZED:    ["ok","Authorized"],
+  BLOCKED:       ["err","Blocked"],
+  FAULT:         ["err","Fault"]
+};
+
+/* ============================================================================
+ * 4. RENDER
+ * ==========================================================================*/
+function render(s){
+  // connection
+  const dot=$("connDot"), ct=$("connText");
+  dot.className = "dot " + (s.meta.link==="live"?"live":s.meta.link==="stale"?"stale":"off");
+  setText(ct, s.meta.link==="live" ? (IS_DEMO?"Demo stream active":"Connected")
+          : s.meta.link==="stale" ? "Stale, no recent update" : "Offline");
+  setText($("lastUpdate"), s.meta.lastUpdate
+    ? "Updated " + new Date(s.meta.lastUpdate).toLocaleTimeString() : "Updated —");
+
+  // system
+  const st = STATE_STYLE[s.system.state] || ["idle", s.system.state];
+  setText($("sysState"), st[1]);
+  setText($("summaryState"), st[1]);
+  $("sysState").style.color = st[0]==="ok"?"var(--green)":st[0]==="warn"?"var(--amber)"
+                            : st[0]==="err"?"var(--red)":st[0]==="info"?"var(--cyan)":"var(--text)";
+  setText($("sysStateNote"), s.system.note, "—");
+  setText($("uptime"), fmtUptime(s.meta.uptimeSec));
+  setText($("rssi"), rssiLabel(s.meta.rssiDbm));
+  setText($("portState"),
+    s.system.portState==="host" ? "Protected computer"
+    : s.system.portState==="inspection" ? "Inspection host" : "Disconnected");
+
+  // Enclosure light shares the cached hardware sample with Serial Monitor.
+  // A failed API poll or old sample must never leave a live-looking lux value.
+  const light=liveHardware?.sensors;
+  const lightFresh=s.meta.link==="live" && Date.now()-s.meta.lastUpdate<2500 &&
+    Number.isFinite(light?.lightSampledAtMs) &&
+    liveHardware.uptimeMs-light.lightSampledAtMs>=0 &&
+    liveHardware.uptimeMs-light.lightSampledAtMs<=1500;
+  const lightAvailable=lightFresh && light?.lightConnected===true &&
+    typeof light.lux==="number" && Number.isFinite(light.lux) && light.lux>=0;
+  setText($("lightLux"),lightAvailable?light.lux.toFixed(2)+" lux":"Sensor unavailable.");
+  setText($("lightStatus"),lightAvailable?"Connected":"Sensor unavailable.");
+  $("lightStatus").className="badge "+(lightAvailable?"ok":"warn");
+  setText($("lightSample"),lightAvailable?
+    "#"+light.lightSampleId+" at "+light.lightSampledAtMs+" ms uptime":null);
+  const tamper=liveHardware?.tamper;
+  const tampered=tamper?.latched===true;
+  $("tamperAlert").hidden=!tampered;
+  setText($("tamperMessage"),tampered?
+    (s.meta.link!=="live"?"Last known alarm. Reconnect to check current status. ":"")+
+    "Enclosure light fell below 5.00 lux, or a stored tamper lock was restored. USB requests are blocked by policy. Physical USB disconnection is not integrated. Restore light, then clear as admin.":"");
+  $("btnClearTamper").hidden=!tampered;
+  $("btnClearTamper").disabled=!tampered || !lightAvailable || light.lux<5 ||
+    authenticatedSession?.role!=="admin" || presentationMode;
+  const simulation=liveHardware?.usbSimulation;
+  const audio=liveHardware?.speaker;
+  const audioFresh=s.meta.link==="live" && Date.now()-s.meta.lastUpdate<2500 && !!audio;
+  const audioAllowed=audioFresh && audio.pwmReady && authenticatedSession?.role==="admin" && !presentationMode;
+  setText($("audioState"),audioFresh?audio.state:"Unavailable");
+  $("audioState").className="badge "+(!audioFresh || audio.error?"warn":audio.playing?"info":"idle");
+  setText($("audioSelected"),audioFresh && audio.selected?audio.selected:"None");
+  setText($("audioError"),audioFresh?audio.error:"Speaker telemetry unavailable.");
+  setText($("audioFiles"),audioFresh?(audio.files||[]).filter(f=>!f.available).map(f=>f.path+": "+f.error).join(" · "):"");
+  $("audioTone").disabled=!audioAllowed;
+  $("audioStop").disabled=!audioAllowed;
+  for(const [id,path] of [["audioFah","/audio/fah.wav"],["audioNope","/audio/nope.wav"],["audioApproved","/audio/approved.wav"]])
+    $(id).disabled=!audioAllowed || !audio.files?.some(f=>f.path===path && f.available===true);
+  const host=liveHardware?.usbHost;
+  const hostFresh=s.meta.link==="live" && Date.now()-s.meta.lastUpdate<2500 && !!host;
+  setText($("usbHostReady"),hostFresh && host.ready?"MAX3421E ready":"MAX3421E unavailable");
+  $("usbHostReady").className="badge "+(hostFresh && host.ready?"ok":"warn");
+  setText($("usbHostIdentity"),hostFresh && host.present?host.identity:"No device");
+  setText($("usbHostDecision"),hostFresh?host.status:"USB telemetry unavailable. Reconnect to check authorization.");
+  setText($("usbHostDiagnostics"),hostFresh?
+    "Controller SPI: "+(host.controllerConnected?"responding (revision 0x"+Number(host.revision).toString(16)+")":"unavailable")+
+    ". USB enumeration: "+(host.enumerated?"completed":"not completed")+". USB VBUS: unverified.":
+    "Controller communication unavailable. USB VBUS: unverified.");
+  setText($("usbHostApproval"),!hostFresh?"Authorization unavailable":
+    !host.present?"Plug a device into the MAX3421E USB port, then tap a card.":
+    host.accessGranted?"Access authorized (simulation only)":
+    host.approved?"Already approved USB: employee ID required. Tap your employee card.":
+    host.present?"New device: only an admin card can approve it":"Plug a device into the MAX3421E USB port, then tap a card.");
+  const simulationFresh=s.meta.link==="live" && !!simulation;
+  setText($("simUsbData"),!simulationFresh?"Unavailable (simulation)":
+    simulation.dataConnected?"Connected (simulation)":"Disconnected (simulation)");
+  setText($("simUsbPower"),!simulationFresh?"Unavailable (simulation)":
+    simulation.powerOn?"ON (simulation)":"OFF (simulation)");
+  const canSimulate=simulationFresh && authenticatedSession?.role==="admin" && !presentationMode && host?.present!==true;
+  const pendingSimulation=liveHardware?.usb.state==="awaiting_approval";
+  $("btnRequestUsbSimulation").disabled=!canSimulate || !lightAvailable || light.lux<5 ||
+    tampered || tamper?.usbPolicyBlocked!==false || simulation?.dataConnected===true || pendingSimulation;
+  $("btnStartUsbSimulation").disabled=!canSimulate || !lightAvailable || light.lux<5 ||
+    tampered || tamper?.usbPolicyBlocked!==false || simulation?.dataConnected===true || !pendingSimulation;
+  $("btnRejectUsbSimulation").disabled=!canSimulate || !pendingSimulation || tampered || !lightAvailable;
+  $("btnStopUsbSimulation").disabled=!canSimulate || simulation?.dataConnected!==true;
+
+  // usb
+  const ub=$("usbBadge");
+  ub.className = "badge " + (s.usb.inspection==="passed"?"ok"
+                 : s.usb.inspection==="running"?"info"
+                 : s.usb.inspection==="rejected"?"err":"idle");
+  setText(ub, s.usb.present
+    ? (s.usb.inspection==="running"?"Inspecting"
+      :s.usb.inspection==="passed"?"Descriptors read"
+      :s.usb.inspection==="rejected"?"Rejected":"Present")
+    : "No device");
+  $("usbEmpty").hidden = s.usb.present;
+  $("usbBody").hidden = !s.usb.present;
+  if(s.usb.present){
+    setText($("vid"), s.usb.vid); setText($("pid"), s.usb.pid);
+    setText($("mfr"), s.usb.manufacturer, "Not reported");
+    setText($("prod"), s.usb.product, "Not reported");
+    setText($("serial"), s.usb.serial, "Not reported");
+    setText($("devclass"), s.usb.deviceClass);
+    setText($("ifaces"), s.usb.interfaces.length ? s.usb.interfaces.join(", ") : null, "None declared");
+    setText($("inspect"),
+      s.usb.inspection==="passed" ? "Descriptors read, policy matched"
+      : s.usb.inspection==="running" ? "In progress"
+      : s.usb.inspection==="rejected" ? "Rejected by policy" : "—");
+  }
+
+  // power
+  const powerAvailable=s.meta.link==="live" && Date.now()-s.meta.lastUpdate<2500 && validPowerSample(liveHardware);
+  setText($("volts"), powerAvailable?s.power.volts.toFixed(3):null);
+  setText($("amps"), powerAvailable?s.power.milliamps.toFixed(2):null);
+  setText($("watts"), powerAvailable?s.power.milliwatts.toFixed(2):null);
+  setText($("powerSummary"),powerAvailable?s.power.volts.toFixed(3)+" V / "+
+    s.power.milliamps.toFixed(2)+" mA / "+s.power.milliwatts.toFixed(2)+" mW":"Sensor unavailable.");
+  setText($("powerSample"),powerAvailable?"#"+liveHardware.sensors.powerSampleId+
+    " at "+liveHardware.sensors.powerSampledAtMs+" ms uptime":null);
+  const fb=$("faultBadge");
+  fb.className = "badge " + (s.power.fault?"err":"ok");
+  setText(fb, s.power.fault ? "Overcurrent fault" : "No fault");
+  setText($("pwrSource"),
+    s.power.source==="board" ? "Board 5 V supply"
+    : s.power.source==="vbus" ? "Computer VBUS" : null, "Not selected");
+  setText($("climit"), s.power.currentLimitMa===null?null:s.power.currentLimitMa+" mA", "Not configured");
+  drawChart(powerAvailable?s.power.history:[]);
+
+  // auth
+  const A = { none:["No active session","No badge presented."],
+              awaiting:["Awaiting approval","Tap a badge or approve from an authenticated session."],
+              approved:["Approved","Session is active."],
+              denied:["Denied","Approval was refused."] }[s.auth.state] || ["—","—"];
+  setText($("authState"), A[0]);
+  $("authState").style.color = s.auth.state==="approved"?"var(--green)"
+    : s.auth.state==="awaiting"?"var(--amber)"
+    : s.auth.state==="denied"?"var(--red)":"var(--text)";
+  setText($("authNote"), A[1]);
+  setText($("badgeUid"), s.auth.badgeUid, "None");
+  setText($("approvedBy"), s.auth.approvedBy, "—");
+  setText($("sessionStart"), s.auth.sessionStartSec===null?null:fmtUptime(s.auth.sessionStartSec), "—");
+
+  setText($("portState"), tamper?.usbPolicyBlocked?"Policy blocked; physical cutoff not integrated":"Not integrated");
+  setText($("rssi"), "AP-only (no upstream signal)");
+  setText($("usbBadge"),hostFresh && host?.present?host.identified?"Descriptors read":"Identifying":"No enumerated device");
+  setText($("usbEmpty"),hostFresh?host.status+". See USB host & card authorization for the current decision.":"MAX3421E telemetry unavailable.");
+  setText($("faultBadge"), powerAvailable?"INA219 connected":"Sensor unavailable.");
+  $("faultBadge").className="badge "+(powerAvailable?"ok":"warn");
+  setText($("pwrSource"), "INA219 VIN- bus (measurement only)");
+  setText($("climit"), "Not configured (telemetry only)");
+  if(liveHardware){
+    const c=liveHardware.card;
+    const label={no_scan:"No card scanned",admin_recognized:"Admin recognized",employee_recognized:"Employee recognized",access_denied:"Access denied"};
+    setText($("authState"),label[c.result]||c.result);
+    $("authState").style.color=c.colour==="RED"?"var(--red)":c.colour==="GREEN"?"var(--green)":c.colour==="BLUE"?"var(--cyan)":"var(--text)";
+    setText($("authNote"),hostFresh && host.present?host.status:"Tap a card after connecting a USB device. Browser login is separate.");
+    setText($("badgeUid"),privateDisplay(c.uid)||"None");
+    setText($("approvedBy"),c.name ? privateDisplay(c.name)+" / "+c.role : "None");
+    setText($("sessionStart"),c.scannedAtMs===null?null:fmtUptime(c.scannedAtMs/1000));
+    const readerFresh=s.meta.link==="live";
+    setText($("liveReader"),!readerFresh?"Last known: "+(liveHardware.reader.ready?"connected":"unavailable"):
+      liveHardware.reader.ready?"MFRC522 responding":"Reader unavailable.");
+    const version=liveHardware.reader.version;
+    setText($("liveReaderVersion"),liveHardware.reader.ready && Number.isInteger(version)?
+      (readerFresh?"":"Last known: ")+"0x"+version.toString(16).toUpperCase().padStart(2,"0"):"Unavailable");
+    setText($("liveRgb"),liveHardware.rgb.colour);
+    setText($("liveRingReason"),liveHardware.rgb.reason || "Reported ring colour: "+liveHardware.rgb.colour);
+    setText($("liveRingConfig"),Number.isInteger(liveHardware.rgb.pin)?
+      "GPIO"+liveHardware.rgb.pin+" DIN / "+liveHardware.rgb.ledCount+" pixels configured":
+      "Pin not reported. Upload the latest firmware.");
+    $("liveRgbDot").style.background={BLUE:"#0000ff",GREEN:"#00ff00",RED:"#ff0000",YELLOW:"#ffff00",OFF:"#222"}[liveHardware.rgb.colour];
+    setText($("liveCardColour"),c.colour);
+    setText($("liveScanCount"),c.sequence);
+    setText($("livePending"),liveHardware.usb.state==="blocked_tamper"?"Blocked by policy: TAMPERED":liveHardware.usb.state==="blocked_sensor"?"Blocked by policy: Sensor unavailable.":liveHardware.usb.state==="awaiting_approval"?"Pending — ring yellow":liveHardware.usb.state==="denied"?"Request denied":"No request");
+    setText($("liveRfidNote"),"Red: no scan/denied. Yellow: scanning or pending device approval. Blue: admin. Green: employee. Tamper and hardware faults override to red.");
+  }
+  renderLog(s.log);
+  renderAttempts();
+  renderScanFeature();
+  syncControls(s);
+  if(typeof renderDevicePanel==="function") renderDevicePanel();
+  if(typeof renderHistory==="function") renderHistory();
+}
+
+function renderLog(entries){
+  const ul=$("log");
+  const signature=JSON.stringify([presentationMode,entries]);
+  if(signature===lastLogSignature) return;
+  const head=entries.length?entries[0].tSec+"|"+entries[0].msg:"";
+  const changed=!!lastLogHead&&head!==lastLogHead;
+  lastLogSignature=signature;lastLogHead=head;
+  const savedScroll=ul.scrollTop||0;
+  ul.replaceChildren();
+  if(!entries.length){
+    const li=document.createElement("li");
+    li.className="empty"; li.style.display="block";
+    li.textContent="No events recorded yet.";
+    ul.appendChild(li); return;
+  }
+  for(const e of entries){
+    const li=document.createElement("li");
+    const icon=document.createElement("span");
+    icon.className="event-icon "+e.level;icon.setAttribute("aria-hidden","true");
+    icon.textContent=e.level==="err"?"!":e.kind==="rfid"?"◇":e.kind==="admin"?"⚙":"·";
+    const t=document.createElement("time");
+    t.textContent="+"+fmtUptime(e.tSec);
+    const l=document.createElement("span");
+    l.className="lvl "+e.level; l.textContent=e.level.toUpperCase();
+    const m=document.createElement("span");
+    m.className="msg";
+    m.textContent=presentationMode?(e.kind==="rfid"?e.msg.endsWith("access_denied")?"Card denied · identity hidden":"RFID event · identity hidden":"Device event · details hidden"):e.msg;
+    li.append(icon,t,l,m); ul.appendChild(li);
+  }
+  if(savedScroll) ul.scrollTop=savedScroll;
+  if(changed&&ul.classList){ul.classList.remove("log-updated");void ul.offsetWidth;ul.classList.add("log-updated");}
+}
+
+function syncControls(s){
+  const map = {
+    data:   s.system.portState==="disconnected" ? "none"
+            : s.system.portState==="inspection" ? "inspect" : "host",
+    source: s.power.source,
+    power:  (s.power.milliamps>0 || s.power.volts>0.5) ? "on" : "off"
+  };
+  document.querySelectorAll("[data-ctl]").forEach(btn=>{
+    const want = map[btn.dataset.ctl];
+    btn.setAttribute("aria-pressed", String(btn.dataset.val === want));
+    btn.disabled=true;
+  });
+}
+
+/* ---- real INA219 current trend and statistics; no chart dependencies ---- */
+function currentStatistics(hist){
+  const points=hist.filter(p=>Number.isFinite(p.t)&&Number.isFinite(p.mA));
+  if(!points.length) return null;
+  const values=points.map(p=>p.mA);
+  return {points,count:points.length,min:Math.min(...values),peak:Math.max(...values),
+    average:values.reduce((sum,value)=>sum+value,0)/values.length,
+    seconds:Math.max(0,points.at(-1).t-points[0].t)};
+}
+function drawChart(hist){
+  if(DashboardState.meta.link!=="live" || Date.now()-DashboardState.meta.lastUpdate>=2500 || !validPowerSample(liveHardware)) hist=[];
+  const stats=currentStatistics(hist);
+  for(const [id,value] of [["currentMin",stats?.min],["currentAverage",stats?.average],["currentPeak",stats?.peak]])
+    setText($(id),value===undefined?null:value.toFixed(2));
+  setText($("currentTrendStatus"),stats?"Live INA219":"Sensor unavailable.");
+  $("currentTrendStatus").className="badge "+(stats?"ok":"warn");
+  setText($("currentWindow"),stats?
+    stats.count+" received samples over "+stats.seconds.toFixed(1)+" s. Statistics cover the latest "+LIMITS.history+" samples; refresh clears history.":
+    "Sensor unavailable. Waiting for real INA219 samples.");
+  const c=$("chart"); if(!c) return;
+  c.setAttribute("aria-label",stats?
+    "Live INA219 current in milliamps over "+stats.seconds.toFixed(1)+" seconds. Minimum "+stats.min.toFixed(2)+", average "+stats.average.toFixed(2)+", peak "+stats.peak.toFixed(2)+" mA.":
+    "Live INA219 current graph. Sensor unavailable.");
+  const dpr=window.devicePixelRatio||1;
+  const w=c.clientWidth,h=c.clientHeight;
+  if(!w||!h) return;
+  c.width=w*dpr;c.height=h*dpr;
+  const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+  const css=getComputedStyle(document.documentElement);
+  const edge=css.getPropertyValue("--edge-soft").trim()||"#1f2936";
+  const colour=css.getPropertyValue("--green").trim()||"#34d399";
+  const text=css.getPropertyValue("--text-2").trim()||"#94a3b8";
+  if(!stats || stats.count<2){
+    g.fillStyle=text;g.font="12px system-ui";g.textAlign="center";
+    g.fillText(stats?"Collecting current samples...":"Sensor unavailable.",w/2,h/2);
+    return;
+  }
+  const left=62,right=12,top=24,bottom=32,pw=w-left-right,ph=h-top-bottom;
+  if(pw<=0 || ph<=0) return;
+  const low=Math.min(0,stats.min)*1.1,high=Math.max(1,stats.peak)*1.1;
+  const first=stats.points[0].t,last=stats.points.at(-1).t;
+  const span=Math.max(last-first,0.001);
+  const x=p=>left+(p.t-first)/span*pw,y=value=>top+(high-value)/(high-low)*ph;
+  g.font="11px system-ui";g.fillStyle=text;g.strokeStyle=edge;g.lineWidth=1;
+  g.textAlign="right";
+  for(let i=0;i<=4;i++){
+    const value=high-(high-low)*i/4,py=top+ph*i/4;
+    g.beginPath();g.moveTo(left,py);g.lineTo(w-right,py);g.stroke();
+    g.fillText(value.toFixed(Math.max(Math.abs(low),Math.abs(high))<10?2:0),left-8,py+4);
+  }
+  g.textAlign="left";g.fillText("mA",left,13);
+  for(let i=0;i<=2;i++){
+    g.textAlign=i===0?"left":i===2?"right":"center";
+    g.fillText(i===2?"Now":(span*(i/2-1)).toFixed(1)+" s",left+pw*i/2,h-10);
+  }
+  g.beginPath();g.strokeStyle=colour;g.lineWidth=2;
+  stats.points.forEach((point,index)=>index?g.lineTo(x(point),y(point.mA)):g.moveTo(x(point),y(point.mA)));
+  g.stroke();
+  const newest=stats.points.at(-1);
+  g.beginPath();g.fillStyle=colour;g.arc(x(newest),y(newest.mA),3,0,Math.PI*2);g.fill();
+}
+
+/* ============================================================================
+ * 5. CONTROLS + POLL LOOP
+ * ==========================================================================*/
+function feedback(msg, kind){
+  const el=$("ctlFeedback");
+  el.className = "notice " + (kind==="err"?"caution":kind==="ok"?"neutral":"caution");
+  el.textContent = msg;
+}
+
+document.querySelectorAll("[data-ctl]").forEach(btn=>{
+  btn.addEventListener("click", async ()=>{
+    const {ctl,val}=btn.dataset;
+    btn.disabled=true;
+    try{
+      const res=await SOURCE.sendCommand(ctl,val);
+      if(res && res.ok){
+        feedback(IS_DEMO
+          ? `Demo only: "${ctl}" set to "${val}". No hardware received this command.`
+          : `Confirmed: ${ctl} = ${val}.`);
+        render(DashboardState);
+      } else {
+        feedback("Command was not confirmed by the device.","err");
+      }
+    }catch(err){
+      feedback("Command failed: "+err.message,"err");
+    }finally{ btn.disabled=false; }
+  });
+});
+
+$("btnEmergency").addEventListener("click", async ()=>{
+  if(!confirm("Emergency disconnect cuts data and power immediately. An in-progress transfer may be interrupted. Continue?")) return;
+  try{
+    await SOURCE.sendCommand("emergency","now");
+    feedback(IS_DEMO ? "Demo only: emergency disconnect simulated. No hardware received this command."
+                     : "Emergency disconnect confirmed.");
+    render(DashboardState);
+  }catch(err){ feedback("Emergency disconnect failed: "+err.message,"err"); }
+});
+
+let misses=0, pollBusy=false;
+async function tick(){
+  if(pollBusy) return;
+  pollBusy=true;
+  try{
+    const s=await SOURCE.readState();
+    misses=0; s.meta.link="live";
+    if(ADMIN_SOURCE.isAdmin() && !cardsBusy && cardsRevision!==liveHardware.registryRevision) await refreshCards();
+    render(s); renderAdmin();
+  }catch(err){
+    misses++;
+    DashboardState.meta.link = misses>3 ? "offline" : "stale";
+    render(DashboardState); renderSession(); renderCards();
+  }finally{pollBusy=false;}
+}
+window.addEventListener("resize", ()=>drawChart(DashboardState.power.history));
+
+/* ============================================================================
+ * 6. ADMINISTRATION, DEMO DATA ACCESS LAYER
+ * --------------------------------------------------------------------------
+ * Every management operation goes through ADMIN_SOURCE. To move to a real
+ * backend later, write LIVE_ADMIN_SOURCE with the same method names and
+ * change ADMIN_SOURCE. Nothing in the UI below needs to change.
+ *
+ * PROPOSED future endpoints (NOT implemented in firmware):
+ *   GET    /api/cards           POST /api/cards        PUT /api/cards/:uid
+ *   DELETE /api/cards/:uid
+ *   GET    /api/policy          POST /api/policy       DELETE /api/policy/:id
+ *   POST   /api/device/approve  POST /api/device/reject
+ *   POST   /api/device/revoke
+ *   GET    /api/config/export   POST /api/config/import
+ *
+ * Authentication, authorization and persistence MUST be enforced on the
+ * ESP32. The browser-side role below is a UI demonstration only.
+ * ==========================================================================*/
+
+const LS = {
+  cards:"ztusb.demo.cards", policy:"ztusb.demo.policy",
+  audit:"ztusb.demo.audit"
+};
+const ADMIN_LIMITS = { audit:120, cards:200, policy:200 };
+
+function lsRead(key, fallback){
+  try{ const r=localStorage.getItem(key); return r?JSON.parse(r):fallback; }
+  catch(e){ return fallback; }
+}
+function lsWrite(key, val){
+  try{ localStorage.setItem(key, JSON.stringify(val)); return true; }
+  catch(e){ return false; }
+}
+
+/* ---------------------------- validation --------------------------------- */
+function normHex4(v){
+  if(typeof v!=="string") return null;
+  const t=v.trim().replace(/^0x/i,"").toUpperCase();
+  return /^[0-9A-F]{4}$/.test(t) ? "0x"+t : null;
+}
+function normUid(v){
+  if(typeof v!=="string") return null;
+  const t=v.trim().toUpperCase().replace(/[\s-]/g,":");
+  return /^[0-9A-F]{2}(:[0-9A-F]{2}){3,9}$/.test(t) ? t : null;
+}
+function cleanText(v,max){
+  if(typeof v!=="string") return "";
+  return v.trim().slice(0,max);
+}
+
+/* ---------------------------- demo source -------------------------------- */
+const ADMIN_SOURCE = {
+  getSession(){return authenticatedSession;},
+  signOut(){authenticatedSession=null;},
+  isAdmin(){return !presentationMode && !!authenticatedSession && authenticatedSession.role==="admin";},
+  requireAdmin(){if(!this.isAdmin()) throw new Error("Administrator login required.");},
+  listCards(){return liveCards;},
+  listPolicy(){return [];},
+  listAudit(){return (liveHardware?.log||[]).filter(e=>e.kind==="admin").reverse().map(e=>({at:e.atMs,kind:"session",msg:e.message,by:"firmware"}));},
+  exportConfig(){return {schema:"zerotrustusb.live-registry",version:1,cards:this.listCards(),policy:[]};},
+  audit(){},
+  async addCard(uid,owner,role){await changeCard("add",{uid,name:owner,role});},
+  async updateCard(uid,patch){
+    const values={uid};
+    if(patch.owner!==undefined) values.name=patch.owner;
+    if(patch.enabled!==undefined) values.enabled=String(patch.enabled);
+    if(patch.role!==undefined) values.role=patch.role;
+    await changeCard("update",values);
+  },
+  async removeCard(uid){await changeCard("remove",{uid});},
+  addPolicy(){throw new Error("USB policy backend is not integrated.");},
+  updatePolicy(){throw new Error("USB policy backend is not integrated.");},
+  removePolicy(){throw new Error("USB policy backend is not integrated.");},
+  approveDevice(){throw new Error("USB approval backend is not integrated.");},
+  revokeDevice(){throw new Error("USB routing backend is not integrated.");},
+  importConfig(){throw new Error("Runtime configuration import is not implemented.");},
+  resetDemo(){throw new Error("Registry is fixed in firmware.");},
+  clearAudit(){throw new Error("Firmware logs cannot be cleared from this interface.");}
+};
+
+/* ============================================================================
+ * 7. ADMINISTRATION UI
+ * ==========================================================================*/
+const AUDIT_KIND = { session:"info", card:"ok", policy:"info", device:"warn", config:"info" };
+
+function adminFeedback(elId, msg, isError){
+  const el=$(elId); if(!el) return;
+  el.textContent = msg||"";
+  el.style.color = isError ? "var(--red)" : "var(--green)";
+}
+
+function renderSession(){
+  const s=ADMIN_SOURCE.getSession();
+  const chip=$("roleChip"), txt=$("roleText"), dot=chip.querySelector(".dot");
+  $("signInBox").hidden = !!s;
+  $("adminBody").hidden = !s;
+  $("btnSignOut").hidden = !s;
+  if(s){
+    chip.className="role-chip "+(s.role==="admin"?"admin":"viewer");
+    dot.className="dot "+(s.role==="admin"?"live":"stale");
+    setText(txt, s.name+" · "+(s.role==="admin"?"Administrator":"Viewer"));
+  } else {
+    chip.className="role-chip viewer";
+    dot.className="dot off";
+    setText(txt,"Signed out");
+  }
+  const admin=false;
+  ["btnAddCard","btnAddPolicy","btnApprove","btnReject","btnRevoke",
+   "btnExport","btnReset","btnClearAudit"].forEach(id=>{
+    const b=$(id); if(b) b.disabled=!admin;
+  });
+  ["cUid","cOwner","cRole","pVid","pPid","pSerial","pList"].forEach(id=>{
+    const f=$(id); if(f) f.disabled=!admin;
+  });
+  const fi=$("fileImport"); if(fi) fi.disabled=true;
+  const allowed=ADMIN_SOURCE.isAdmin() && DashboardState.meta.link==="live";
+  const cardAdmin=allowed && cardsEditable && !cardsBusy;
+  ["btnAddCard","cUid","cOwner","cRole"].forEach(id=>{$(id).disabled=!cardAdmin;});
+  $("btnExport").disabled=!ADMIN_SOURCE.isAdmin();
+  $("btnReject").disabled=!allowed || liveHardware?.usb.state!=="awaiting_approval";
+  $("btnResetCard").disabled=!allowed;
+  $("btnPause").disabled=!allowed || liveHardware?.demo?.blinkEnabled!==true;
+  $("btnResume").disabled=false;
+}
+
+function renderCards(){
+  const q=($("cardSearch").value||"").trim().toLowerCase();
+  const all=ADMIN_SOURCE.listCards();
+  const rows=all.filter(c=>!q || c.uid.toLowerCase().includes(q) || c.owner.toLowerCase().includes(q));
+  setText($("cardCount"), all.length+" card"+(all.length===1?"":"s")+(q?` · ${rows.length} shown`:""));
+  const tb=$("cardRows"); tb.replaceChildren();
+  if(!rows.length){
+    const tr=document.createElement("tr"); const td=document.createElement("td");
+    td.colSpan=5; td.className="empty";
+    td.textContent = all.length ? "No cards match that search." : "No cards registered yet.";
+    tr.appendChild(td); tb.appendChild(tr); return;
+  }
+  const admin=ADMIN_SOURCE.isAdmin() && cardsEditable && !cardsBusy && DashboardState.meta.link==="live";
+  for(const c of rows){
+    const tr=document.createElement("tr");
+    const tdU=document.createElement("td"); tdU.className="mono"; tdU.textContent=privateDisplay(c.uid);
+    const tdO=document.createElement("td"); tdO.textContent=privateDisplay(c.owner);
+    const tdR=document.createElement("td"); tdR.textContent=c.role==="admin"?"Administrator":"Employee";
+    const tdS=document.createElement("td");
+    const b=document.createElement("span");
+    b.className="badge "+(c.enabled?"ok":"idle"); b.textContent=c.enabled?"Enabled":"Disabled";
+    tdS.appendChild(b);
+    const tdA=document.createElement("td");
+    const wrap=document.createElement("div"); wrap.className="row-actions";
+    const mk=(label,cls,fn)=>{ const x=document.createElement("button");
+      x.type="button"; x.className="btn-sm"+(cls?" "+cls:""); x.textContent=label;
+      x.disabled=!admin; x.addEventListener("click",fn); return x; };
+    wrap.append(
+      mk("Rename","",async ()=>{
+        const v=prompt("Owner name for "+c.uid, c.owner); if(v===null) return;
+        try{ await ADMIN_SOURCE.updateCard(c.uid,{owner:v}); adminFeedback("cardErr","Card saved on ESP32. Remove and retap to see its new identity.",false); }
+        catch(e){ adminFeedback("cardErr",e.message,true); }
+        renderCards(); renderAudit();
+      }),
+      mk(c.enabled?"Disable":"Enable","",async ()=>{
+        try{ await ADMIN_SOURCE.updateCard(c.uid,{enabled:!c.enabled});
+             adminFeedback("cardErr",`Card ${c.enabled?"disabled":"enabled"}.`,false); }
+        catch(e){ adminFeedback("cardErr",e.message,true); }
+        renderCards(); renderAudit();
+      }),
+      mk("Remove","danger",async ()=>{
+        if(!confirm(`Remove card ${c.uid} (${c.owner})? This cannot be undone.`)) return;
+        try{ await ADMIN_SOURCE.removeCard(c.uid); adminFeedback("cardErr","Card removed from ESP32. It will be unrecognized on the next tap.",false); }
+        catch(e){ adminFeedback("cardErr",e.message,true); }
+        renderCards(); renderAudit();
+      })
+    );
+    tdA.appendChild(wrap);
+    tr.append(tdU,tdO,tdR,tdS,tdA); tb.appendChild(tr);
+  }
+}
+
+function renderPolicy(){
+  const q=($("policySearch").value||"").trim().toLowerCase();
+  const all=ADMIN_SOURCE.listPolicy();
+  const rows=all.filter(r=>!q ||
+    r.vid.toLowerCase().includes(q) || r.pid.toLowerCase().includes(q) ||
+    (r.serial||"").toLowerCase().includes(q) || r.list.includes(q));
+  setText($("policyCount"), all.length+" entr"+(all.length===1?"y":"ies")+(q?` · ${rows.length} shown`:""));
+  const tb=$("policyRows"); tb.replaceChildren();
+  if(!rows.length){
+    const tr=document.createElement("tr"); const td=document.createElement("td");
+    td.colSpan=5; td.className="empty";
+    td.textContent = all.length ? "No entries match that search." : "No policy entries yet.";
+    tr.appendChild(td); tb.appendChild(tr); return;
+  }
+  const admin=ADMIN_SOURCE.isAdmin();
+  for(const r of rows){
+    const tr=document.createElement("tr");
+    const tdV=document.createElement("td"); tdV.className="mono"; tdV.textContent=r.vid;
+    const tdP=document.createElement("td"); tdP.className="mono"; tdP.textContent=r.pid;
+    const tdS=document.createElement("td"); tdS.className="mono";
+    tdS.textContent=r.serial||"any";
+    const tdL=document.createElement("td");
+    const b=document.createElement("span");
+    b.className="badge "+(r.list==="allow"?"ok":"err");
+    b.textContent=r.list==="allow"?"Allow":"Block"; tdL.appendChild(b);
+    const tdA=document.createElement("td");
+    const wrap=document.createElement("div"); wrap.className="row-actions";
+    const mk=(label,cls,fn)=>{ const x=document.createElement("button");
+      x.type="button"; x.className="btn-sm"+(cls?" "+cls:""); x.textContent=label;
+      x.disabled=!admin; x.addEventListener("click",fn); return x; };
+    wrap.append(
+      mk(r.list==="allow"?"Set block":"Set allow","",()=>{
+        try{ ADMIN_SOURCE.updatePolicy(r.id,{list:r.list==="allow"?"block":"allow"});
+             adminFeedback("policyErr","Entry updated.",false); }
+        catch(e){ adminFeedback("policyErr",e.message,true); }
+        renderPolicy(); renderAudit();
+      }),
+      mk("Edit serial","",()=>{
+        const v=prompt("Serial number (leave blank for any)", r.serial||""); if(v===null) return;
+        try{ ADMIN_SOURCE.updatePolicy(r.id,{serial:v}); adminFeedback("policyErr","Entry updated.",false); }
+        catch(e){ adminFeedback("policyErr",e.message,true); }
+        renderPolicy(); renderAudit();
+      }),
+      mk("Remove","danger",()=>{
+        if(!confirm(`Remove ${r.list} entry ${r.vid}/${r.pid}? This cannot be undone.`)) return;
+        try{ ADMIN_SOURCE.removePolicy(r.id); adminFeedback("policyErr","Entry removed.",false); }
+        catch(e){ adminFeedback("policyErr",e.message,true); }
+        renderPolicy(); renderAudit();
+      })
+    );
+    tdA.appendChild(wrap);
+    tr.append(tdV,tdP,tdS,tdL,tdA); tb.appendChild(tr);
+  }
+}
+
+function renderAudit(){
+  const q=($("auditSearch").value||"").trim().toLowerCase();
+  const rows=ADMIN_SOURCE.listAudit().filter(e=>!q ||
+    e.msg.toLowerCase().includes(q) || e.by.toLowerCase().includes(q) || e.kind.includes(q));
+  const ul=$("auditLog"); ul.replaceChildren();
+  if(!rows.length){
+    const li=document.createElement("li");
+    li.className="empty"; li.style.display="block";
+    li.textContent="No administrative events recorded.";
+    ul.appendChild(li); return;
+  }
+  for(const e of rows){
+    const li=document.createElement("li");
+    const t=document.createElement("time");
+    t.textContent="+"+fmtUptime(e.at/1000);
+    const l=document.createElement("span");
+    l.className="lvl "+(AUDIT_KIND[e.kind]||"info"); l.textContent=e.kind.toUpperCase();
+    const m=document.createElement("span");
+    m.className="msg"; m.textContent=e.msg+" — "+e.by;
+    li.append(t,l,m); ul.appendChild(li);
+  }
+}
+
+function renderDevicePanel(){
+  const s=DashboardState;
+  setText($("adDevPresent"), liveHardware?.usbHost?.present?"Enumerated on MAX3421E":"No enumerated device");
+  setText($("adDevIds"), s.usb.present?((s.usb.vid||"?")+" / "+(s.usb.pid||"?")):null,"—");
+  setText($("adDevAuth"),
+    s.auth.state==="approved"?"Approved"
+    :s.auth.state==="awaiting"?"Awaiting approval"
+    :s.auth.state==="denied"?"Denied":"None");
+}
+
+function renderAdmin(){ renderSession(); renderCards(); renderPolicy(); renderAudit(); renderDevicePanel(); }
+
+/* ---------------------------- wiring ------------------------------------- */
+document.querySelectorAll('.tabs [role="tab"]').forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll('.tabs [role="tab"]').forEach(t=>{
+      const on = t===tab;
+      t.setAttribute("aria-selected",String(on));
+      $(t.getAttribute("aria-controls")).hidden = !on;
+    });
+  });
+});
+
+$("btnSignOut").addEventListener("click",closeGate);
+
+$("btnAddCard").addEventListener("click",async ()=>{
+  try{ await ADMIN_SOURCE.addCard($("cUid").value,$("cOwner").value,$("cRole").value);
+       $("cUid").value=""; $("cOwner").value="";
+       adminFeedback("cardErr","Card saved on ESP32. Remove and retap the card to recognize it.",false); }
+  catch(e){ adminFeedback("cardErr",e.message,true); }
+  renderCards(); renderAudit();
+});
+$("cardSearch").addEventListener("input",renderCards);
+
+$("btnAddPolicy").addEventListener("click",()=>{
+  try{ ADMIN_SOURCE.addPolicy($("pVid").value,$("pPid").value,$("pSerial").value,$("pList").value);
+       $("pVid").value=""; $("pPid").value=""; $("pSerial").value="";
+       adminFeedback("policyErr","Entry added.",false); }
+  catch(e){ adminFeedback("policyErr",e.message,true); }
+  renderPolicy(); renderAudit();
+});
+$("policySearch").addEventListener("input",renderPolicy);
+$("auditSearch").addEventListener("input",renderAudit);
+
+$("btnApprove").addEventListener("click",()=>{
+  try{ ADMIN_SOURCE.approveDevice();
+       adminFeedback("devErr","Demo only: approval applied on screen. No hardware was contacted.",false); }
+  catch(e){ adminFeedback("devErr",e.message,true); }
+  render(DashboardState); renderAdmin();
+});
+$("btnReject").addEventListener("click",async ()=>{
+  if(!liveHardware) return;
+  try{await authRequest("/api/usb/reject",{method:"POST",body:new URLSearchParams({requestId:String(liveHardware.usb.requestId)})});await tick();adminFeedback("devErr","Request rejected; metadata only. USB routing is not integrated.",false);}
+  catch(e){adminFeedback("devErr",e.message,true);}
+});
+
+$("btnRevoke").addEventListener("click",()=>{
+  if(!confirm("Revoke the active authorization? In a real build this would disconnect the device.")) return;
+  try{ ADMIN_SOURCE.revokeDevice();
+       adminFeedback("devErr","Demo only: authorization revoked on screen.",false); }
+  catch(e){ adminFeedback("devErr",e.message,true); }
+  render(DashboardState); renderAdmin();
+});
+
+$("btnExport").addEventListener("click",()=>{
+  try{
+    const data=ADMIN_SOURCE.exportConfig();
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="zerotrustusb-live-registry.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },0);
+    adminFeedback("cfgErr","Configuration exported.",false);
+  }catch(e){ adminFeedback("cfgErr",e.message,true); }
+});
+
+$("fileImport").addEventListener("change",ev=>{
+  const f=ev.target.files && ev.target.files[0];
+  if(!f) return;
+  if(f.size>512*1024){ adminFeedback("cfgErr","File is too large (limit 512 KB).",true); ev.target.value=""; return; }
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      const parsed=JSON.parse(String(fr.result));
+      const res=ADMIN_SOURCE.importConfig(parsed);
+      adminFeedback("cfgErr",`Imported ${res.cards} cards and ${res.policy} policy entries.`,false);
+      renderAdmin();
+    }catch(e){ adminFeedback("cfgErr","Import failed: "+e.message,true); }
+    ev.target.value="";
+  };
+  fr.onerror=()=>{ adminFeedback("cfgErr","Could not read that file.",true); ev.target.value=""; };
+  fr.readAsText(f);
+});
+
+$("btnReset").addEventListener("click",()=>{
+  if(!confirm("Delete all demo cards and policy entries from this browser? This cannot be undone.")) return;
+  try{ ADMIN_SOURCE.resetDemo(); adminFeedback("cfgErr","Demo data reset.",false); }
+  catch(e){ adminFeedback("cfgErr",e.message,true); }
+  renderAdmin();
+});
+
+$("btnClearAudit").addEventListener("click",()=>{
+  if(!confirm("Clear the administrative log?")) return;
+  try{ ADMIN_SOURCE.clearAudit(); }catch(e){ adminFeedback("cfgErr",e.message,true); }
+  renderAudit();
+});
+
+/* ============================================================================
+ * 8. ESP32 LOGIN: credentials stay in firmware; the browser uses an HttpOnly cookie.
+ * ==========================================================================*/
+let authenticatedSession = null;
+
+async function authRequest(path, options={}){
+  if(presentationMode && (options.method||"GET").toUpperCase()!=="GET" && path!=="/api/logout"){
+    throw new Error("Exit presentation mode to change device state.");
+  }
+  if(location.protocol!=="http:" && location.protocol!=="https:"){
+    throw new Error("Open http://192.168.4.1 while connected to the ESP32 Wi-Fi to sign in.");
+  }
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),10000);
+  try{
+    const headers=new Headers(options.headers||{});
+    if((options.method||"GET").toUpperCase()!=="GET") headers.set("X-ZeroTrustUSB-Request","dashboard");
+    const response=await fetch(path,{...options,headers,credentials:"same-origin",cache:"no-store",signal:controller.signal});
+    const type=response.headers.get("content-type")||"";
+    if(!type.includes("application/json")) throw new Error("Open the dashboard at http://192.168.4.1. This preview has no ESP32 login service.");
+    const data=await response.json();
+    if(response.status===401 && path!=="/api/login" && authenticatedSession){
+      resetPresentation();
+      authenticatedSession=null;
+      $("appShell").hidden=true;$("loginGate").hidden=false;$("gPass").value="";
+      setText($("gateErr"),"Your session expired. Sign in again.");
+      renderSession();
+    }
+    if(!response.ok) throw new Error(data.error||"Sign-in failed. Please try again.");
+    return data;
+  }catch(error){
+    if(error.name==="AbortError" || error instanceof TypeError) throw new Error("Cannot reach the ESP32. Connect to its Wi-Fi and open http://192.168.4.1.");
+    throw error;
+  }finally{ clearTimeout(timeout); }
+}
+function openGate(user){
+  authenticatedSession={name:user.username,role:user.role,at:Date.now()};
+  setText($("sidebarUser"),presentationMode?"Presenter":user.username);
+  $("loginGate").hidden = true;
+  $("appShell").hidden = false;
+  $("gPass").value="";
+  render(DashboardState); renderAdmin(); renderHistory();
+  refreshCards();
+  queueNavigationUpdate();
+}
+async function closeGate(){
+  try{ await authRequest("/api/logout",{method:"POST"}); }
+  catch(error){ feedback("Sign-out failed: "+error.message,"err"); return; }
+  ADMIN_SOURCE.signOut();
+  resetPresentation();
+  $("appShell").hidden = true;
+  $("loginGate").hidden = false;
+  $("gUser").value=""; $("gPass").value=""; $("gateErr").textContent="";
+}
+
+$("gateForm").addEventListener("submit", async ev=>{
+  ev.preventDefault();
+  const button=$("gateSubmit"); button.disabled=true; button.textContent="Signing in…";
+  $("gateErr").textContent="";
+  try{
+    const body=new URLSearchParams({username:$("gUser").value.trim(),password:$("gPass").value});
+    const user=await authRequest("/api/login",{method:"POST",body});
+    openGate(user);
+  }catch(error){
+    $("gateErr").textContent=error.message;
+    $("gPass").value=""; $("gPass").focus();
+  }finally{ button.disabled=false; button.textContent="Sign in"; }
+});
+
+async function restoreSession(){
+  try{ openGate(await authRequest("/api/session")); }catch(error){
+    if(location.protocol==="file:") $("gateErr").textContent=error.message;
+  }
+}
+
+/* ============================================================================
+ * 9. DEVICE DECISION HISTORY
+ * ==========================================================================*/
+const LS_HIST = "ztusb.demo.history";
+let histFilter = "approved";
+
+function listHistory(){ return []; }
+function recordDecision(decision, reason){
+  const s=DashboardState, who=ADMIN_SOURCE.getSession();
+  const rows=listHistory();
+  rows.unshift({
+    at:Date.now(), decision,
+    vid:s.usb.vid||"—", pid:s.usb.pid||"—",
+    product:s.usb.product||"Not reported",
+    serial:s.usb.serial||"Not reported",
+    interfaces:(s.usb.interfaces||[]).join(", ")||"None declared",
+    by: who ? who.name : "system",
+    reason: reason||""
+  });
+  if(rows.length>100) rows.length=100;
+  lsWrite(LS_HIST,rows);
+}
+
+function renderHistory(){
+  const all=listHistory();
+  const ok=all.filter(r=>r.decision==="approved");
+  const bad=all.filter(r=>r.decision==="blocked");
+  setText($("okCount"),"("+ok.length+")");
+  setText($("badCount"),"("+bad.length+")");
+  $("hTabOk").setAttribute("aria-pressed", String(histFilter==="approved"));
+  $("hTabBad").setAttribute("aria-pressed", String(histFilter==="blocked"));
+
+  const q=($("histSearch").value||"").trim().toLowerCase();
+  const rows=(histFilter==="approved"?ok:bad).filter(r=>!q ||
+    r.vid.toLowerCase().includes(q) || r.pid.toLowerCase().includes(q) ||
+    r.product.toLowerCase().includes(q) || r.by.toLowerCase().includes(q));
+
+  const tb=$("histRows"); tb.replaceChildren();
+  if(!rows.length){
+    const tr=document.createElement("tr"), td=document.createElement("td");
+    td.colSpan=8; td.className="empty";
+    td.textContent = histFilter==="approved"
+      ? "No devices have been approved yet." : "No devices have been blocked yet.";
+    tr.appendChild(td); tb.appendChild(tr); return;
+  }
+  for(const r of rows){
+    const tr=document.createElement("tr");
+    const cell=(txt,mono)=>{ const td=document.createElement("td");
+      if(mono) td.className="mono"; td.textContent=txt; return td; };
+    tr.append(
+      cell(new Date(r.at).toLocaleTimeString()),
+      cell(r.vid,true), cell(r.pid,true),
+      cell(r.product), cell(r.serial,true),
+      cell(r.interfaces), cell(r.by), cell(r.reason||"—")
+    );
+    tb.appendChild(tr);
+  }
+}
+
+$("hTabOk").addEventListener("click",()=>{ histFilter="approved"; renderHistory(); });
+$("hTabBad").addEventListener("click",()=>{ histFilter="blocked"; renderHistory(); });
+$("histSearch").addEventListener("input",renderHistory);
+
+/* ============================================================================
+ * 10. LOG EXPORT: EXCEL, PRINT AND EMAIL
+ * ==========================================================================*/
+function rfidAttempts(raw=liveHardware){
+  const seen=new Set();
+  return (raw?.log||[]).filter(e=>{
+    if(e.kind!=="rfid") return false;
+    if(e.id!==undefined){if(seen.has(e.id)) return false;seen.add(e.id);}
+    return true;
+  }).map(e=>{
+    const parts=String(e.message||"").split(" | ");
+    const result=parts[parts.length-1].trim();
+    const known=parts.length>=4 && ["admin_recognized","employee_recognized","access_denied"].includes(result);
+    return {id:e.id??"",uptimeSeconds:Number.isFinite(e.atMs)?e.atMs/1000:null,
+      uid:known?parts[0]:"",name:known?parts.slice(1,-2).join(" | "):"",role:known?parts[parts.length-2]:"",
+      outcome:known?result:"unclassified",message:String(e.message||"")};
+  });
+}
+function attemptCounts(rows){
+  const counts={admin_recognized:0,employee_recognized:0,access_denied:0,unclassified:0};
+  rows.forEach(row=>counts[row.outcome]++);
+  return counts;
+}
+function renderAttempts(){
+  const rows=rfidAttempts(),counts=attemptCounts(rows),available=!!liveHardware;
+  const groups=[["Admin","admin_recognized"],["Employee","employee_recognized"],["Denied","access_denied"],["Other","unclassified"]];
+  const maximum=Math.max(1,...Object.values(counts));
+  groups.forEach(([name,key])=>{
+    setText($("attempt"+name),available?counts[key]:null);
+    $("attempt"+name+"Bar").style.height=(available?counts[key]/maximum*100:0)+"%";
+  });
+  setText($("attemptTotal"),available?rows.length:null);
+  setText($("attemptRecognized"),available?counts.admin_recognized+counts.employee_recognized:null);
+  setText($("attemptDeniedTotal"),available?counts.access_denied:null);
+  setText($("attemptBootCounter"),liveHardware?.card.sequence);
+  const fresh=DashboardState.meta.link==="live";
+  setText($("attemptStatus"),!available?"Awaiting telemetry":fresh?liveHardware.bootId==="local-preview"?"Sample snapshot":"Available log":"Last known snapshot");
+  $("attemptStatus").className="badge "+(available&&!fresh?"warn":"idle");
+  $("attemptChart").setAttribute("aria-label",available?`RFID attempts in available log: ${counts.admin_recognized} admin recognized, ${counts.employee_recognized} employee recognized, ${counts.access_denied} denied, ${counts.unclassified} unclassified.`:"No RFID attempt data received");
+  setText($("attemptScope"),available?`${fresh?"":"Last known data. "}${rows.length} RFID events in the retained device log. Firmware retains up to 32 events across all types; older attempts may be missing. The scan counter covers this boot. Recognition is separate from USB approval.`:"Waiting for device telemetry. Recognition outcomes are separate from USB device approvals.");
+  $("btnExcel").disabled=!available || !authenticatedSession || presentationMode;
+}
+
+// Minimal standards-based XLSX writer: ZIP with OOXML sheets, no CDN or build step.
+// All external strings use inlineStr cells, so names such as '=SUM(...)' remain text.
+function excelXML(value){
+  return String(value??"").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,"")
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
+}
+function excelColumn(index){let name="";for(index++;index;index=Math.floor((index-1)/26))name=String.fromCharCode(65+(index-1)%26)+name;return name;}
+function excelSheet(rows){
+  const data=rows.map((row,r)=>`<row r="${r+1}">${row.map((value,c)=>{
+    const ref=excelColumn(c)+(r+1),style=r===0?1:0;
+    return typeof value==="number"&&Number.isFinite(value)?`<c r="${ref}" s="${style}"><v>${value}</v></c>`:`<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${excelXML(value)}</t></is></c>`;
+  }).join("")}</row>`).join("");
+  const cols=rows[0]?.map((_,i)=>`<col min="${i+1}" max="${i+1}" width="${i===0?25:32}" customWidth="1"/>`).join("")||"";
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${data}</sheetData></worksheet>`;
+}
+function zipWorkbook(files){
+  const encoder=new TextEncoder(),chunks=[],directory=[];let offset=0;
+  const crc=bytes=>{let c=0xffffffff;for(const byte of bytes){c^=byte;for(let bit=0;bit<8;bit++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^0xffffffff)>>>0;};
+  for(const [name,content] of files){
+    const filename=encoder.encode(name),data=encoder.encode(content),checksum=crc(data);
+    const local=new Uint8Array(30+filename.length),v=new DataView(local.buffer);
+    v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(12,33,true);
+    v.setUint32(14,checksum,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,filename.length,true);local.set(filename,30);
+    chunks.push(local,data);
+    const central=new Uint8Array(46+filename.length),d=new DataView(central.buffer);
+    d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint16(14,33,true);
+    d.setUint32(16,checksum,true);d.setUint32(20,data.length,true);d.setUint32(24,data.length,true);d.setUint16(28,filename.length,true);d.setUint32(42,offset,true);central.set(filename,46);
+    directory.push(central);offset+=local.length+data.length;
+  }
+  const size=directory.reduce((sum,item)=>sum+item.length,0),end=new Uint8Array(22),e=new DataView(end.buffer);
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,offset,true);
+  const out=new Uint8Array(offset+size+22);let position=0;
+  for(const part of [...chunks,...directory,end]){out.set(part,position);position+=part.length;}
+  return out;
+}
+function buildExcelWorkbook(){
+  const raw=liveHardware,rows=rfidAttempts(raw),counts=attemptCounts(rows),s=DashboardState;
+  const sheets=[
+    ["Overview",[["Metric","Value"],["Export generated (UTC)",new Date().toISOString()],["Source",raw?.bootId==="local-preview"?"LOCAL PREVIEW - SAMPLE DATA":"ESP32 telemetry snapshot"],["Connection status",s.meta.link],["Last received (UTC)",s.meta.lastUpdate?new Date(s.meta.lastUpdate).toISOString():"Unknown"],["Controller boot ID",raw?.bootId||"Unknown"],["Device uptime (seconds)",s.meta.uptimeSec],["Device scan counter (this boot)",raw?.card.sequence??"Unknown"],["RFID events in retained log",rows.length],["Admin recognized",counts.admin_recognized],["Employee recognized",counts.employee_recognized],["Card denied",counts.access_denied],["Unclassified RFID",counts.unclassified],["Count scope","Available log only; firmware retains up to 32 events across all types. Not lifetime totals."],["Event time reference","Seconds since controller boot, not wall clock"],["USB identification and hardware control",raw?.usbHost?.ready?"MAX3421E identification; physical routing simulated":"Host unavailable; physical routing simulated"],["INA219 voltage (V)",s.power.volts??"Sensor unavailable."],["INA219 current (mA)",s.power.milliamps??"Sensor unavailable."],["INA219 power (mW)",s.power.milliwatts??"Sensor unavailable."],["USB card policy","Admin card enrolls; employee card authorizes approved USB; physical access simulated"]]],
+    ["RFID attempts",[["Event ID","Uptime (seconds)","Card UID","Name","Role","Recognition outcome","Event message"],...rows.map(r=>[r.id,r.uptimeSeconds,r.uid,r.name,r.role,r.outcome,r.message])]],
+    ["Activity log",[["Event ID","Uptime (seconds)","Kind","Message"],...(raw?.log||[]).map(e=>[e.id??"",Number.isFinite(e.atMs)?e.atMs/1000:"",e.kind,e.message])]],
+    ["Registered cards",[["UID","Owner","Role","Enabled"],...liveCards.map(c=>[c.uid,c.owner,c.role,c.enabled?"Yes":"No"])]],
+    ["Device decisions",[["Time","Decision","VID","PID","Product","Serial","Interfaces","Decided by","Reason"],...listHistory().map(r=>[new Date(r.at).toISOString(),r.decision,r.vid,r.pid,r.product,r.serial,r.interfaces,r.by,r.reason])]]
+  ];
+  const types=sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("");
+  const files=[
+    ["[Content_Types].xml",`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${types}</Types>`],
+    ["_rels/.rels",'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ["xl/workbook.xml",`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map(([name],i)=>`<sheet name="${excelXML(name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
+    ["xl/_rels/workbook.xml.rels",`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ["xl/styles.xml",'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF20303E"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+    ...sheets.map(([,values],i)=>[`xl/worksheets/sheet${i+1}.xml`,excelSheet(values)])
+  ];
+  return zipWorkbook(files);
+}
+$("btnExcel").addEventListener("click",()=>{
+  if(!authenticatedSession || !liveHardware || presentationMode) return;
+  try{
+    const blob=new Blob([buildExcelWorkbook()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    const url=URL.createObjectURL(blob),link=document.createElement("a");
+    link.href=url;link.download="ZeroTrustUSB-"+new Date().toISOString().replace(/[:.]/g,"-")+".xlsx";
+    document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+    setText($("excelFeedback"),"Excel workbook downloaded: overview, recorded RFID attempts, activity log, registered cards, and device decisions. Counts cover the available snapshot.");
+  }catch(error){setText($("excelFeedback"),"Excel export failed: "+error.message);}
+});
+function buildLogText(){
+  const s=DashboardState;
+  const L=[];
+  L.push("ZeroTrustUSB - live log export");
+  L.push("Generated: "+new Date().toLocaleString());
+  L.push("RFID, RGB and enclosure light telemetry are live; INA219 power telemetry is live; USB hardware control is not integrated. Event times are uptime.");
+  L.push("");
+  L.push("DEVICE ACTIVITY (timestamps are elapsed uptime, not wall clock)");
+  if(!s.log.length) L.push("  (no events)");
+  s.log.forEach(e=>L.push("  +"+fmtUptime(e.tSec)+"  ["+e.level.toUpperCase()+"]  "+e.msg));
+  L.push("");
+  L.push("ADMINISTRATIVE LOG (elapsed time since boot)");
+  const a=ADMIN_SOURCE.listAudit();
+  if(!a.length) L.push("  (no events)");
+  a.forEach(e=>L.push("  "+"+"+fmtUptime(e.at/1000)+"  ["+e.kind.toUpperCase()+"]  "+e.msg+" - "+e.by));
+  L.push("");
+  L.push("DEVICE DECISIONS");
+  const h=listHistory();
+  if(!h.length) L.push("  (no decisions)");
+  h.forEach(r=>L.push("  "+new Date(r.at).toLocaleString()+"  "+r.decision.toUpperCase()+
+    "  "+r.vid+"/"+r.pid+"  "+r.product+"  by "+r.by+(r.reason?"  ("+r.reason+")":"")));
+  return L.join("\n");
+}
+
+$("btnPrintLogs").addEventListener("click",()=>{ window.print(); });
+
+$("btnEmailLogs").addEventListener("click",()=>{
+  const body=buildLogText();
+  const subject="ZeroTrustUSB live log export";
+  const href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  if(href.length>1800){
+    const short=buildLogText().split("\n").slice(0,40).join("\n")+
+      "\n\n[Truncated for email. Use Print for the full log.]";
+    window.location.href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(short);
+  } else {
+    window.location.href=href;
+  }
+});
+
+/* ============================================================================
+ * 11. SESSION AND PROCESS CONTROLS
+ * ==========================================================================*/
+$("btnPause").addEventListener("click",async ()=>{
+  try{await authRequest("/api/demo/stop",{method:"POST"});await tick();feedback("Demo blink stopped. Real RFID and RGB remain live.");}
+  catch(e){feedback(e.message,"err");}
+});
+$("btnClearTamper").addEventListener("click",async ()=>{
+  $("btnClearTamper").disabled=true;
+  try {
+    await authRequest("/api/tamper/reset",{method:"POST"});
+    setText($("tamperFeedback"),"Tamper cleared. No USB access granted.");
+  } catch(error) { setText($("tamperFeedback"),error.message); }
+  await tick();
+});
+for(const [id,action] of [["audioTone","tone"],["audioFah","fah"],["audioNope","nope"],["audioApproved","approved"],["audioStop","stop"]]) {
+  $(id).addEventListener("click",async()=>{
+    try {
+      await authRequest("/api/audio/control",{method:"POST",body:new URLSearchParams({action})});
+      await tick();
+    } catch(error) { setText($("audioError"),error.message); }
+  });
+}
+for(const [id,action] of [["btnRequestUsbSimulation","request"],["btnStartUsbSimulation","start"],["btnRejectUsbSimulation","reject"],["btnStopUsbSimulation","stop"]]) {
+  $(id).addEventListener("click",async ()=>{
+    $(id).disabled=true;
+    try {
+      const path=action==="reject"?"/api/usb/reject":"/api/usb/simulation/"+action;
+      await authRequest(path,{method:"POST",body:new URLSearchParams({requestId:String(liveHardware?.usb.requestId)})});
+      setText($("usbSimFeedback"),action==="request"?"Simulated device awaiting browser admin approval. The ring follows actual USB/card state.":
+        action==="start"?"Simulated USB approved and connected. Cover the light sensor to test tamper cutoff.":
+        action==="reject"?"Simulated device denied. Ring red. No real USB hardware controlled.":"Simulated USB disconnected. Power OFF (simulation).");
+    } catch(error) { setText($("usbSimFeedback"),error.message); }
+    await tick();
+  });
+}
+$("btnResume").addEventListener("click",()=>tick());
+$("btnResetCard").addEventListener("click",async ()=>{
+  try{await authRequest("/api/card/reset",{method:"POST"});await tick();feedback("Last card scan reset.");}
+  catch(e){feedback(e.message,"err");}
+});
+$("btnEndSession").disabled=true;
+$("btnEmergency").disabled=true;
+
+$("btnSignOutTop").addEventListener("click",async ()=>{
+  if(confirm("Sign out of the dashboard?")) await closeGate();
+});
+
+/* boot */
+function applyAppearance(){
+  const light=lsRead("ztusb.appearance","dark")==="light";
+  document.documentElement.dataset.theme=light?"light":"dark";
+  setText($("btnAppearance"),light?"Evening view":"Daylight view");
+  $("btnAppearance").setAttribute("aria-pressed",String(light));
+  $("btnAppearance").setAttribute("aria-label",light?"Switch to evening appearance":"Switch to daylight appearance");
+  const systemReduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
+  const off=systemReduced||lsRead("ztusb.motionOff",false)===true;
+  document.body.classList.toggle("motion-off",off);
+  $("btnMotion").disabled=systemReduced;
+  $("btnMotion").setAttribute("aria-pressed",String(!off));
+  setText($("btnMotion"),systemReduced?"Motion off · system":off?"Motion off":"Motion on");
+  drawChart(DashboardState.power.history);
+}
+$("btnAppearance").addEventListener("click",()=>{
+  lsWrite("ztusb.appearance",document.documentElement.dataset.theme==="light"?"dark":"light");applyAppearance();
+});
+$("btnMotion").addEventListener("click",()=>{
+  lsWrite("ztusb.motionOff",lsRead("ztusb.motionOff",false)!==true);applyAppearance();
+});
+if(typeof document.querySelector==="function"){
+  applyAppearance();
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").addEventListener?.("change",applyAppearance);
+  const grid=document.querySelector("main>.grid");
+  grid.prepend($("h-rfid").closest(".card"));
+  $("h-state").closest(".card").className="card col-12";
+  $("h-state").closest(".card").after($("h-power").closest(".card"));
+  $("hardwareGrid").append($("h-usb").closest(".card"));
+  for(const id of ["h-ctl","h-admin","h-hist"]) $(id).closest(".card").classList.add("operator-only");
+}
+function renderScanFeature(){
+  const raw=liveHardware,fresh=DashboardState.meta.link==="live" && !!raw;
+  const colour=raw?.rgb.colour||"OFF";
+  const rgb={BLUE:"#0000ff",GREEN:"#00ff00",RED:"#ff0000",YELLOW:"#ffff00",OFF:"#34434c"}[colour]||"#34434c";
+  setText($("summaryScans"),raw?.card.sequence);
+  setText($("summaryReader"),!raw?"Waiting":raw.reader.ready?fresh?"RFID ready":"RFID last known ready":"Reader fault");
+  setText($("summaryDenials"),raw?attemptCounts(rfidAttempts(raw)).access_denied:null);
+  const ring=$("readerRing");
+  ring.className="reader-ring"+(!fresh||!raw?.reader.ready?" unavailable":"");
+  ring.style.borderColor=fresh?rgb:"#71828a";
+  ring.style.boxShadow=fresh&&colour!=="OFF"?"0 0 25px "+rgb+"33, inset 0 0 18px "+rgb+"11":"none";
+  ring.setAttribute("aria-label",!raw?"RGB status unknown":(fresh?"Reported physical RGB ring: ":"Last known RGB ring: ")+colour);
+  setText($("ringCaption"),!raw?"PHYSICAL RING · UNKNOWN":(fresh?"PHYSICAL RING · ":"LAST KNOWN · ")+colour);
+  setText($("scanFreshness"),!raw?"Awaiting telemetry":!fresh?"Last known reading":!raw.reader.ready?"Reader fault":raw.bootId==="local-preview"?"Sample readings":"Live hardware");
+  $("scanFreshness").className="badge "+(raw&&!raw.reader.ready?"err":!fresh&&raw?"warn":"idle");
+  if(fresh&&previousScan?.boot===raw.bootId&&raw.card.sequence>previousScan.sequence&&ring.parentElement){
+    const art=ring.parentElement.parentElement;art.className="scan-art scan-pulse";
+    setTimeout(()=>{art.className="scan-art";},600);
+  }
+  if(raw) previousScan={boot:raw.bootId,sequence:raw.card.sequence};
+  setText($("sidebarUser"),presentationMode?"Presenter":authenticatedSession?.name||"Administrator");
+}
+$("btnPresentation").addEventListener("click",()=>{
+  presentationMode=!presentationMode;
+  document.body.classList.toggle("presentation-mode",presentationMode);
+  $("presentationNote").hidden=!presentationMode;
+  $("btnPresentation").setAttribute("aria-pressed",String(presentationMode));
+  setText($("btnPresentation"),presentationMode?"Exit presentation":"Presentation mode");
+  setText($("excelFeedback"),"");
+  if(presentationMode) $("hardwareDetails").open=false;
+  render(DashboardState);renderAdmin();queueNavigationUpdate();
+});
+const navLinks=document.querySelectorAll(".sidebar nav a");
+const navSections=Array.from(navLinks,link=>({
+  link,
+  section:document.getElementById(link.getAttribute("href").slice(1))?.closest(".card")
+})).filter(item=>item.section);
+let navigationFrame=0;
+let navigationIntentUntil=0;
+function setActiveNavigation(target){
+  navLinks.forEach(item=>{
+    const active=item.getAttribute("href")===target;
+    item.classList.toggle("active",active);
+    if(active) item.setAttribute("aria-current","location");
+    else item.removeAttribute("aria-current");
+  });
+}
+function syncNavigation(){
+  if(navSections.length){
+    const disclosure=document.getElementById((location.hash||"#h-state").slice(1))?.closest("details");
+    if(disclosure) disclosure.open=true;
+  }
+  setActiveNavigation(location.hash||"#h-state");
+}
+function updateNavigationFromScroll(){
+  navigationFrame=0;
+  if($("appShell").hidden || !navSections.length || Date.now()<navigationIntentUntil) return;
+  const readingLine=Math.min(180,window.innerHeight*.25);
+  let candidates=[navSections[0]],latestTop=-Infinity;
+  navSections.forEach(item=>{
+    if(!item.section.getClientRects().length) return;
+    const top=item.section.getBoundingClientRect().top;
+    if(top>readingLine) return;
+    if(top>latestTop+2){ candidates=[item]; latestTop=top; }
+    else if(Math.abs(top-latestTop)<=2) candidates.push(item);
+  });
+  // The bottom of the page may prevent the final card from reaching the reading line.
+  if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3){
+    const visible=navSections.filter(item=>item.section.getClientRects().length);
+    if(visible.length) candidates=[visible[visible.length-1]];
+  }
+  // Desktop cards can share a row: retain the user's choice while that row is current.
+  const selected=candidates.find(item=>item.link.classList.contains("active"))||candidates[0];
+  setActiveNavigation(selected.link.getAttribute("href"));
+}
+function queueNavigationUpdate(){
+  if(!navSections.length || navigationFrame) return;
+  navigationFrame=window.requestAnimationFrame(updateNavigationFromScroll);
+}
+navLinks.forEach(link=>link.addEventListener("click",()=>{
+  const section=document.getElementById(link.getAttribute("href").slice(1));
+  const disclosure=section?.closest("details");if(disclosure) disclosure.open=true;
+  navigationIntentUntil=Date.now()+1200;
+  setActiveNavigation(link.getAttribute("href"));
+  // Preserve the selected item during native smooth anchor scrolling.
+  setTimeout(queueNavigationUpdate,1250);
+}));
+window.addEventListener("hashchange",syncNavigation);
+window.addEventListener("scroll",queueNavigationUpdate,{passive:true});
+window.addEventListener("resize",queueNavigationUpdate);
+window.addEventListener("scrollend",()=>{navigationIntentUntil=0;queueNavigationUpdate();});
+function resumeScrollNavigation(){navigationIntentUntil=0;queueNavigationUpdate();}
+window.addEventListener("wheel",resumeScrollNavigation,{passive:true});
+window.addEventListener("touchstart",resumeScrollNavigation,{passive:true});
+window.addEventListener("keydown",event=>{
+  if(["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"," "].includes(event.key) && !event.target.closest("input,select,textarea")) resumeScrollNavigation();
+});
+syncNavigation();
+$("navSearch").addEventListener("input",()=>{
+  const query=$("navSearch").value.trim().toLowerCase();
+  let matches=0;
+  navLinks.forEach(link=>{
+    link.hidden=!link.textContent.toLowerCase().includes(query);
+    if(!link.hidden) matches++;
+  });
+  $("navSearchEmpty").hidden=matches>0;
+});
+// Start only after all data sources and event handlers are initialized.
+render(DashboardState);
+renderAdmin();
+tick();
+setInterval(tick, 1000);
+restoreSession();
+
+</script>
+</body>
+</html>

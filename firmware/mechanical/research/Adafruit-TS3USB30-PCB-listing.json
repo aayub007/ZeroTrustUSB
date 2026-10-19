@@ -1,0 +1,22 @@
+[
+    {
+        "name":  "Adafruit TS3USB30 USB 1 to 2 Switch.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-TS3USB30-PCB/main/Adafruit%20TS3USB30%20USB%201%20to%202%20Switch.brd"
+    },
+    {
+        "name":  "Adafruit TS3USB30 USB 1 to 2 Switch.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-TS3USB30-PCB/main/Adafruit%20TS3USB30%20USB%201%20to%202%20Switch.sch"
+    },
+    {
+        "name":  "README.md",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-TS3USB30-PCB/main/README.md"
+    },
+    {
+        "name":  "assets",
+        "download_url":  null
+    },
+    {
+        "name":  "license.txt",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-TS3USB30-PCB/main/license.txt"
+    }
+]

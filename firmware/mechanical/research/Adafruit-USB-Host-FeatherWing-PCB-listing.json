@@ -1,0 +1,22 @@
+[
+    {
+        "name":  "Adafruit USB Host FeatherWing.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-USB-Host-FeatherWing-PCB/main/Adafruit%20USB%20Host%20FeatherWing.brd"
+    },
+    {
+        "name":  "Adafruit USB Host FeatherWing.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-USB-Host-FeatherWing-PCB/main/Adafruit%20USB%20Host%20FeatherWing.sch"
+    },
+    {
+        "name":  "README.md",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-USB-Host-FeatherWing-PCB/main/README.md"
+    },
+    {
+        "name":  "assets",
+        "download_url":  null
+    },
+    {
+        "name":  "license.txt",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-USB-Host-FeatherWing-PCB/main/license.txt"
+    }
+]

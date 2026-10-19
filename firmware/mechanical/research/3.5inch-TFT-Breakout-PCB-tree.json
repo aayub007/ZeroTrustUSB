@@ -1,0 +1,78 @@
+{
+    "sha":  "f229969d9b1416f34bedc4015fce967aaf7c5b00",
+    "url":  "https://api.github.com/repos/adafruit/3.5inch-TFT-Breakout-PCB/git/trees/f229969d9b1416f34bedc4015fce967aaf7c5b00",
+    "tree":  [
+                 {
+                     "path":  "Adafruit 3.5 inch 480x320 Capacitive Touch Display.brd",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "ba7a21f9fa5a67dfa9801991f2a82178684c7b23",
+                     "size":  2854123,
+                     "url":  "https://api.github.com/repos/adafruit/3.5inch-TFT-Breakout-PCB/git/blobs/ba7a21f9fa5a67dfa9801991f2a82178684c7b23"
+                 },
+                 {
+                     "path":  "Adafruit 3.5 inch 480x320 Capacitive Touch Display.sch",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "d047c4efef0031aa12247865fb5ca5ec96eb1324",
+                     "size":  581501,
+                     "url":  "https://api.github.com/repos/adafruit/3.5inch-TFT-Breakout-PCB/git/blobs/d047c4efef0031aa12247865fb5ca5ec96eb1324"
+                 },
+                 {
+                     "path":  "Adafruit 3.5in 480x320 Resistive Touch.brd",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "56a4c2a71b3d165daea987fb9d9e65e3ed399f0e",
+                     "size":  364453,
+                     "url":  "https://api.github.com/repos/adafruit/3.5inch-TFT-Breakout-PCB/git/blobs/56a4c2a71b3d165daea987fb9d9e65e3ed399f0e"
+                 },
+                 {
+                     "path":  "Adafruit 3.5in 480x320 Resistive Touch.sch",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "7e5a4a2901002d1a93c61341ba8ce28ef681fa6b",
+                     "size":  587440,
+                     "url":  "https://api.github.com/repos/adafruit/3.5inch-TFT-Breakout-PCB/git/blobs/7e5a4a2901002d1a93c61341ba8ce28ef681fa6b"
+                 },
+                 {
+                     "path":  "README.md",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "adb13e4ff350d9c634a9e1b2ed0513b4a948718e",
+                     "size":  2159,
+                     "url":  "https://api.github.com/repos/adafruit/3.5inch-TFT-Breakout-PCB/git/blobs/adb13e4ff350d9c634a9e1b2ed0513b4a948718e"
+                 },
+                 {
+                     "path":  "assets",
+                     "mode":  "040000",
+                     "type":  "tree",
+                     "sha":  "93bab64d27d159f8969e5ab623b308c2306ef488",
+                     "url":  "https://api.github.com/repos/adafruit/3.5inch-TFT-Breakout-PCB/git/trees/93bab64d27d159f8969e5ab623b308c2306ef488"
+                 },
+                 {
+                     "path":  "assets/image_cap.jpg",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "2eae229f48cc265ff599aec2a04da7e91c9b4866",
+                     "size":  80206,
+                     "url":  "https://api.github.com/repos/adafruit/3.5inch-TFT-Breakout-PCB/git/blobs/2eae229f48cc265ff599aec2a04da7e91c9b4866"
+                 },
+                 {
+                     "path":  "assets/image_resistive.jpg",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "bb6b73bfeda3d5f39840a29ed3afd8841b57675e",
+                     "size":  106065,
+                     "url":  "https://api.github.com/repos/adafruit/3.5inch-TFT-Breakout-PCB/git/blobs/bb6b73bfeda3d5f39840a29ed3afd8841b57675e"
+                 },
+                 {
+                     "path":  "license.txt",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "604209a804632b6e5274005a22293976d07c3099",
+                     "size":  22240,
+                     "url":  "https://api.github.com/repos/adafruit/3.5inch-TFT-Breakout-PCB/git/blobs/604209a804632b6e5274005a22293976d07c3099"
+                 }
+             ],
+    "truncated":  false
+}

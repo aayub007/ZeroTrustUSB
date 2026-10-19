@@ -1,0 +1,30 @@
+[
+    {
+        "name":  "Adafruit 3.5 inch 480x320 Capacitive Touch Display.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/3.5inch-TFT-Breakout-PCB/master/Adafruit%203.5%20inch%20480x320%20Capacitive%20Touch%20Display.brd"
+    },
+    {
+        "name":  "Adafruit 3.5 inch 480x320 Capacitive Touch Display.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/3.5inch-TFT-Breakout-PCB/master/Adafruit%203.5%20inch%20480x320%20Capacitive%20Touch%20Display.sch"
+    },
+    {
+        "name":  "Adafruit 3.5in 480x320 Resistive Touch.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/3.5inch-TFT-Breakout-PCB/master/Adafruit%203.5in%20480x320%20Resistive%20Touch.brd"
+    },
+    {
+        "name":  "Adafruit 3.5in 480x320 Resistive Touch.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/3.5inch-TFT-Breakout-PCB/master/Adafruit%203.5in%20480x320%20Resistive%20Touch.sch"
+    },
+    {
+        "name":  "README.md",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/3.5inch-TFT-Breakout-PCB/master/README.md"
+    },
+    {
+        "name":  "assets",
+        "download_url":  null
+    },
+    {
+        "name":  "license.txt",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/3.5inch-TFT-Breakout-PCB/master/license.txt"
+    }
+]

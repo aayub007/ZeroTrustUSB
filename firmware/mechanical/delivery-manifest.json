@@ -1,0 +1,164 @@
+{
+  "files": [
+    {
+      "name": "ZeroTrustUSB_Base_PROVISIONAL_NOT_FOR_PRINT.stl",
+      "bytes": 382184,
+      "triangles": 7642,
+      "min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_mm": [
+        250.0,
+        210.0,
+        82.0
+      ],
+      "span_mm": [
+        250.0,
+        210.0,
+        82.0
+      ]
+    },
+    {
+      "name": "ZeroTrustUSB_Diffuser_PROVISIONAL_NOT_FOR_PRINT.stl",
+      "bytes": 41484,
+      "triangles": 828,
+      "min_mm": [
+        125.0,
+        25.002798080444336,
+        82.0
+      ],
+      "max_mm": [
+        174.9888153076172,
+        74.99720001220703,
+        85.0
+      ],
+      "span_mm": [
+        49.98881530761719,
+        49.994401931762695,
+        3.0
+      ]
+    },
+    {
+      "name": "ZeroTrustUSB_Lid_PROVISIONAL_NOT_FOR_PRINT.stl",
+      "bytes": 192784,
+      "triangles": 3854,
+      "min_mm": [
+        0.0,
+        0.0,
+        60.0
+      ],
+      "max_mm": [
+        250.0,
+        210.0,
+        85.0
+      ],
+      "span_mm": [
+        250.0,
+        210.0,
+        25.0
+      ]
+    },
+    {
+      "name": "ZeroTrustUSB_RFID_Retainer_PROVISIONAL_NOT_FOR_PRINT.stl",
+      "bytes": 11484,
+      "triangles": 228,
+      "min_mm": [
+        172.0,
+        112.80000305175781,
+        70.0
+      ],
+      "max_mm": [
+        246.0,
+        118.80000305175781,
+        72.0
+      ],
+      "span_mm": [
+        74.0,
+        6.0,
+        2.0
+      ]
+    },
+    {
+      "name": "ZeroTrustUSB_RGB_Retainer_PROVISIONAL_NOT_FOR_PRINT.stl",
+      "bytes": 52084,
+      "triangles": 1040,
+      "min_mm": [
+        118.0,
+        16.001848220825195,
+        71.0
+      ],
+      "max_mm": [
+        183.98526000976562,
+        83.99815368652344,
+        73.0
+      ],
+      "span_mm": [
+        65.98526000976562,
+        67.99630546569824,
+        2.0
+      ]
+    },
+    {
+      "name": "ZeroTrustUSB_SwitchClamp_PROVISIONAL_NOT_FOR_PRINT.stl",
+      "bytes": 1484,
+      "triangles": 28,
+      "min_mm": [
+        59.5,
+        144.52999877929688,
+        10.0
+      ],
+      "max_mm": [
+        83.5,
+        156.52999877929688,
+        24.399999618530273
+      ],
+      "span_mm": [
+        24.0,
+        12.0,
+        14.399999618530273
+      ]
+    }
+  ],
+  "archive": {
+    "name": "ZeroTrustUSB_Enclosure_Assembly_PROVISIONAL.f3d",
+    "bytes": 4740446,
+    "native_export_success": true,
+    "central_directory_readable": true,
+    "compression_types": [
+      0,
+      93
+    ],
+    "entries": 120,
+    "crc_check": "Not performed: native archive compression is unsupported by the installed Python zip reader."
+  },
+  "views": [
+    {
+      "name": "enclosure-closed.png",
+      "bytes": 109842
+    },
+    {
+      "name": "enclosure-exploded.png",
+      "bytes": 185127
+    },
+    {
+      "name": "enclosure-open.png",
+      "bytes": 237444
+    },
+    {
+      "name": "enclosure-section.png",
+      "bytes": 136837
+    }
+  ],
+  "firmware_sha256": {
+    "src\\main.cpp": "6d976f22c4fdf1900dfebfd32d999b5d0d6f8b42f6e621d83d01616268f04250",
+    "platformio.ini": "7b729e054890e0e85eba67db8bf2575684c908adc3a93495c9835cceafa0bb50"
+  },
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v47",
+  "view_offsets_restored_mm": [
+    0,
+    0,
+    0
+  ]
+}

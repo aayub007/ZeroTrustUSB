@@ -1,3 +1,4 @@
+// ZeroTrustUSB: developed with ChatGPT assistance. Existing source credits and licenses remain applicable.
 #include <Arduino.h>
 
 constexpr int ENABLE_PIN = 48;
@@ -32,3 +33,5 @@ void loop() {
 
   delay(20);
 }
+
+//reference from ai

@@ -1,0 +1,10 @@
+{
+  "name": "Espressif pwm_audio (vendored)",
+  "version": "1.0.0",
+  "description": "Pinned Espressif buffered LEDC audio driver with IDF 4.x support",
+  "frameworks": "arduino",
+  "platforms": "espressif32",
+  "build": {
+    "includeDir": "src"
+  }
+}

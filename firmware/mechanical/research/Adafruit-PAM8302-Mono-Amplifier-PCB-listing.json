@@ -1,0 +1,22 @@
+[
+    {
+        "name":  "Adafruit PAM8302.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-PAM8302-Mono-Amplifier-PCB/master/Adafruit%20PAM8302.brd"
+    },
+    {
+        "name":  "Adafruit PAM8302.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-PAM8302-Mono-Amplifier-PCB/master/Adafruit%20PAM8302.sch"
+    },
+    {
+        "name":  "README.md",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-PAM8302-Mono-Amplifier-PCB/master/README.md"
+    },
+    {
+        "name":  "assets",
+        "download_url":  null
+    },
+    {
+        "name":  "license.txt",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-PAM8302-Mono-Amplifier-PCB/master/license.txt"
+    }
+]

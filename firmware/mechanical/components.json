@@ -1,0 +1,762 @@
+{
+  "units": "mm",
+  "coordinate_convention": "PCB holes/connectors use each ORIGINAL manufacturer PCB/STEP XY origin. Source coordinates are not case coordinates. See pcb-dimensions.json and step-dimensions.json for full geometry.",
+  "evidence_policy": "Source model geometry is verified as extracted geometry, not as an exact match to the user physical assembly. No dimensions scaled from photos.",
+  "layout_envelope_mm": [
+    220,
+    185,
+    75
+  ],
+  "manufacturing_status": "PROVISIONAL PACKAGING STUDY; no final enclosure cutouts or module mounts.",
+  "components": [
+    {
+      "key": "custom_pcb",
+      "part_version": "ZeroTrustUSB custom terminal-block PCB, current v1 outline PROVISIONAL",
+      "source": [
+        "../backups/ZeroTrustUSB_v1_before_rules_20261019T031445Z.brd"
+      ],
+      "board_outline_mm": [
+        160,
+        100
+      ],
+      "populated_height_mm": null,
+      "mounting_holes": [],
+      "connectors": {
+        "description": "38 placed elements outside outline; current placements are not a physical assembly."
+      },
+      "assumptions": [
+        "PCB thickness 1.6 mm assumed for layout; outline not frozen."
+      ],
+      "remaining_gaps": [
+        "Final PCB placement, mounting pattern, populated height and outline."
+      ],
+      "model": null
+    },
+    {
+      "key": "esp32",
+      "part_version": "Actual ESP32-S3 clone: unidentified",
+      "source": [
+        "User identifies a clone; platformio.ini selects esp32-s3-devkitc-1 for compilation only."
+      ],
+      "board_outline_mm": null,
+      "populated_height_mm": null,
+      "mounting_holes": null,
+      "connectors": null,
+      "assumptions": [
+        "70 x 30 x 18 mm envelope; no official DevKitC model substituted."
+      ],
+      "remaining_gaps": [
+        "Clone vendor/version, true outline, mounting pattern, USB positions and header height."
+      ],
+      "model": null
+    },
+    {
+      "key": "host",
+      "part_version": "Adafruit #5858; downloaded model has PQFP32_5X5MM; physical revision unconfirmed",
+      "source": [
+        "https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/5858%20USB%20Host%20FeatherWing",
+        "https://github.com/adafruit/Adafruit-USB-Host-FeatherWing-PCB"
+      ],
+      "board_outline_mm": [
+        50.8,
+        22.86
+      ],
+      "populated_height_mm": {
+        "model_total": 8.5,
+        "board": 1.57,
+        "complete_envelope": [
+          51.21374,
+          22.86,
+          8.5
+        ],
+        "includes_installed_headers": false
+      },
+      "mounting_holes": [
+        {
+          "x": 48.26,
+          "y": 20.32,
+          "drill": "2.54",
+          "source": "MS1/FEATHERWING_NODIM/hole"
+        },
+        {
+          "x": 48.26,
+          "y": 2.54,
+          "drill": "2.54",
+          "source": "MS1/FEATHERWING_NODIM/hole"
+        },
+        {
+          "x": 2.54,
+          "y": 20.32,
+          "drill": "2.5",
+          "source": "MS1/FEATHERWING_NODIM/P$1",
+          "purpose": "mechanical_mounting"
+        },
+        {
+          "x": 2.54,
+          "y": 2.54,
+          "drill": "2.5",
+          "source": "MS1/FEATHERWING_NODIM/P$2",
+          "purpose": "mechanical_mounting"
+        }
+      ],
+      "connectors": [
+        {
+          "name": "JP1",
+          "value": "",
+          "package": "1X12_ROUND",
+          "x": "30.48",
+          "y": "19.05",
+          "rot": null
+        },
+        {
+          "name": "JP2",
+          "value": "",
+          "package": "1X12_ROUND_76MIL",
+          "x": "30.48",
+          "y": "3.81",
+          "rot": "R180"
+        },
+        {
+          "name": "X2",
+          "value": "USB Type A",
+          "package": "USB_HOST-SMT",
+          "x": "12.7",
+          "y": "11.43",
+          "rot": "R270"
+        },
+        {
+          "name": "JP4",
+          "value": "",
+          "package": "1X04_ROUND",
+          "x": "33.02",
+          "y": "16.002",
+          "rot": null
+        }
+      ],
+      "assumptions": [
+        "USB plug allowance 35 x 18 x 12 mm, facing -X."
+      ],
+      "remaining_gaps": [
+        "Installed header orientation/height, cable type, physical revision match."
+      ],
+      "model": "research/5858 USB Host FeatherWing.step"
+    },
+    {
+      "key": "display",
+      "part_version": "Adafruit #2050 resistive-touch breakout; source PCB revision not matched to physical unit",
+      "source": [
+        "https://github.com/adafruit/3.5inch-TFT-Breakout-PCB",
+        "https://cdn-shop.adafruit.com/datasheets/Adafruit35inTFT.pdf"
+      ],
+      "board_outline_mm": [
+        66.04,
+        96.52
+      ],
+      "populated_height_mm": {
+        "complete_assembly": null,
+        "raw_lcd_outer": [
+          84.07,
+          54.34,
+          3.3
+        ],
+        "raw_lcd_active_area": [
+          73.44,
+          48.96
+        ]
+      },
+      "mounting_holes": [
+        {
+          "x": -30.48,
+          "y": -40.64,
+          "drill": "3",
+          "source": "U$7/MOUNTINGHOLE_3.0_PLATEDTHIN/P$1",
+          "purpose": "mechanical_mounting"
+        },
+        {
+          "x": 30.48,
+          "y": -40.64,
+          "drill": "3",
+          "source": "U$15/MOUNTINGHOLE_3.0_PLATEDTHIN/P$1",
+          "purpose": "mechanical_mounting"
+        },
+        {
+          "x": -30.48,
+          "y": 50.8,
+          "drill": "3",
+          "source": "U$16/MOUNTINGHOLE_3.0_PLATEDTHIN/P$1",
+          "purpose": "mechanical_mounting"
+        },
+        {
+          "x": 30.48,
+          "y": 50.8,
+          "drill": "3",
+          "source": "U$17/MOUNTINGHOLE_3.0_PLATEDTHIN/P$1",
+          "purpose": "mechanical_mounting"
+        }
+      ],
+      "connectors": [
+        {
+          "name": "JP2",
+          "value": "",
+          "package": "1X20_ROUND",
+          "x": "0",
+          "y": "-40.64",
+          "rot": "R180"
+        },
+        {
+          "name": "JP1",
+          "value": "",
+          "package": "1X20_ROUND",
+          "x": "0",
+          "y": "50.292",
+          "rot": "R180"
+        }
+      ],
+      "assumptions": [
+        "PCB thickness 1.6 mm; LCD centered on PCB; source PCB rotated 90 degrees in layout.",
+        "No final viewing/touch cutout."
+      ],
+      "remaining_gaps": [
+        "Physical PCB revision; complete assembly/header height; raw drawing versus actual touch-stack alignment."
+      ],
+      "model": null
+    },
+    {
+      "key": "amp",
+      "part_version": "Adafruit #2130 PAM8302; STEP component PAM8302 v2",
+      "source": [
+        "https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/2130%20PAM8302",
+        "https://github.com/adafruit/Adafruit-PAM8302-Mono-Amplifier-PCB"
+      ],
+      "board_outline_mm": [
+        24.13,
+        15.24
+      ],
+      "populated_height_mm": {
+        "model_total": 3.1,
+        "installed_terminal_header_height": null
+      },
+      "mounting_holes": [
+        {
+          "x": 21.59,
+          "y": 12.954,
+          "drill": "2.2",
+          "source": "U$10/MOUNTINGHOLE_2.0_PLATED/P$1",
+          "purpose": "mechanical_mounting"
+        },
+        {
+          "x": 21.59,
+          "y": 2.286,
+          "drill": "2.2",
+          "source": "U$11/MOUNTINGHOLE_2.0_PLATED/P$1",
+          "purpose": "mechanical_mounting"
+        }
+      ],
+      "connectors": [
+        {
+          "name": "JP1",
+          "value": "",
+          "package": "1X05_ROUND_70",
+          "x": "3.048",
+          "y": "7.62",
+          "rot": "R90"
+        },
+        {
+          "name": "X1",
+          "value": "",
+          "package": "TERMBLOCK_1X2-3.5MM",
+          "x": "20.447",
+          "y": "7.493",
+          "rot": "R90"
+        }
+      ],
+      "assumptions": [
+        "Keep volume-trimmer and terminal access clear; installed connectors are not complete in STEP."
+      ],
+      "remaining_gaps": [
+        "Mounting diameter conflict: current PCB 2.2 mm; STEP 2.54 mm at same centers. Actual installed terminal/header height."
+      ],
+      "model": "research/2130 PAM8302.step"
+    },
+    {
+      "key": "ts3",
+      "part_version": "Adafruit #5871 TS3USB30; current PCB CAD",
+      "source": [
+        "https://github.com/adafruit/Adafruit-TS3USB30-PCB",
+        "https://www.adafruit.com/product/5871"
+      ],
+      "board_outline_mm": [
+        20.32,
+        22.86
+      ],
+      "populated_height_mm": {
+        "published_product_height": 4.9,
+        "geometry_measured": false
+      },
+      "mounting_holes": [
+        {
+          "x": 17.78,
+          "y": 2.54,
+          "drill": "2.5",
+          "source": "U$23/MOUNTINGHOLE_2.5_PLATED/P$1",
+          "purpose": "mechanical_mounting"
+        },
+        {
+          "x": 2.54,
+          "y": 2.54,
+          "drill": "2.5",
+          "source": "U$31/MOUNTINGHOLE_2.5_PLATED/P$1",
+          "purpose": "mechanical_mounting"
+        },
+        {
+          "x": 2.54,
+          "y": 20.32,
+          "drill": "2.5",
+          "source": "U$28/MOUNTINGHOLE_2.5_PLATED/P$1",
+          "purpose": "mechanical_mounting"
+        },
+        {
+          "x": 17.78,
+          "y": 20.32,
+          "drill": "2.5",
+          "source": "U$29/MOUNTINGHOLE_2.5_PLATED/P$1",
+          "purpose": "mechanical_mounting"
+        }
+      ],
+      "connectors": [
+        {
+          "name": "JP2",
+          "value": "",
+          "package": "1X04_ROUND",
+          "x": "2.54",
+          "y": "12.7",
+          "rot": "R270"
+        },
+        {
+          "name": "JP5",
+          "value": "",
+          "package": "1X04_ROUND",
+          "x": "10.16",
+          "y": "2.54",
+          "rot": "R180"
+        },
+        {
+          "name": "JP1",
+          "value": "",
+          "package": "1X04_ROUND",
+          "x": "17.78",
+          "y": "12.7",
+          "rot": "R270"
+        },
+        {
+          "name": "X1",
+          "value": "USB C",
+          "package": "USB_C_CUSB31-CFM2AX-01-X",
+          "x": "10.16",
+          "y": "18.923",
+          "rot": "R180"
+        },
+        {
+          "name": "JP3",
+          "value": "",
+          "package": "1X01_ROUND_76MIL",
+          "x": "2.54",
+          "y": "6.35",
+          "rot": null
+        },
+        {
+          "name": "JP4",
+          "value": "",
+          "package": "1X01_ROUND_76MIL",
+          "x": "17.78",
+          "y": "6.35",
+          "rot": null
+        }
+      ],
+      "assumptions": [
+        "Simplified box, not a complete STEP model.",
+        "USB-C plug allowance 16 x 35 x 12 mm, facing +Y; shell overhang/cable bend provisional."
+      ],
+      "remaining_gaps": [
+        "Physical source revision match and installed cable/header envelope; no matching official STEP in downloaded CAD index."
+      ],
+      "model": null
+    },
+    {
+      "key": "mux",
+      "part_version": "Pololu #3729 TPS2116; manufacturer shared usb09a/usb09b mechanical model",
+      "source": [
+        "https://www.pololu.com/product/3729/resources",
+        "https://www.pololu.com/file/0J2236/tps2116-power-mux-with-usb-type-c-dimensions.pdf",
+        "https://www.pololu.com/file/0J2237/tps2116-power-mux-with-usb-type-c.step"
+      ],
+      "board_outline_mm": [
+        25.4,
+        12.7
+      ],
+      "populated_height_mm": {
+        "step_total": 4.276,
+        "drawing_board": 1.02,
+        "drawing_connector_above_board": 3.3
+      },
+      "mounting_holes": [
+        {
+          "x": 2.54,
+          "y": 6.35,
+          "drill": 2.1844,
+          "source": "STEP; drawing rounds diameter to 2.18 mm"
+        },
+        {
+          "x": 22.86,
+          "y": 6.35,
+          "drill": 2.1844,
+          "source": "STEP"
+        }
+      ],
+      "connectors": {
+        "usb_c_centerline_x": 12.7,
+        "usb_c_front_y": 13.695,
+        "direction": "+Y",
+        "header_y_rows": [
+          1.27,
+          11.43
+        ],
+        "source_coordinates": "Manufacturer STEP origin; drawing dimensional tolerances apply."
+      },
+      "assumptions": [
+        "USB-C plug allowance 16 x 35 x 12 mm."
+      ],
+      "remaining_gaps": [
+        "Installed headers/cable; no electrical substitution: STEP label usb09a is shared mechanical geometry for #3728/#3729."
+      ],
+      "model": "research/Pololu_3729.step"
+    },
+    {
+      "key": "limiter",
+      "part_version": "MIKROE-4999 Current Limit 5 Click, manufacturer CAD v101",
+      "source": [
+        "https://www.mikroe.com/current-limit-5-click",
+        "https://download.mikroe.com/documents/2d-3d-files/Current_Limit_5_click_2d_3d_files.zip"
+      ],
+      "board_outline_mm": [
+        25.4,
+        42.926
+      ],
+      "populated_height_mm": {
+        "step_envelope": [
+          25.77999,
+          42.926,
+          18.6102
+        ],
+        "z_min": -10.1102,
+        "z_max": 8.5,
+        "pcb_geometry_z_min": -2.22004,
+        "pcb_geometry_z_max": 0
+      },
+      "mounting_holes": null,
+      "connectors": {
+        "terminal_screw_centers": [
+          [
+            7.366,
+            35.95373
+          ],
+          [
+            9.906,
+            35.95373
+          ],
+          [
+            12.95401,
+            35.95373
+          ],
+          [
+            15.49401,
+            35.95373
+          ]
+        ],
+        "terminal_body_y_range": [
+          32.85373,
+          39.05373
+        ],
+        "headers": "Included in STEP, extend to z=-10.1102 mm.",
+        "reference_notches": [
+          {
+            "x": 1.01753,
+            "y": 36.82847,
+            "cylinder_diameter": 4.57506
+          },
+          {
+            "x": 21.84247,
+            "y": 36.82847,
+            "cylinder_diameter": 4.57506
+          }
+        ],
+        "caution": "Notch cylinders are not verified round mounting holes."
+      },
+      "assumptions": [
+        "8 mm screwdriver access diameter assumed."
+      ],
+      "remaining_gaps": [
+        "Confirm physical revision and chosen support method; no invented through-hole mounts."
+      ],
+      "model": "research/Current_Limit_5/CAD/Current_Limit_5_click_v101.step"
+    },
+    {
+      "key": "rfid",
+      "part_version": "MFRC522, ASIN B07VLDSYRW; reseller listings suggest HiLetgo kit (identity unconfirmed)",
+      "source": [
+        "https://www.amazon.ca/dp/B07VLDSYRW",
+        "https://store.shopping.yahoo.co.jp/inter-trade/b07vldsyrw.html"
+      ],
+      "board_outline_mm": null,
+      "populated_height_mm": null,
+      "mounting_holes": null,
+      "connectors": {
+        "direction": "Header position unverified; RFID zone faces lid."
+      },
+      "assumptions": [
+        "60 x 40 x 10 mm envelope; no mechanical accuracy claimed from reseller/photo."
+      ],
+      "remaining_gaps": [
+        "Manufacturer mechanical drawing or physical outline, hole pattern and header arrangement."
+      ],
+      "model": null
+    },
+    {
+      "key": "veml",
+      "part_version": "VEML7700 breakout: unidentified",
+      "source": [
+        "Repository wiring documentation; no purchase link, BOM or hardware image identifies exact version."
+      ],
+      "board_outline_mm": null,
+      "populated_height_mm": null,
+      "mounting_holes": null,
+      "connectors": null,
+      "assumptions": [
+        "[30, 20, 12] mm bounding box, ALL dimensions assumed. No mounting holes or cutouts."
+      ],
+      "remaining_gaps": [
+        "Exact manufacturer/part/revision, envelope, mounting coordinates and connector/cable hardware."
+      ],
+      "model": null
+    },
+    {
+      "key": "ina",
+      "part_version": "INA219 breakout: unidentified",
+      "source": [
+        "Repository wiring documentation; no purchase link, BOM or hardware image identifies exact version."
+      ],
+      "board_outline_mm": null,
+      "populated_height_mm": null,
+      "mounting_holes": null,
+      "connectors": null,
+      "assumptions": [
+        "[30, 25, 15] mm bounding box, ALL dimensions assumed. No mounting holes or cutouts."
+      ],
+      "remaining_gaps": [
+        "Exact manufacturer/part/revision, envelope, mounting coordinates and connector/cable hardware."
+      ],
+      "model": null
+    },
+    {
+      "key": "speaker",
+      "part_version": "Speaker: unidentified",
+      "source": [
+        "Repository wiring documentation; no purchase link, BOM or hardware image identifies exact version."
+      ],
+      "board_outline_mm": null,
+      "populated_height_mm": null,
+      "mounting_holes": null,
+      "connectors": null,
+      "assumptions": [
+        "[50, 50, 25] mm bounding box, ALL dimensions assumed. No mounting holes or cutouts."
+      ],
+      "remaining_gaps": [
+        "Exact manufacturer/part/revision, envelope, mounting coordinates and connector/cable hardware."
+      ],
+      "model": null
+    },
+    {
+      "key": "ring",
+      "part_version": "RGB ring: unidentified",
+      "source": [
+        "Repository wiring documentation; no purchase link, BOM or hardware image identifies exact version."
+      ],
+      "board_outline_mm": null,
+      "populated_height_mm": null,
+      "mounting_holes": null,
+      "connectors": null,
+      "assumptions": [
+        "[50, 50, 8] mm bounding box, ALL dimensions assumed. No mounting holes or cutouts."
+      ],
+      "remaining_gaps": [
+        "Exact manufacturer/part/revision, envelope, mounting coordinates and connector/cable hardware."
+      ],
+      "model": null
+    },
+    {
+      "key": "usbpanel",
+      "part_version": "Panel USB connector assembly: unidentified",
+      "source": [
+        "Repository wiring documentation; no purchase link, BOM or hardware image identifies exact version."
+      ],
+      "board_outline_mm": null,
+      "populated_height_mm": null,
+      "mounting_holes": null,
+      "connectors": null,
+      "assumptions": [
+        "[25, 20, 15] mm bounding box, ALL dimensions assumed. No mounting holes or cutouts."
+      ],
+      "remaining_gaps": [
+        "Exact manufacturer/part/revision, envelope, mounting coordinates and connector/cable hardware."
+      ],
+      "model": null
+    },
+    {
+      "key": "switch",
+      "part_version": "Omron D2F family; suffix unknown",
+      "source": [
+        "https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf",
+        "../Test-Codes/D2F.cpp"
+      ],
+      "board_outline_mm": [
+        12.8,
+        5.8
+      ],
+      "populated_height_mm": null,
+      "mounting_holes": null,
+      "connectors": {
+        "description": "Terminals, plunger/lever and required travel depend on suffix."
+      },
+      "assumptions": [
+        "10 mm total vertical envelope assumed; 6.5 mm nominal body height from family drawing. No bracket/cutout."
+      ],
+      "remaining_gaps": [
+        "D2F suffix, actuator and terminal style; generic STEP would risk substituting a different variant."
+      ],
+      "model": null
+    }
+  ],
+  "downloaded_files": [
+    {
+      "path": "research/2130 PAM8302.step",
+      "bytes": 115942,
+      "sha256": "b1c5dd72bd6ca331c666666f1f061c49ecaa2994c6505dec3c82e514d734db66"
+    },
+    {
+      "path": "research/3.5inch-TFT-Breakout-PCB-listing.json",
+      "bytes": 1389,
+      "sha256": "8dad8e4e3a1bf81fb3e435292c81515f4836cdc8794399f4889c54ff9f50b88b"
+    },
+    {
+      "path": "research/3.5inch-TFT-Breakout-PCB-tree.json",
+      "bytes": 4207,
+      "sha256": "2b67605c6730358053adfd93c87a8d10fe99e36eb7bc43e7579a06abeeda7924"
+    },
+    {
+      "path": "research/5858 USB Host FeatherWing.step",
+      "bytes": 2872505,
+      "sha256": "6dbc77dc9785bcf59cbb5e10c5d9d70e9c9d324e2659f3284361151781f32991"
+    },
+    {
+      "path": "research/Adafruit 3.5 inch 480x320 Capacitive Touch Display.brd",
+      "bytes": 2854123,
+      "sha256": "04c8483aabd3357d61002fa98ad1cc5d6cba8ad5e479d3682c1694184f0152e7"
+    },
+    {
+      "path": "research/Adafruit 3.5in 480x320 Resistive Touch.brd",
+      "bytes": 364453,
+      "sha256": "93ed73f36335bfe19fe1089d4f23b3a1810b4e013f129c59973e1f9ea873834d"
+    },
+    {
+      "path": "research/Adafruit PAM8302.brd",
+      "bytes": 126319,
+      "sha256": "e00f287eefc0a0215b000706f5ae9f04696781d66c25c60ff1ac328126fcdda5"
+    },
+    {
+      "path": "research/Adafruit TS3USB30 USB 1 to 2 Switch.brd",
+      "bytes": 621527,
+      "sha256": "6e46755fd3344ea42101469a35979f0ee8208fa3806f4b8dec3c33f705a41ba6"
+    },
+    {
+      "path": "research/Adafruit USB Host FeatherWing.brd",
+      "bytes": 958277,
+      "sha256": "ac536c1223a246d27cc658d5084682470f74463b3869563c8aa8c15e761f8826"
+    },
+    {
+      "path": "research/adafruit-cad-tree.json",
+      "bytes": 1019782,
+      "sha256": "f9c46c7a96fc7e65057f7399d13ac022ba92a8dc2f241c17a2de4ce97fde5f19"
+    },
+    {
+      "path": "research/Adafruit-PAM8302-Mono-Amplifier-PCB-listing.json",
+      "bytes": 811,
+      "sha256": "615a4f13a859333595dd51f3e36ad571c2fbbd5c7b9a341b669e6f5cb55c6c50"
+    },
+    {
+      "path": "research/Adafruit-TS3USB30-PCB-listing.json",
+      "bytes": 843,
+      "sha256": "27e7ef25e10f23acc66e2232589fdcb685984e19a83239b3a2a33989b76a6733"
+    },
+    {
+      "path": "research/Adafruit-TS3USB30-PCB-tree.json",
+      "bytes": 2796,
+      "sha256": "13118c60c29a556a68dc7339dd8d4bac87f8df36c3dc1eaa895f441207a96858"
+    },
+    {
+      "path": "research/Adafruit-USB-Host-FeatherWing-PCB-listing.json",
+      "bytes": 855,
+      "sha256": "d5f943184464895e799a95d795ea3205740b7f511260e807e783fdc07988c038"
+    },
+    {
+      "path": "research/Adafruit35inTFT.pdf",
+      "bytes": 370262,
+      "sha256": "720a9aa0849e06c25ab087737accd42c7fb1d942dc7a373ee51bb4cfda176742"
+    },
+    {
+      "path": "research/Adafruit35inTFT.pdf.png",
+      "bytes": 205550,
+      "sha256": "f24331b5fd726f551b3592cd4546bde29d72bb3def055fb158bf314feb90e669"
+    },
+    {
+      "path": "research/Adafruit35inTFT.pdf.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "research/Current_Limit_5/CAD/Current_Limit_5_click_v101.step",
+      "bytes": 1614473,
+      "sha256": "ca2f2af7fc39a3b0c9b5ceaa461be9c5a4d995ec12f90c366ec7845fe52830e9"
+    },
+    {
+      "path": "research/Current_Limit_5_click_2d_3d_files.zip",
+      "bytes": 248153,
+      "sha256": "ee8f56483dc35221602671cd29abd83b26727c7d9a4d214fce8d4f77e11ec383"
+    },
+    {
+      "path": "research/Pololu_3729.step",
+      "bytes": 5214788,
+      "sha256": "69ba819725a1d0e31b5c5b822aacb163474d9f87c44f16480ea9d2901d2d9619"
+    },
+    {
+      "path": "research/Pololu_3729_dimensions.pdf",
+      "bytes": 281457,
+      "sha256": "4a7b22c3d9aa7be30517ab3965caa2b5dfe412f382e87a2e01d4238d8edd4537"
+    },
+    {
+      "path": "research/Pololu_3729_dimensions.pdf.png",
+      "bytes": 334515,
+      "sha256": "d67a7107c14d18d51b12d927d1981011d47f7888244970f48ff7da807101e016"
+    },
+    {
+      "path": "research/Pololu_3729_dimensions.pdf.txt",
+      "bytes": 842,
+      "sha256": "c7fc1bb06b174894cd39502d1467f16451c2edeb5fc00f638eeac9e4c65f24d9"
+    }
+  ],
+  "research_gaps": [
+    "No repository BOM, hardware photographs or purchase-link inventory found in repository search.",
+    "Firmware libraries identify IC protocols, not breakout manufacturers.",
+    "ESP32 build target does not establish clone mechanical compatibility."
+  ],
+  "firmware_conflict": "src/main.cpp latches tamper below 5 lux. A dark closed enclosure is incompatible with light-increase-on-opening detection. Firmware was preserved."
+}

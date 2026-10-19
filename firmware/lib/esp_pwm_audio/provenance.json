@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/espressif/esp-iot-solution",
+  "commit": "4c185bab65eb1ece255c77805c8dc354e9215cb5",
+  "sha256": {
+    "src/pwm_audio.c": "92ca8fe0dca4360de60217f3b6547213002a4cb98af26941895e354b7a420988",
+    "src/pwm_audio.h": "f2d6a46944a2322c49d7f38b1f373e802247e70992fabe6515c77b3d7b6e5c9d",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

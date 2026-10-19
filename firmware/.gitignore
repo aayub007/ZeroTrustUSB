@@ -6,3 +6,7 @@
 .pio/
 .env
 secrets.h
+data/index.html.gz
+data/dashboard.csp
+__pycache__/
+*.py[cod]

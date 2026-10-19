@@ -1,0 +1,230 @@
+{
+  "target_document": "ZeroTrustUSB_C15_Mechanical_Drawing v1",
+  "target_id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "capture_history": true,
+  "case_size_mm": [
+    220,
+    185,
+    75
+  ],
+  "top_level_components": 20,
+  "timeline_entries": 105,
+  "user_parameters": 137,
+  "placement_joints": 4,
+  "rigid_manufacturer_groups": 0,
+  "parameter_dependency_verified": true,
+  "parameter_test": "ESP32 placeholder length 70 -> 72 -> 70 mm; bbox followed.",
+  "bounds": [
+    {
+      "name": "MFR_5858_MAX3421E_STEP",
+      "min_mm": [
+        45.0,
+        125.0,
+        8.0
+      ],
+      "max_mm": [
+        96.21374,
+        147.86,
+        16.5
+      ]
+    },
+    {
+      "name": "MFR_2130_PAM8302_STEP",
+      "min_mm": [
+        150.0,
+        145.0,
+        8.0
+      ],
+      "max_mm": [
+        174.13,
+        160.24,
+        11.1
+      ]
+    },
+    {
+      "name": "MFR_3729_TPS2116_STEP",
+      "min_mm": [
+        182.0,
+        70.0,
+        8.0
+      ],
+      "max_mm": [
+        207.4,
+        83.695,
+        12.276
+      ]
+    },
+    {
+      "name": "MFR_4999_CurrentLimit5_v101_STEP",
+      "min_mm": [
+        183.0,
+        12.0,
+        8.0
+      ],
+      "max_mm": [
+        208.77998,
+        54.926,
+        26.6102
+      ]
+    },
+    {
+      "name": "PROVISIONAL_CustomPCB_Outline_Thickness_ASSUMED",
+      "min_mm": [
+        12.0,
+        12.0,
+        8.0
+      ],
+      "max_mm": [
+        172.0,
+        112.0,
+        9.6
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_Actual_ESP32_Clone_UNVERIFIED",
+      "min_mm": [
+        25.0,
+        25.0,
+        11.6
+      ],
+      "max_mm": [
+        95.0,
+        55.0,
+        29.6
+      ]
+    },
+    {
+      "name": "CAD_2050_Resistive_PCB_Simplified_Thickness_ASSUMED",
+      "min_mm": [
+        20.0,
+        20.0,
+        63.0
+      ],
+      "max_mm": [
+        116.52,
+        86.04,
+        64.6
+      ]
+    },
+    {
+      "name": "DRAWING_2050_LCD_OuterEnvelope_REVISION_PENDING",
+      "min_mm": [
+        26.225,
+        25.85,
+        64.6
+      ],
+      "max_mm": [
+        110.295,
+        80.19,
+        67.9
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_HiLetgo_RC522_B07VLDSYRW_UNVERIFIED",
+      "min_mm": [
+        130.0,
+        25.0,
+        59.0
+      ],
+      "max_mm": [
+        190.0,
+        65.0,
+        69.0
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_VEML7700_Breakout_UNIDENTIFIED",
+      "min_mm": [
+        150.0,
+        120.0,
+        8.0
+      ],
+      "max_mm": [
+        180.0,
+        140.0,
+        20.0
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_INA219_Breakout_UNIDENTIFIED",
+      "min_mm": [
+        180.0,
+        128.0,
+        8.0
+      ],
+      "max_mm": [
+        210.0,
+        153.0,
+        23.0
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_Speaker_UNIDENTIFIED",
+      "min_mm": [
+        110.0,
+        65.0,
+        13.0
+      ],
+      "max_mm": [
+        160.0,
+        115.0,
+        38.0
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_RGB_Ring_BoundingEnvelope_UNIDENTIFIED",
+      "min_mm": [
+        140.0,
+        90.0,
+        59.0
+      ],
+      "max_mm": [
+        190.0,
+        140.0,
+        67.0
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_Omron_D2F_SUFFIX_UNKNOWN",
+      "min_mm": [
+        134.0,
+        154.0,
+        8.0
+      ],
+      "max_mm": [
+        146.8,
+        159.8,
+        18.0
+      ]
+    },
+    {
+      "name": "PLACEHOLDER_USB_Panel_Assembly_UNIDENTIFIED",
+      "min_mm": [
+        180.0,
+        160.0,
+        8.0
+      ],
+      "max_mm": [
+        205.0,
+        180.0,
+        23.0
+      ]
+    },
+    {
+      "name": "CAD_5871_TS3USB30_Simplified_PopulatedEnvelope",
+      "min_mm": [
+        110.0,
+        120.0,
+        8.0
+      ],
+      "max_mm": [
+        130.32,
+        142.86,
+        12.9
+      ]
+    }
+  ],
+  "cross_component_bbox_overlaps": [],
+  "timeline_messages": [],
+  "limitation": "Bounding-box separation is a packaging check, not exact solid interference or a verified fit of unidentified physical hardware."
+}

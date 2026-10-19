@@ -1,3 +1,4 @@
+// ZeroTrustUSB: developed with ChatGPT assistance. Existing source credits and licenses remain applicable.
 #include <Arduino.h>
 
 constexpr int USB_SELECT  = 14;  // TS3USB30 S

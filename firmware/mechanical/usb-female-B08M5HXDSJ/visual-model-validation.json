@@ -1,0 +1,28 @@
+{
+  "model": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED",
+  "source_type": "native sketch/extrusion visual reconstruction, NOT downloaded manufacturer STEP",
+  "exact_Zovfam_geometry_verified": false,
+  "mount_fit_verified": false,
+  "case_cutout_added": false,
+  "wiring_added": false,
+  "old_red_reservation_hidden": true,
+  "prior_poses_preserved": true,
+  "timeline_messages": [],
+  "bounds_mm": [
+    [
+      3.0000000000000004,
+      60.0,
+      25.0
+    ],
+    [
+      53.0,
+      81.0,
+      35.2
+    ]
+  ],
+  "solids": 14,
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v101",
+  "archive": "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\usb-female-B08M5HXDSJ\\ZeroTrustUSB_FemaleAdapter_VISUAL_FIT_UNVERIFIED_EDITABLE.f3d",
+  "saved": true,
+  "contained_in_previously_checked_space_reservation": true
+}

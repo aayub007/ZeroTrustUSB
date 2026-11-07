@@ -18,6 +18,12 @@ Local modifications (the working source hashes intentionally differ):
 - Refresh ring free space **after** waiting for the consumer semaphore. Return
   failure with actual partial byte count when no aligned space is available;
   never silently discard aligned input and report it as written.
+- Explicitly place both fast LEDC duty helpers in IRAM. Upstream declares these
+  `inline` without IRAM placement; the installed `-Os` compiler emits callable
+  functions in flash. A timer interrupt calling them while a LittleFS read
+  disables flash cache causes `Cache disabled but cached memory region accessed`.
+  `test/audio-iram.py` checks linked local ISR/helper functions, their direct
+  call targets, literal references and shared pointers, not just source annotations.
 
 The application reserves low-speed LEDC channel 0 / timer 0 and Timer Group 1 /
 timer 0, initializes the driver in a core-0 worker, and explicitly stops LEDC at

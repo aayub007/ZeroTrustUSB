@@ -1,0 +1,41 @@
+[
+  {
+    "purpose": "PC_USB_Cable",
+    "centre_xz_mm": [
+      47.0,
+      62.0
+    ],
+    "width_mm": 18.0,
+    "height_mm": 10.0,
+    "corner_radius_mm": 3,
+    "rear_wall_y_mm": 120.0,
+    "plug_fit_verified": false,
+    "pass_through_type_confirmed_by_user": true
+  },
+  {
+    "purpose": "ESP32_USB_C_Programming_Cable",
+    "centre_xz_mm": [
+      110.0,
+      62.0
+    ],
+    "width_mm": 18.0,
+    "height_mm": 12.000000000000002,
+    "corner_radius_mm": 3,
+    "rear_wall_y_mm": 120.0,
+    "plug_fit_verified": false,
+    "pass_through_type_confirmed_by_user": true
+  },
+  {
+    "purpose": "External_Power_Cable",
+    "centre_xz_mm": [
+      110.0,
+      45.0
+    ],
+    "width_mm": 18.0,
+    "height_mm": 12.000000000000002,
+    "corner_radius_mm": 3,
+    "rear_wall_y_mm": 120.0,
+    "plug_fit_verified": false,
+    "pass_through_type_confirmed_by_user": true
+  }
+]

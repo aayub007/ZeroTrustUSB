@@ -1,0 +1,120 @@
+{
+  "tests": [
+    {
+      "name": "Click_lower_pin_access",
+      "bounds_mm": [
+        [
+          3.3898006136399985,
+          27.54,
+          40.2
+        ],
+        [
+          18.18980061364,
+          47.86,
+          44.2
+        ]
+      ],
+      "exact_candidates": 1
+    },
+    {
+      "name": "Click_upper_pin_access",
+      "bounds_mm": [
+        [
+          3.3898006136399985,
+          27.54,
+          63.0
+        ],
+        [
+          18.18980061364,
+          47.86,
+          67.0
+        ]
+      ],
+      "exact_candidates": 1
+    },
+    {
+      "name": "PC_USB_nominal_14x8_grip",
+      "bounds_mm": [
+        [
+          40.0,
+          95.0,
+          58.0
+        ],
+        [
+          54.0,
+          121.0,
+          66.0
+        ]
+      ],
+      "exact_candidates": 1
+    },
+    {
+      "name": "ESP_USB_nominal_14x8_grip",
+      "bounds_mm": [
+        [
+          103.0,
+          95.0,
+          58.0
+        ],
+        [
+          117.0,
+          121.0,
+          66.0
+        ]
+      ],
+      "exact_candidates": 1
+    },
+    {
+      "name": "Power_nominal_14x8_grip",
+      "bounds_mm": [
+        [
+          103.0,
+          95.0,
+          41.0
+        ],
+        [
+          117.0,
+          121.0,
+          49.0
+        ]
+      ],
+      "exact_candidates": 1
+    },
+    {
+      "name": "INA_left_QT_nominal_approach",
+      "bounds_mm": [
+        [
+          75.0,
+          27.5,
+          44.66
+        ],
+        [
+          90.0,
+          35.5,
+          52.66
+        ]
+      ],
+      "exact_candidates": 1
+    },
+    {
+      "name": "INA_right_QT_nominal_approach",
+      "bounds_mm": [
+        [
+          115.4,
+          27.5,
+          44.66
+        ],
+        [
+          130.4,
+          35.5,
+          52.66
+        ]
+      ],
+      "exact_candidates": 1
+    }
+  ],
+  "interferences": [],
+  "actual_plug_fit_verified": false,
+  "display_installed_header_envelope_unverified": true,
+  "feature_messages": []
+}

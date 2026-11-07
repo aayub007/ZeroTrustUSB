@@ -1,0 +1,23 @@
+{
+  "checkpoint": "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\usb-host-5858\\floor-holder\\Before_Lid_Constraint_Fix_20261023_204343.f3d",
+  "obsolete_joints_removed": [
+    "USB5858_Carrier_Fastener_2_Rigid_To_Removable_Lid",
+    "USB5858_Carrier_Fastener_1_Rigid_To_Removable_Lid",
+    "USB5858_Board_Fastener_4_Rigid_To_Removable_Lid",
+    "USB5858_Board_Fastener_3_Rigid_To_Removable_Lid",
+    "USB5858_Board_Fastener_2_Rigid_To_Removable_Lid",
+    "USB5858_Board_Fastener_1_Rigid_To_Removable_Lid",
+    "USB5858_Removable_Carrier_Rigid_To_Removable_Lid",
+    "USB5858_Manufacturer_Model_Rigid_To_Removable_Lid"
+  ],
+  "lid_lift_mm": 80,
+  "motion_survives_recompute": true,
+  "display_follows_lid": true,
+  "base_USB_and_four_screws_stayed_fixed": true,
+  "native_geometry_unchanged": true,
+  "lid_grounded": false,
+  "lid_ground_to_parent": false,
+  "timeline_messages": [],
+  "archive": "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\usb-host-5858\\floor-holder\\ZeroTrustUSB_USB5858_FloorHolder_EDITABLE.f3d",
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v92"
+}

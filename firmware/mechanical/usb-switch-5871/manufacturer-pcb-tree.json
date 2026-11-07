@@ -1,0 +1,54 @@
+{
+    "sha":  "7973099481a65c3ff5689a037ec01d45db234d2c",
+    "url":  "https://api.github.com/repos/adafruit/Adafruit-TS3USB30-PCB/git/trees/7973099481a65c3ff5689a037ec01d45db234d2c",
+    "tree":  [
+                 {
+                     "path":  "Adafruit TS3USB30 USB 1 to 2 Switch.brd",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "bcef181d70d9c66021b76299354db43411eaa732",
+                     "size":  621527,
+                     "url":  "https://api.github.com/repos/adafruit/Adafruit-TS3USB30-PCB/git/blobs/bcef181d70d9c66021b76299354db43411eaa732"
+                 },
+                 {
+                     "path":  "Adafruit TS3USB30 USB 1 to 2 Switch.sch",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "29f602e3a875eec75a81a89bc15d5ac20ea1b443",
+                     "size":  178433,
+                     "url":  "https://api.github.com/repos/adafruit/Adafruit-TS3USB30-PCB/git/blobs/29f602e3a875eec75a81a89bc15d5ac20ea1b443"
+                 },
+                 {
+                     "path":  "README.md",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "bc605970d8b52a4ef0d271d1f304f48fe75656d1",
+                     "size":  2440,
+                     "url":  "https://api.github.com/repos/adafruit/Adafruit-TS3USB30-PCB/git/blobs/bc605970d8b52a4ef0d271d1f304f48fe75656d1"
+                 },
+                 {
+                     "path":  "assets",
+                     "mode":  "040000",
+                     "type":  "tree",
+                     "sha":  "54c1a95f77e25d6433c57b787f0768780778318f",
+                     "url":  "https://api.github.com/repos/adafruit/Adafruit-TS3USB30-PCB/git/trees/54c1a95f77e25d6433c57b787f0768780778318f"
+                 },
+                 {
+                     "path":  "assets/5871.jpg",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "9bf50364b093822d2103fe9ccc891582071f49cd",
+                     "size":  267674,
+                     "url":  "https://api.github.com/repos/adafruit/Adafruit-TS3USB30-PCB/git/blobs/9bf50364b093822d2103fe9ccc891582071f49cd"
+                 },
+                 {
+                     "path":  "license.txt",
+                     "mode":  "100644",
+                     "type":  "blob",
+                     "sha":  "1d1e1d6e88579dd32086b23e95723a0f4864c22a",
+                     "size":  22239,
+                     "url":  "https://api.github.com/repos/adafruit/Adafruit-TS3USB30-PCB/git/blobs/1d1e1d6e88579dd32086b23e95723a0f4864c22a"
+                 }
+             ],
+    "truncated":  false
+}

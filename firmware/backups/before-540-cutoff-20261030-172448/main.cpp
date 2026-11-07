@@ -1,0 +1,304 @@
+// ZeroTrustUSB: developed with ChatGPT assistance.
+// Focused PORT1 inspection only. No TPS2116, PORT2 or computer passthrough.
+#include <Arduino.h>
+#include <Wire.h>
+#include <SPI.h>
+#include <Adafruit_INA219.h>
+#include <math.h>
+#include <esp_timer.h>
+#include <esp_intr_alloc.h>
+#include <driver/gpio.h>
+#include <soc/gpio_struct.h>
+#include "usb_switch_pins.h"
+#include "inspection_budget.h"
+#include "max3421_diagnostic.h"
+#include "usb_inspection_host.h"
+
+namespace {
+constexpr uint8_t EN=48,FLT=1,INA_ADDRESS=0x40,POT_ADDRESS=0x2F;
+constexpr uint8_t OE=UsbSwitchPins::OE,S=UsbSwitchPins::S;
+constexpr float MIN_V=4.40f,MAX_V=5.25f;
+constexpr uint32_t RAMP_MS=1500,ENUM_MS=10000,SESSION_MS=30000,SAMPLE_MS=100;
+constexpr bool inRange(float v) { return v>=MIN_V && v<=MAX_V; }
+static_assert(inRange(4.40f) && inRange(5.25f) && !inRange(5.27f) && !inRange(4.399f),
+  "Cutoffs must reject the reported 5.27V adapter reading");
+constexpr bool elapsed(uint32_t now,uint32_t start,uint32_t duration) {
+  return int32_t(now-start)>=0 && uint32_t(now-start)>=duration;
+}
+static_assert(!elapsed(77950,77997,10000) && elapsed(87997,77997,10000),
+  "Host init must not create an immediate wrapped timeout");
+
+enum class State {Stopped,PowerRamp,Enumerating,Enumerated};
+State state=State::Stopped;
+Adafruit_INA219 ina219(INA_ADDRESS);
+esp_timer_handle_t sessionTimer=nullptr;
+volatile bool faultSeen=false,deadlineExpired=false;
+bool i2cReady=false,inaReady=false,interruptReady=false,hostAttempted=false;
+uint32_t startAt=0,dataAt=0,sampleAt=0,configAt=0,statusAt=0;
+unsigned stableSamples=0;
+float lastVoltage=NAN;
+uint32_t voltageAt=0;
+String stopReason="Startup: inspection stopped; EN LOW, OE HIGH, S LOW";
+char command[40]={};
+size_t commandLength=0;
+bool discardCommand=false;
+
+bool running() { return state!=State::Stopped; }
+const char *stateName() {
+  switch(state) {
+    case State::PowerRamp:return "checking_power";
+    case State::Enumerating:return "enumerating";
+    case State::Enumerated:return "enumerated";
+    default:return "stopped";
+  }
+}
+void IRAM_ATTR cutOutputs() {
+  GPIO.out_w1ts=uint32_t(1)<<OE;           // Data off FIRST.
+  GPIO.out1_w1tc.val=uint32_t(1)<<(EN-32); // Then load power off.
+}
+void IRAM_ATTR faultISR(void *) { cutOutputs();faultSeen=true; }
+void deadlineCallback(void *) { cutOutputs();deadlineExpired=true; }
+void outputsOff() {
+  digitalWrite(OE,HIGH);
+  digitalWrite(EN,LOW);
+  digitalWrite(S,LOW);
+}
+void printStatus() {
+  Serial.printf("[inspection] %s | EN48=%s OE14=%s S15=%s FLT1=%s | %s | last bus=%s V @%lu ms\n",
+    stateName(),digitalRead(EN)?"HIGH":"LOW",digitalRead(OE)?"HIGH":"LOW",
+    digitalRead(S)?"HIGH":"LOW",digitalRead(FLT)?"HIGH":"LOW",stopReason.c_str(),
+    isfinite(lastVoltage)?String(lastVoltage,3).c_str():"unavailable",(unsigned long)voltageAt);
+}
+void stopInspection(const String &reason) {
+  outputsOff();
+  const String savedReason=reason; // Host deinit may update its callback state.
+  state=State::Stopped;
+  if(sessionTimer) esp_timer_stop(sessionTimer);
+  if(hostAttempted) { InspectionHost::stop();hostAttempted=false; }
+  stopReason=savedReason;
+  Serial.printf("[inspection STOP] %s | OE HIGH then EN LOW; PORT1 only\n",stopReason.c_str());
+  printStatus();
+}
+bool safety() {
+  if(!running()) return false;
+  if(faultSeen || digitalRead(FLT)==LOW) {
+    stopInspection("FAULT: Current Limit FLT LOW observed (latched)");return false;
+  }
+  if(deadlineExpired || elapsed(millis(),startAt,SESSION_MS)) {
+    stopInspection("TIMEOUT: 30-second inspection deadline");return false;
+  }
+  return true;
+}
+bool readPot(uint8_t reg,uint16_t &value) {
+  if(reg!=0 && reg!=2 && reg!=4 && reg!=5) return false;
+  Wire.beginTransmission(POT_ADDRESS);
+  Wire.write(uint8_t((reg<<4)|0x0C)); // READ opcode, including NV reads.
+  const uint8_t error=Wire.endTransmission(false);
+  if(error) {
+    Serial.printf("[limiter] READ reg0x%02X I2C error=%u\n",reg,error);return false;
+  }
+  const size_t count=Wire.requestFrom(POT_ADDRESS,uint8_t(2));
+  if(count!=2) {
+    Serial.printf("[limiter] READ reg0x%02X short read: %u/2 bytes\n",reg,unsigned(count));
+    while(Wire.available()) Wire.read();
+    return false;
+  }
+  const uint8_t hi=Wire.read(),lo=Wire.read();
+  value=((uint16_t(hi)<<8)|lo)&0x1FF;
+  return true;
+}
+bool validPotStatus(uint16_t value) { return (value&0x1F0)==0x1F0 && !(value&0x0A); }
+bool configureCurrentLimit() {
+  outputsOff();
+  uint16_t status,tcon,saved,wiper,afterSaved,afterTcon,afterStatus;
+  if(!readPot(5,status) || !readPot(4,tcon) || !readPot(2,saved)) return false;
+  Serial.printf("[limiter] BEFORE: STATUS=0x%03X TCON=0x%03X NV wiper=%u\n",status,tcon,saved);
+  if(!validPotStatus(status) || (tcon&0x0F)!=0x0F || saved>256) {
+    Serial.println("[limiter] Unsuitable STATUS/TCON/NV range; no unlock or TCON override");return false;
+  }
+  // Only volatile wiper0 register0x00 is written. Never EEPROM/TCON/status.
+  Wire.beginTransmission(POT_ADDRESS);
+  Wire.write(uint8_t(0x00));
+  Wire.write(uint8_t(InspectionBudget::WIPER));
+  const uint8_t error=Wire.endTransmission();
+  if(error) { Serial.printf("[limiter] Volatile write failed: I2C error=%u\n",error);return false; }
+  if(!readPot(0,wiper) || !readPot(2,afterSaved) || !readPot(4,afterTcon) || !readPot(5,afterStatus)) return false;
+  if(wiper!=InspectionBudget::WIPER || afterSaved!=saved || afterTcon!=tcon || !validPotStatus(afterStatus)) {
+    Serial.printf("[limiter] Readback mismatch: volatile=%u expected=%u NV=%u expected=%u TCON=0x%03X STATUS=0x%03X\n",
+      wiper,InspectionBudget::WIPER,afterSaved,saved,afterTcon,afterStatus);return false;
+  }
+  Serial.printf("[limiter] VERIFIED REGISTER READBACK: volatile=%u (0x%02X), NV=%u unchanged | nominal %u mA | Rlimit model=%.3f ohm; NOT bench verified\n",
+    wiper,wiper,afterSaved,InspectionBudget::MILLIAMPS,InspectionBudget::resistance(wiper));
+  return true;
+}
+void probeIna219() {
+  outputsOff();
+  if(!i2cReady) { inaReady=false;Serial.println("[INA219] unavailable: I2C initialization failed");return; }
+  Wire.beginTransmission(INA_ADDRESS);
+  const uint8_t error=Wire.endTransmission();
+  inaReady=error==0 && ina219.begin(&Wire) && ina219.success();
+  Serial.printf("[INA219] %s at0x40 | I2C status=%u | SDA17 SCL18 100kHz\n",
+    inaReady?"FOUND / initialization OK":"NOT FOUND / initialization failed",error);
+}
+bool sampleVoltage(const char *phase) {
+  if(!inaReady) { lastVoltage=NAN;return false; }
+  lastVoltage=ina219.getBusVoltage_V();
+  voltageAt=millis();
+  if(!ina219.success() || !isfinite(lastVoltage)) {
+    lastVoltage=NAN;inaReady=false;
+    Serial.printf("[power] %s: INA219 read FAILED; no zero substituted\n",phase);return false;
+  }
+  Serial.printf("[power] %s @%lu ms | bus(VIN- to GND)=%.3f V | FLT1=%s EN48=%s OE14=%s\n",
+    phase,(unsigned long)voltageAt,lastVoltage,digitalRead(FLT)?"HIGH":"LOW",
+    digitalRead(EN)?"HIGH":"LOW",digitalRead(OE)?"HIGH":"LOW");
+  return true;
+}
+bool checkUpper() {
+  if(lastVoltage>MAX_V) {
+    stopInspection("OVERVOLTAGE: "+String(lastVoltage,3)+" V exceeds 5.25 V design cutoff");return false;
+  }
+  return true;
+}
+void startInspection() {
+  if(running()) { Serial.println("[inspection] Already active; deadline NOT extended");return; }
+  outputsOff();
+  if(!interruptReady || !sessionTimer) { stopInspection("BLOCKED: FLT interrupt/session timer unavailable");return; }
+  if(!Max3421Diagnostic::communicationVerified) {
+    stopInspection("BLOCKED: "+Max3421Diagnostic::status);return;
+  }
+  if(!inaReady) probeIna219();
+  if(!sampleVoltage("before power enable")) { stopInspection("BLOCKED: INA219 unavailable/read failed");return; }
+  if(!checkUpper()) return; // Even with EN LOW, report unexpected high/backfed VBUS.
+  if(digitalRead(FLT)==LOW) { stopInspection("BLOCKED: FLT LOW before Start");return; }
+  if(!configureCurrentLimit()) { stopInspection("BLOCKED: physical limiter configuration/readback failed");return; }
+  if(digitalRead(FLT)==LOW) { stopInspection("BLOCKED: FLT LOW after limiter configuration");return; }
+  faultSeen=false;deadlineExpired=false;
+  if(esp_timer_start_once(sessionTimer,uint64_t(SESSION_MS)*1000)!=ESP_OK) {
+    stopInspection("BLOCKED: could not arm session shutoff timer");return;
+  }
+  startAt=millis();sampleAt=startAt-SAMPLE_MS;stableSamples=0;
+  state=State::PowerRamp;stopReason="Manual START: EN enabled; OE remains HIGH during voltage checks";
+  digitalWrite(EN,HIGH);
+  if(safety()) Serial.println(stopReason);
+}
+void pollInspection() {
+  if(!safety()) return;
+  const uint32_t now=millis();
+  if(uint32_t(now-sampleAt)>=SAMPLE_MS) {
+    sampleAt=now;
+    if(!sampleVoltage("inspection")) { stopInspection("FAULT: INA219 bus-voltage read failed");return; }
+    if(!safety() || !checkUpper()) return;
+    if(state==State::PowerRamp) {
+      stableSamples=inRange(lastVoltage)?stableSamples+1:0;
+      if(stableSamples>=3) {
+        hostAttempted=true;
+        if(!InspectionHost::begin()) { stopInspection("HOST INIT FAILED: "+InspectionHost::failure);return; }
+        if(!safety()) return;
+        if(!sampleVoltage("after host initialization")) { stopInspection("FAULT: INA219 read failed after host init");return; }
+        if(!safety() || !checkUpper()) return;
+        if(!inRange(lastVoltage)) {
+          stopInspection("UNDERVOLTAGE after host init: "+String(lastVoltage,3)+" V below 4.40 V");return;
+        }
+        digitalWrite(S,LOW);digitalWrite(OE,LOW);
+        if(!safety()) return;
+        dataAt=millis();configAt=dataAt;state=State::Enumerating;
+        stopReason="PORT1 enumerating; PORT2/computer access unavailable";
+        Serial.println("[inspection] "+stopReason);
+      } else if(elapsed(millis(),startAt,RAMP_MS)) {
+        stopInspection("UNDERVOLTAGE: VBUS failed to stabilize within 1500 ms; last="+String(lastVoltage,3)+" V; required 4.40..5.25 V");return;
+      }
+    } else if(lastVoltage<MIN_V) {
+      stopInspection("UNDERVOLTAGE: "+String(lastVoltage,3)+" V below 4.40 V design cutoff");return;
+    }
+  }
+  if(state==State::Enumerating || state==State::Enumerated) {
+    if(uint32_t(millis()-configAt)>=500) {
+      configAt=millis();
+      uint16_t wiper,tcon,status;
+      if(!readPot(0,wiper) || !readPot(4,tcon) || !readPot(5,status) ||
+         wiper!=InspectionBudget::WIPER || (tcon&15)!=15 || !validPotStatus(status)) {
+        stopInspection("FAULT: limiter setting/status/terminal readback lost or changed");return;
+      }
+      if(!safety()) return;
+    }
+    InspectionHost::poll();
+    if(!safety()) return;
+    if(!InspectionHost::failure.isEmpty()) { stopInspection("USB FAILED: "+InspectionHost::failure);return; }
+    if(InspectionHost::present && state!=State::Enumerated) {
+      state=State::Enumerated;
+      stopReason="USB enumerated: VID="+String(InspectionHost::vid,HEX)+" PID="+String(InspectionHost::pid,HEX)+"; PORT1 only";
+      Serial.println("[inspection] "+stopReason);
+    }
+    if(state==State::Enumerating && elapsed(millis(),dataAt,ENUM_MS))
+      stopInspection(InspectionHost::timeoutReason());
+  }
+}
+void serviceSerial() {
+  unsigned budget=32;
+  while(budget-- && Serial.available()) {
+    const char c=char(Serial.read());
+    if(c=='\r' || c=='\n') {
+      if(discardCommand) Serial.println("[Serial] Overlong command discarded");
+      else if(commandLength) {
+        command[commandLength]='\0';
+        if(strcmp(command,"START_INSPECTION")==0) startInspection();
+        else if(strcmp(command,"STOP_INSPECTION")==0) stopInspection("STOP requested manually");
+        else if(strcmp(command,"STATUS")==0) printStatus();
+        else Serial.println("[Serial] Use START_INSPECTION, STOP_INSPECTION or STATUS + newline");
+      }
+      commandLength=0;discardCommand=false;
+    } else if(!discardCommand) {
+      if(commandLength<sizeof(command)-1) command[commandLength++]=c;
+      else { commandLength=0;discardCommand=true; }
+    }
+    if(running()) safety();
+  }
+}
+}
+
+void setup() {
+  digitalWrite(OE,HIGH);pinMode(OE,OUTPUT);digitalWrite(OE,HIGH);
+  digitalWrite(EN,LOW);pinMode(EN,OUTPUT);digitalWrite(EN,LOW);
+  digitalWrite(S,LOW);pinMode(S,OUTPUT);digitalWrite(S,LOW);
+  pinMode(FLT,INPUT_PULLUP);
+  Serial.begin(115200);
+  Serial.println("\nZeroTrustUSB FOCUSED INSPECTION | NO TPS2116 | PORT1 ONLY");
+  Serial.println("Stopped at boot: EN48 LOW; OE14 HIGH; S15 LOW. No automatic power or USB data enable.");
+  Serial.printf("[design] Voltage cutoffs %.2f..%.2f V; 5.27 V is OVERVOLTAGE. No averaging/bypass/calibration claim.\n",MIN_V,MAX_V);
+  Serial.printf("[design] Nominal %u mA, volatile MCP4561 wiper%u, model Rlimit %.3f ohm; verified readback required on Start, NOT bench verified\n",
+    InspectionBudget::MILLIAMPS,InspectionBudget::WIPER,InspectionBudget::resistance(InspectionBudget::WIPER));
+  Serial.println("Commands: START_INSPECTION / STOP_INSPECTION / STATUS, followed by newline. Session max30s; enumeration max10s.");
+  const esp_err_t install=gpio_install_isr_service(ESP_INTR_FLAG_IRAM);
+  if(install==ESP_OK || install==ESP_ERR_INVALID_STATE) {
+    const esp_err_t type=gpio_set_intr_type(gpio_num_t(FLT),GPIO_INTR_NEGEDGE);
+    const esp_err_t handler=gpio_isr_handler_add(gpio_num_t(FLT),faultISR,nullptr);
+    interruptReady=type==ESP_OK && handler==ESP_OK;
+  }
+  esp_timer_create_args_t timerArgs={};
+  timerArgs.callback=deadlineCallback;timerArgs.name="usb_inspection";
+  if(esp_timer_create(&timerArgs,&sessionTimer)!=ESP_OK) sessionTimer=nullptr;
+  Serial.printf("[safety] FLT interrupt=%s | session timer=%s\n",interruptReady?"READY":"FAILED",sessionTimer?"READY":"FAILED");
+  i2cReady=Wire.begin(17,18,100000);
+  if(i2cReady) Wire.setTimeOut(25);
+  probeIna219();
+  uint16_t bootWiper;
+  if(i2cReady && readPot(0,bootWiper)) Serial.printf("[limiter] RESPONDING at0x2F, startup volatile wiper=%u (read only; not configured yet)\n",bootWiper);
+  else Serial.println("[limiter] NOT RESPONDING at0x2F; Start will remain blocked unless communication recovers");
+  if(sampleVoltage("startup (EN disabled)")) {
+    if(lastVoltage>MAX_V) Serial.printf("[power] OVERVOLTAGE at startup: %.3f V >5.25 V; EN/OE remain disabled\n",lastVoltage);
+  }
+  // Existing shared SPI adapter holds unused TFT/RFID CS pins HIGH.
+  for(uint8_t cs:{uint8_t(6),uint8_t(8),uint8_t(10)}) { digitalWrite(cs,HIGH);pinMode(cs,OUTPUT); }
+  SPI.begin(12,13,11,10);
+  Max3421Diagnostic::begin(); // Controller-only reset/revision/OSCOK check, no device power.
+  printStatus();
+}
+
+void loop() {
+  if(running()) safety();
+  serviceSerial();
+  Max3421Diagnostic::poll();
+  pollInspection();
+  if(uint32_t(millis()-statusAt)>=2000) { statusAt=millis();printStatus(); }
+  delay(1);
+}

@@ -1,0 +1,25 @@
+{
+  "outside_mm": [
+    150,
+    120,
+    85.0
+  ],
+  "pcb_reference_mm": [
+    130,
+    80,
+    1.6
+  ],
+  "protected_height_mm": 25,
+  "protected_top_z_mm": 37.6,
+  "values_mm": {
+    "closed_height": 85.0,
+    "click_z": 41.0,
+    "ina_board_bottom_z": 38.5,
+    "host_origin_z": 43.00000000000001,
+    "entry_usb_origin_z": 42.0,
+    "switch_z": 46.49999999999999,
+    "rear_pc_usb_z": 62.0,
+    "rear_esp_usb_z": 62.0,
+    "rear_power_z": 45.0
+  }
+}

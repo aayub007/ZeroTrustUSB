@@ -1,0 +1,71 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing",
+  "version": 111,
+  "outside_mm": [
+    150,
+    120,
+    60
+  ],
+  "pcb_reference_mm": [
+    130,
+    80,
+    1.6
+  ],
+  "click_bare_pcb_keepout_min_height_mm": 9.6,
+  "click_keepout_xy_mm": [
+    [
+      10,
+      55
+    ],
+    [
+      15.8,
+      60
+    ]
+  ],
+  "click_model_xy_mm": [
+    [
+      3.88,
+      25
+    ],
+    [
+      22.51,
+      67.926
+    ]
+  ],
+  "click_forward_service_travel_mm": 13.5,
+  "physical_print_parts": [
+    "Enclosure_Base",
+    "Removable_Lid"
+  ],
+  "source_body_count": 67,
+  "manufacturer_volumes_preserved": true,
+  "feature_messages": [],
+  "actual_populated_pcb_verified": false,
+  "speaker_clip_fit_material_verified": false,
+  "hardware_sizes_nominal": true,
+  "base_requires_slicer_support_review": true,
+  "archive": "C:\\Users/aayus/Desktop/Fall2026/TPJ/ZeroTrustUSB-push/firmware/mechanical/current-limit-4999/ZeroTrustUSB_Integral_Mounts_CurrentLimit4999_EDITABLE.f3d",
+  "version_observed_before_async_save": 108,
+  "closed_lid_transform_verified": true,
+  "open_inspection_view": false,
+  "images": [
+    "integral-mounts-closed.png",
+    "integral-mounts-interior.png",
+    "current-limit-4999-manufacturer-model.png"
+  ],
+  "meshes": [
+    "ZeroTrustUSB_Base_INTEGRAL_MOUNTS_PROVISIONAL.stl",
+    "ZeroTrustUSB_Lid_INTEGRAL_MOUNTS_PROVISIONAL.stl"
+  ],
+  "document_modified": false,
+  "click_y_mm": 25.0,
+  "hardware_engagement_mm": {
+    "RGB_M2x4": 3,
+    "entry_USB_M2p5x8": 7,
+    "Click_M2p5x8": 4.7799638
+  },
+  "final_lid_visible": true,
+  "base_bodies": 1,
+  "lid_bodies": 1,
+  "archive_bytes": 9390160
+}

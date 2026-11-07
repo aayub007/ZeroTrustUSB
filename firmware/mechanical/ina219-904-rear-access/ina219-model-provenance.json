@@ -1,0 +1,73 @@
+{
+  "source_STEP": "https://github.com/adafruit/Adafruit_CAD_Parts/tree/main/904%20INA219%20Stemma",
+  "source_PCB": "https://github.com/adafruit/Adafruit-INA219-Current-Sensor-PCB",
+  "source_body_count": 20,
+  "source_volumes_cm3": [
+    0.7556940935964306,
+    0.0062779380079473306,
+    5.002494129079707e-05,
+    5.002494129079791e-05,
+    5.0024941290797905e-05,
+    5.002494129079872e-05,
+    5.002494129079698e-05,
+    5.002494129079625e-05,
+    5.00249412907975e-05,
+    5.002494129079745e-05,
+    0.0011499216000000008,
+    0.0010443172136262524,
+    0.001044317213626252,
+    0.010499999999999999,
+    0.002496102400000001,
+    0.00233849,
+    0.04403763121635158,
+    0.00020045087890184976,
+    0.0011499216000000008,
+    0.04403763121635158
+  ],
+  "source_step_size_mm": [
+    25.4,
+    20.32,
+    4.54
+  ],
+  "actual_revision_confirmed": false,
+  "terminal_in_source_step": false,
+  "terminal_XY_source_footprint_mm": [
+    [
+      9.1,
+      13.11
+    ],
+    [
+      16.1,
+      20.11
+    ]
+  ],
+  "terminal_height_nominal_mm": 8.5,
+  "mount_holes_mm": [
+    {
+      "element": "U$20",
+      "x": 2.54,
+      "y": 17.78,
+      "diameter": 2.5
+    },
+    {
+      "element": "U$21",
+      "x": 22.86,
+      "y": 17.78,
+      "diameter": 2.5
+    },
+    {
+      "element": "U$25",
+      "x": 2.54,
+      "y": 2.54,
+      "diameter": 2.5
+    },
+    {
+      "element": "U$27",
+      "x": 22.86,
+      "y": 2.54,
+      "diameter": 2.5
+    }
+  ],
+  "mechanical_version_confirmed_by_user": "STEMMA QT with four mounting holes",
+  "chip_package_revision_unverified": true
+}

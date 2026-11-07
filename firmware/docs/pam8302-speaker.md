@@ -1,3 +1,5 @@
+> Authorization event behavior is now defined in [authorization-workflow.md](authorization-workflow.md): pending plays one brief tone; granted, denied and fault clips follow the shared state machine. Earlier event descriptions below are historical; audio wiring/player instructions still apply.
+
 # PAM8302 buffered WAV alerts and first speaker test
 
 Implemented for the existing esp32-s3-devkitc-1 environment: Espressif32 7.1.3,

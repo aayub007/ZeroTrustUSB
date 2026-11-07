@@ -1,0 +1,49 @@
+{
+  "reader_face_mm": [
+    59.9,
+    39.7
+  ],
+  "assumed_header_and_plug_extra_length_mm": 15,
+  "assumed_wire_access_extra_length_mm": 10,
+  "total_longitudinal_envelope_mm": 84.9,
+  "assumed_connector_exit": "+X / right edge, full-height band; actual pins unverified",
+  "case_outside_mm": [
+    150,
+    120,
+    60
+  ],
+  "connection_space_bounds_mm": {
+    "min": [
+      104.95,
+      4,
+      10
+    ],
+    "max": [
+      129.95,
+      14,
+      49.7
+    ]
+  },
+  "space_to_right_inner_wall_mm": 17.05,
+  "unplug_tests": [
+    {
+      "travel_mm": 0,
+      "collision_mm3": 0
+    },
+    {
+      "travel_mm": 5,
+      "collision_mm3": 0
+    },
+    {
+      "travel_mm": 10,
+      "collision_mm3": 0
+    }
+  ],
+  "collisions": [],
+  "right_channel_suppressed_for_access": true,
+  "final_board_retention_unverified": true,
+  "timeline_messages": [],
+  "user_reported_reader_body_thickness_mm": 2.0,
+  "assumed_connection_space_depth_mm": 10.0,
+  "reader_face_dimensions_unchanged": true
+}

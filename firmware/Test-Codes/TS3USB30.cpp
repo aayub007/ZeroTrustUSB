@@ -1,8 +1,9 @@
 // ZeroTrustUSB: developed with ChatGPT assistance. Existing source credits and licenses remain applicable.
 #include <Arduino.h>
+#include "../include/usb_switch_pins.h"
 
-constexpr int USB_SELECT  = 14;  // TS3USB30 S
-constexpr int USB_DISABLE = 15;  // TS3USB30 OE: HIGH disconnects
+constexpr int USB_SELECT  = UsbSwitchPins::S;
+constexpr int USB_DISABLE = UsbSwitchPins::OE;
 
 enum class UsbState {
   BLOCKED,

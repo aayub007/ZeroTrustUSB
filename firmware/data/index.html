@@ -716,7 +716,7 @@ body.presentation-mode .scan-data .toolbar{display:none}
     </form>
     <div class="notice caution" style="margin-top:18px">
       Connect to the device Wi-Fi and open <strong>http://192.168.4.1</strong>.
-      Sign-in is verified by the ESP32. RFID, RGB and enclosure light telemetry are live; INA219 power telemetry is live; USB hardware control is not integrated.
+      Sign-in is verified by the ESP32. RFID and enclosure light telemetry are live; INA219 communication is checked, but VIN+/VIN− are not connected. Computer passthrough is unavailable.
     </div>
   </div>
 </div>
@@ -756,11 +756,11 @@ body.presentation-mode .scan-data .toolbar{display:none}
   </div>
 </header>
 <div class="demo-banner" role="status">
-  <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><strong>LIVE RFID + RGB</strong>
-  <span>Live RFID, RGB, VEML7700, INA219 and MAX3421E USB identification. New USB enrollment requires an admin card; approved devices accept employee cards. Physical USB routing is simulated.</span>
+  <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><strong>DEVICE TELEMETRY</strong>
+  <span>Sign in for current component status. The connected firmware reports which features are working, unavailable or not implemented.</span>
 </div>
 
-<div class="print-head"><strong>ZeroTrustUSB — demo log export.</strong> Real RFID, RGB and enclosure light telemetry; INA219 telemetry live; USB hardware control not integrated.</div>
+<div class="print-head"><strong>ZeroTrustUSB — telemetry export.</strong> Feature availability depends on the connected firmware. Check the live component status before interpreting this report.</div>
 <main>
   <div class="page-heading"><div><p class="eyebrow">WORKSPACE / DEVICE OVERVIEW</p><h1>Your gateway, at a glance.</h1><p class="sub">Device activity, access decisions, and the details that matter.</p></div><div class="heading-actions"><button type="button" class="btn" id="btnPresentation" aria-pressed="false">Presentation mode</button><button type="button" class="btn operator-only" id="btnExcel" disabled>Download Excel <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button><a class="btn primary operator-only" href="#h-admin">Manage device <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
   <p class="presentation-note" id="presentationNote" hidden>Presentation mode · read-only view. Card identities are masked and exports are disabled. Live errors and connection status remain visible.</p>
@@ -772,6 +772,14 @@ body.presentation-mode .scan-data .toolbar{display:none}
     <article class="summary-card"><div class="summary-top"><h2>Card denials</h2><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></div><div class="summary-value"><span id="summaryDenials">—</span></div><p class="sub">In the available device log</p></article>
   </div>
   <div class="grid">
+
+    <section class="card col-12" id="benchComponents" aria-labelledby="h-components" hidden>
+      <h2 id="h-components">Component test status <span id="benchFreshness" class="badge idle">Waiting</span></h2>
+      <p class="sub">Working means valid readings or UID reception in this connection. Output active means the display driver is running; there is no automatic panel feedback. Not implemented refers to the current test firmware.</p>
+      <div class="tbl-wrap"><table><caption class="sr-only">Actual component implementation and test status</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Status</th><th scope="col">Evidence / next step</th></tr></thead>
+        <tbody id="componentStatusRows"></tbody></table></div>
+    </section>
 
     <!-- OVERVIEW -->
     <section class="card col-4" aria-labelledby="h-state">
@@ -793,20 +801,8 @@ body.presentation-mode .scan-data .toolbar{display:none}
         <dt>Light sample</dt><dd id="lightSample">—</dd>
         <dt>INA219</dt><dd id="powerSummary">Sensor unavailable.</dd>
       </dl>
-      <p class="sub">Below 5.00 lux latches a tamper alert and blocks USB requests by policy. Threshold uncalibrated. Physical USB cutoff is not integrated.</p>
-      <h3>USB protection demo <span class="badge warn">SIMULATION</span></h3>
-      <dl class="kv">
-        <dt>Simulated USB data</dt><dd id="simUsbData">Waiting for telemetry</dd>
-        <dt>Simulated USB power</dt><dd id="simUsbPower">Waiting for telemetry</dd>
-      </dl>
-      <div class="toolbar">
-        <button type="button" class="btn" id="btnRequestUsbSimulation" disabled>Request simulated device</button>
-        <button type="button" class="btn" id="btnStartUsbSimulation" disabled>Approve simulated USB</button>
-        <button type="button" class="btn danger" id="btnRejectUsbSimulation" disabled>Reject simulated device</button>
-        <button type="button" class="btn" id="btnStopUsbSimulation" disabled>Stop USB simulation</button>
-      </div>
-      <p class="sub">Uses the real light sensor. USB data and power states here are simulated; no USB switching hardware is controlled.</p>
-      <p class="sub" id="usbSimFeedback" role="status"></p>
+      <p class="sub">Below 3 lux triggers TAMPER DETECTED and Fah once. A valid reading of 3 lux or more re-arms the alert. Failed readings show SENSOR ERROR. This threshold is not calibrated tamper detection.</p>
+      <p class="notice neutral">USB data and load are disabled. No computer passthrough or TPS2116 operation is claimed.</p>
     </section>
 
     <!-- USB DEVICE -->
@@ -835,13 +831,32 @@ body.presentation-mode .scan-data .toolbar{display:none}
       <div class="metric"><span class="k">Connected device</span><span id="usbHostIdentity" class="v">No device</span></div>
       <p id="usbHostDecision" role="status">Waiting for MAX3421E telemetry.</p>
       <p id="usbHostDiagnostics">Controller communication unavailable. USB VBUS: unverified.</p>
-      <p id="usbHostApproval">New devices require an admin card. Approved devices accept an employee card.</p>
-      <p class="hint">Identification and card checks are real. Computer USB data/power access is simulated; no physical bridge or cutoff is connected. Devices without a USB serial number need an admin card on every connection.</p>
+      <p id="usbHostApproval">New devices require an administrator. Approved devices require an employee RFID card.</p>
+      <p id="workflowDetails" role="status"></p>
+      <p class="notice caution">DIRECT MAX3421E TEST: computer passthrough and physical power switching are UNAVAILABLE / UNVERIFIED. Authorization is a software decision; tamper cancels it but does not prove that device power was cut.</p>
+      <div class="toolbar"><button type="button" class="btn primary" id="usbApprovePending" disabled>Approve unknown USB (admin)</button>
+      <button type="button" class="btn danger" id="usbRejectPending" disabled>Reject pending USB</button>
+      <button type="button" class="btn" id="resetProtection" disabled>Reset cleared protection fault</button></div>
+      <p id="workflowError" role="status"></p>
+      <button id="cardDenyNext" type="button" class="btn danger">Arm next admin-card tap to deny pending USB</button><h3>Saved USB approvals</h3><div id="approvedDeviceRecords"></div>
+      <p class="hint">USB identity includes VID/PID, configuration and serial number when available. These identifiers are copyable, not cryptographic proof. This build requires a usable serial for persistent approval. Wrong-role taps play Nope and keep waiting; tamper cancels the request and requires a fresh insertion after recovery.</p>
+    </section>
+    <section class="card col-12" aria-labelledby="h-inspection-test" hidden>
+      <h2 id="h-inspection-test">USB inspection test <span id="inspectionState" class="badge warn">Unavailable</span></h2>
+      <p id="inspectionReason">Waiting for authenticated firmware telemetry.</p>
+      <p id="inspectionOutputs">Output states unavailable.</p>
+      <p id="limiterReadOnly">Read-only limiter registers: awaiting telemetry. No setting verified.</p>
+      <div class="toolbar">
+        <button type="button" class="btn primary" id="inspectionStart" disabled>Start inspection</button>
+        <button type="button" class="btn danger" id="inspectionStop" disabled>Stop inspection</button>
+      </div>
+      <p id="inspectionError" role="status" aria-live="polite"></p>
+      <p class="sub">Controlled PORT1 test: nominal 500 mA in volatile memory, verified register readback only. Existing VBUS design window 4.40–5.25 V (ADI USB reference, Table 1); not measured calibration. Maximum 30 seconds; USB enumeration deadline 10 seconds. Computer PORT2 and computer access remain unavailable.</p>
     </section>
     <section class="card col-12" aria-labelledby="h-audio">
       <h2 id="h-audio">Physical speaker test <span id="audioState" class="badge idle">Unavailable</span></h2>
       <p>GPIO16 → PAM8302. Start with the amplifier trimmer at minimum and use the brief Test Tone first. Fit the PWM filter before testing voice clips.</p>
-      <p>Selected: <span id="audioSelected">None</span> · Software gain: 6.25%</p>
+      <p>Selected: <span id="audioSelected">None</span> · PWM carrier: <span id="audioCarrier">Unavailable</span></p><label for="audioVolume">Volume <span id="audioGain">25%</span></label><input id="audioVolume" type="range" min="0" max="100" value="25"><button id="audioMute" type="button" class="btn">Mute</button>
       <div class="button-row" style="display:flex;flex-wrap:wrap;gap:8px">
         <button type="button" id="audioTone" class="btn">Test Tone (200 ms)</button>
         <button type="button" id="audioFah" class="btn">Play Fah</button>
@@ -849,7 +864,7 @@ body.presentation-mode .scan-data .toolbar{display:none}
         <button type="button" id="audioApproved" class="btn">Play Approved</button>
         <button type="button" id="audioStop" class="btn">Stop</button>
       </div>
-      <p id="audioError" role="status"></p>
+      <div class="toolbar"><button id="audioVoice" type="button" class="btn">Voice test (25%)</button><button id="audioRepeat" type="button" class="btn">Resume repeating beep</button></div><p id="audioError" role="status"></p>
       <p id="audioFiles" class="hint"></p>
       <p class="hint">These buttons control the physical speaker. They do not grant USB access. Playback is not verified by a microphone.</p>
     </section>
@@ -883,7 +898,7 @@ body.presentation-mode .scan-data .toolbar{display:none}
         <dt>Current limit</dt><dd id="climit">—</dd>
         <dt>Power sample</dt><dd id="powerSample">—</dd>
       </dl>
-      <p class="sub">Real INA219 measurements, separate from USB simulation. Current requires a load wired through VIN+ and VIN−. Calibration assumes a 0.1 ohm (R100) shunt.</p>
+      <p class="sub">INA219 communication check only at 0x40 on SDA17/SCL18. VIN+ and VIN− are disconnected: voltage/current are not connected, not USB readings. Electrical protection and TPS2116 are unverified.</p>
     </section>
 
     <!-- RFID -->
@@ -933,7 +948,7 @@ body.presentation-mode .scan-data .toolbar{display:none}
 
     <!-- CONTROLS -->
     <section class="card col-6" aria-labelledby="h-ctl">
-      <h2 id="h-ctl">Controls <span class="badge warn">USB not integrated</span></h2>
+      <h2 id="h-ctl">Controls <span class="badge warn">Inspection only</span></h2>
 
       <div class="ctl">
         <span class="ctl-label">
@@ -961,7 +976,7 @@ body.presentation-mode .scan-data .toolbar{display:none}
       <div class="ctl">
         <span class="ctl-label">
           <span class="t" id="lbl-pwr">USB power</span>
-          <span class="d">Enable or disable power to the connected device</span>
+          <span class="d">Unavailable: physical power switching is not verified in this direct MAX3421E test.</span>
         </span>
         <span class="seg" role="group" aria-labelledby="lbl-pwr">
           <button type="button" data-ctl="power" data-val="off">Off</button>
@@ -972,7 +987,7 @@ body.presentation-mode .scan-data .toolbar{display:none}
       <div class="ctl">
         <span class="ctl-label">
           <span class="t">Emergency disconnect</span>
-          <span class="d">Cuts data and power together. May interrupt a transfer.</span>
+          <span class="d">Unavailable: physical data isolation and power cutoff are not verified.</span>
         </span>
         <button type="button" class="btn danger" id="btnEmergency">Disconnect now</button>
       </div>
@@ -981,11 +996,11 @@ body.presentation-mode .scan-data .toolbar{display:none}
       <div class="ctl">
         <span class="ctl-label">
           <span class="t">NeoPixel ring / live hardware</span>
-          <span class="d">GPIO42 now carries NeoPixel data. The separate LED blink is disabled.</span>
+          <span class="d">16 pixels on GPIO42. Automatic authorization colours; tamper takes priority.</span>
         </span>
         <span class="seg" role="group" aria-label="Inspection process">
-          <button type="button" id="btnPause">Separate LED demo disabled</button>
-          <button type="button" id="btnResume">Refresh live status</button>
+          <button type="button" id="btnPause" disabled>Automatic ring active</button>
+          <button type="button" id="btnResume">Refresh ring status</button>
         </span>
       </div>
 
@@ -998,7 +1013,7 @@ body.presentation-mode .scan-data .toolbar{display:none}
       </div>
 
       <div class="notice caution" id="ctlFeedback" role="status" aria-live="polite">
-        USB data and power are simulated. The real NeoPixel ring uses GPIO42; no separate LED blink runs on that pin.
+        Ring colours follow the live firmware state. Tamper overrides other colours. Computer passthrough is unavailable; displayed ring commands do not verify physical illumination.
       </div>
     </section>
 
@@ -1078,7 +1093,7 @@ body.presentation-mode .scan-data .toolbar{display:none}
             <div class="field"><button type="button" class="btn primary" id="btnAddCard">Add card</button></div>
           </div>
           <p class="sub">Use the complete scanned UID (4, 7 or 10 bytes). Cards are saved on the ESP32; remove and retap after changes. Maximum: 32 cards.</p>
-          <p class="err-txt" id="cardErr"></p>
+          <div id="firstAdmin" class="notice caution" hidden><strong>Explicit first-admin setup</strong><p>No active admin card is registered. Scan a card to read its UID (no role is assigned), enter its UID and owner above, then press this button and remove/retap that exact card within 60 seconds.</p><button id="provisionAdmin" type="button" class="btn primary">Arm first-admin provisioning</button></div><p class="err-txt" id="cardErr"></p><p id="cardManagement" role="status" class="sub">Card changes require a deliberate action followed by an existing registered admin RFID tap. Remove and retap any card already held at the reader.</p>
           <div class="toolbar">
             <input type="search" id="cardSearch" placeholder="Search by UID or owner" aria-label="Search RFID cards">
             <span class="sub" id="cardCount">0 cards</span>
@@ -1094,15 +1109,15 @@ body.presentation-mode .scan-data .toolbar{display:none}
         <!-- policy -->
         <div class="panel" id="pan-policy" role="tabpanel" aria-labelledby="tab-policy" hidden>
           <div class="form-row">
-            <div class="field"><label for="pVid">Vendor ID (hex)</label>
+            <div class="field"><label for="pFingerprint">Full descriptor fingerprint (64 hex)</label><input id="pFingerprint" maxlength="64" autocomplete="off" placeholder="Fingerprint from a real observed USB device"></div><div class="field"><label for="pVid">Vendor ID (hex)</label>
               <input type="text" id="pVid" placeholder="0781" autocomplete="off" maxlength="6"></div>
             <div class="field"><label for="pPid">Product ID (hex)</label>
               <input type="text" id="pPid" placeholder="5583" autocomplete="off" maxlength="6"></div>
-            <div class="field"><label for="pSerial">Serial (optional)</label>
+            <div class="field"><label for="pSerial">Serial metadata (optional)</label>
               <input type="text" id="pSerial" placeholder="Any serial" autocomplete="off" maxlength="48"></div>
-            <div class="field"><label for="pList">List</label>
-              <select id="pList"><option value="allow">Allow</option><option value="block">Block</option></select></div>
-            <div class="field"><button type="button" class="btn primary" id="btnAddPolicy">Add entry</button></div>
+            <div class="field"><label for="pList">Record state</label>
+              <select id="pList"><option value="allow">Enabled</option></select></div>
+            <div class="field"><button type="button" class="btn primary" id="btnAddPolicy">Add saved USB approval</button></div>
           </div>
           <p class="err-txt" id="policyErr"></p>
           <div class="toolbar">
@@ -1111,7 +1126,7 @@ body.presentation-mode .scan-data .toolbar{display:none}
           </div>
           <div class="tbl-wrap">
             <table><caption class="sr-only">USB device policy entries</caption>
-              <thead><tr><th scope="col">VID</th><th scope="col">PID</th><th scope="col">Serial</th>
+              <thead><tr><th scope="col">Device IDs</th><th scope="col">Product metadata</th><th scope="col">Serial</th>
                 <th scope="col">List</th><th scope="col" style="text-align:right">Actions</th></tr></thead>
               <tbody id="policyRows"></tbody></table>
           </div>
@@ -1135,14 +1150,14 @@ body.presentation-mode .scan-data .toolbar{display:none}
           </div>
           <p class="err-txt" id="devErr"></p>
           <div class="notice caution">
-            USB approval and routing are not integrated. Reject records request metadata only. A recognized card never approves a USB device.
+            Unknown USB approval requires an admin RFID card or authenticated dashboard administrator. Previously approved USBs require an employee RFID card on every insertion. Computer passthrough is unavailable in inspection-only mode.
           </div>
         </div>
 
         <!-- config -->
         <div class="panel" id="pan-config" role="tabpanel" aria-labelledby="tab-config" hidden>
           <p class="sub" style="margin-bottom:14px">
-            Export the saved ESP32 card registry. Add, rename, enable/disable and remove cards in the RFID cards tab. Import and USB policy editing are unavailable.
+            Export the saved RFID and USB approval records. Changes require authenticated administrator permission; card changes also require a fresh existing admin RFID tap. Import/reset are disabled to preserve saved data.
           </p>
           <div class="toolbar">
             <button type="button" class="btn primary" id="btnExport">Export JSON</button>
@@ -1173,1393 +1188,96 @@ body.presentation-mode .scan-data .toolbar{display:none}
 </main>
 
 <footer class="app">
-  <p><strong>Live hardware telemetry.</strong> Hosted on this ESP32 from LittleFS and mirrored to the HX8357D TFT. MAX3421E identifies connected USB devices; RFID cards control registration and simulated access. Physical USB routing and power switching remain unimplemented. Sensor readings are real; USB VBUS is unverified.</p>
+  <p><strong>Live hardware telemetry.</strong> Hosted on this ESP32 from LittleFS and mirrored to the HX8357D TFT. MAX3421E identifies connected USB devices; RFID cards and dashboard administrators control authorization through one inspection-only state machine. Inspection-only: protected-computer PORT2 and TPS2116 VIN1 are disconnected. Sensor readings are real; USB VBUS is unverified.</p>
 </footer>
 </div><!-- /app-shell -->
 
 <script>
-"use strict";
-
-/* ============================================================================
- * 1. DASHBOARD STATE
- * --------------------------------------------------------------------------
- * The single documented shape the UI renders from. Every field is either a
- * real reading, or null when unknown/not implemented. Never substitute a
- * placeholder number for a missing reading.
- * ==========================================================================*/
-const DashboardState = {
-  meta: {
-    mode: "live",          // "demo" | "live"
-    link: "live",          // "live" | "stale" | "offline"
-    lastUpdate: null,      // epoch ms of last successful sample
-    uptimeSec: 0,
-    rssiDbm: null          // null when unknown
-  },
-  system: {
-    state: "IDLE",         // IDLE | INSPECTING | AWAITING_AUTH | AUTHORIZED | BLOCKED | FAULT
-    paused: false,         // operator hold on the inspection pipeline
-    note: "",
-    portState: "disconnected"   // disconnected | inspection | host
-  },
-  usb: {
-    present: false,
-    vid: null, pid: null,
-    manufacturer: null, product: null, serial: null,
-    deviceClass: null,
-    interfaces: [],        // array of strings
-    inspection: "none"     // none | running | passed | rejected
-  },
-  power: {
-    volts: null, milliamps: null, milliwatts: null,
-    source: null,          // "board" | "vbus" | null
-    currentLimitMa: null,
-    fault: false,
-    history: []            // [{t, v, mA}] bounded
-  },
-  auth: {
-    state: "none",         // none | awaiting | approved | denied
-    badgeUid: null,
-    approvedBy: null,
-    sessionStartSec: null
-  },
-  log: []                  // [{tSec, level, msg}] bounded, newest first
-};
-
-const LIMITS = { history: 60, log: 60 };
-
-/* ============================================================================
- * 2. DATA ACCESS LAYER
- * --------------------------------------------------------------------------
- * Swap DEMO_SOURCE for LIVE_SOURCE when the firmware is ready. Nothing
- * outside this section needs to change.
- *
- * PROPOSED future API (NOT yet implemented in firmware):
- *   GET  /api/state      -> JSON matching DashboardState
- *   GET  /api/events     -> Server-Sent Events stream of state deltas
- *   POST /api/control    -> { control, value, csrf }  ->  { ok, state }
- *
- * Any state-changing request will need a CSRF token plus a local
- * authorization step. Being on the same network is NOT authorization.
- * ==========================================================================*/
-
-let liveHardware = null;
-let lastPowerSampleKey = "";
-function validPowerSample(raw) {
-  const p=raw?.sensors;
-  return p?.powerConnected===true &&
-    [p.voltage,p.current,p.power,p.powerSampledAtMs].every(Number.isFinite) &&
-    p.voltage>=0 && p.voltage<=26 && p.power>=0 &&
-    Number.isFinite(raw.uptimeMs) && raw.uptimeMs-p.powerSampledAtMs>=0 &&
-    raw.uptimeMs-p.powerSampledAtMs<=1500;
+'use strict';
+// Live firmware only: no demo records, fake USB insertion or local approval state.
+const $=id=>document.getElementById(id);
+const text=(id,value)=>{if($(id))$(id).textContent=value??'Unavailable';};
+const hide=(id,value)=>{if($(id))$(id).hidden=value;};
+let session=null,live=null,cards=[],cardRevision=null,editable=false,refreshing=false,editingVolume=false;
+async function authRequest(path,options={}) {
+  const headers=new Headers(options.headers||{});
+  if((options.method||'GET')!=='GET'){headers.set('X-ZeroTrustUSB-Request','dashboard');headers.set('X-Speaker-Control','1');}
+  const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);
+  try{const r=await fetch(path,{...options,headers,credentials:'same-origin',cache:'no-store',signal:c.signal});const data=await r.json();if(!r.ok){if(r.status===401&&path!='/api/login')closeView();throw Error(data.error||'Request failed');}return data;}
+  finally{clearTimeout(timer);}
 }
-let liveCards = [], cardsEditable=false, cardsBusy=false, cardsRevision=null;
-function applyCards(data){
-  if(!Array.isArray(data.cards)) throw new Error("Upload the updated card-management firmware.");
-  liveCards=data.cards.map(c=>({uid:c.uid,owner:c.name,role:c.role.toLowerCase(),enabled:c.enabled!==false}));
-  cardsEditable=data.editable===true; cardsRevision=data.revision;
-}
-async function refreshCards(){
-  try{applyCards(await authRequest("/api/cards"));}
-  catch(e){cardsEditable=false;adminFeedback("cardErr",e.message,true);}
-  renderCards(); renderSession();
-}
-async function changeCard(operation,values){
-  ADMIN_SOURCE.requireAdmin();
-  if(!cardsEditable || cardsBusy || DashboardState.meta.link!=="live") throw new Error("Wait for a live, editable firmware registry.");
-  cardsBusy=true; renderSession(); renderCards();
-  try{applyCards(await authRequest("/api/cards/"+operation,{method:"POST",body:new URLSearchParams(values)}));}
-  finally{cardsBusy=false;renderSession();renderCards();}
-}
-const LIVE_SOURCE = {
-  async readState(){
-    const raw=await authRequest("/api/state");
-    if(!raw.card || !raw.rgb || !raw.usb) throw new Error("Upload the RFID/RGB firmware first.");
-    const newBoot=liveHardware?.bootId!==raw.bootId;
-    liveHardware=raw;
-    const s=DashboardState;
-    s.meta.mode="live"; s.meta.lastUpdate=Date.now(); s.meta.uptimeSec=raw.uptimeMs/1000;
-    s.meta.rssiDbm=null;
-    s.system.state=raw.tamper?.latched?"TAMPERED":raw.usb.state==="blocked_sensor"?"FAULT":raw.usb.state==="awaiting_approval"?"AWAITING_AUTH":"IDLE";
-    s.system.note=raw.tamper?.latched?
-      "Tamper lock active. USB requests blocked by policy; physical USB cutoff is not integrated.":
-      raw.usb.state==="blocked_sensor"?"Sensor unavailable. USB requests blocked by policy; physical USB cutoff is not integrated.":
-      raw.usbHost?.present?raw.usbHost.status+". Physical routing remains simulated.":
-      "RFID and sensor telemetry live. USB identification available through MAX3421E; physical routing remains simulated.";
-    if(raw.usbHost?.present && !raw.tamper?.latched && raw.usb.state!=="blocked_sensor")
-      s.system.state=raw.usbHost.accessGranted?"AUTHORIZED":raw.usbHost.status.startsWith("Denied")?"BLOCKED":"AWAITING_AUTH";
-    s.system.portState="disconnected";
-    Object.assign(s.usb,{present:false,inspection:"none",vid:null,pid:null,interfaces:[]});
-    if(raw.usbHost?.present) Object.assign(s.usb,{present:true,
-      inspection:raw.usbHost.identified?"passed":"running",
-      vid:Number(raw.usbHost.vid).toString(16).padStart(4,"0"),
-      pid:Number(raw.usbHost.pid).toString(16).padStart(4,"0")});
-    if(newBoot) { s.power.history=[]; lastPowerSampleKey=""; }
-    if(validPowerSample(raw)) {
-      const p=raw.sensors,key=raw.bootId+":"+p.powerSampleId;
-      Object.assign(s.power,{volts:p.voltage,milliamps:p.current,milliwatts:p.power,source:null,currentLimitMa:null,fault:false});
-      if(key!==lastPowerSampleKey) {
-        const t=p.powerSampledAtMs/1000,last=s.power.history.at(-1);
-        if(last && (t<=last.t || t-last.t>2.5)) s.power.history=[];
-        s.power.history.push({t,v:p.voltage,mA:p.current});
-        s.power.history=s.power.history.slice(-LIMITS.history);lastPowerSampleKey=key;
-      }
-    } else {
-      Object.assign(s.power,{volts:null,milliamps:null,milliwatts:null,source:null,currentLimitMa:null,fault:false,history:[]});
-      lastPowerSampleKey="";
-    }
-    s.auth.state=raw.usb.state==="awaiting_approval"?"awaiting":raw.usb.state==="denied"?"denied":"none";
-    s.auth.badgeUid=raw.card.uid || null; s.auth.approvedBy=null; s.auth.sessionStartSec=null;
-    s.log=[...raw.log].reverse().map(e=>({tSec:e.atMs/1000,kind:e.kind,level:e.kind==="tamper"||e.kind==="rfid"&&e.message.includes("access_denied")?"err":e.kind==="admin"?"warn":"info",msg:e.message}));
-    return s;
-  },
-  async sendCommand(){throw new Error("USB routing and power backend is not integrated.");}
-};
-const SOURCE=LIVE_SOURCE;
-const IS_DEMO=false;
-
-/* ============================================================================
- * 3. HELPERS
- * ==========================================================================*/
-const $ = id => document.getElementById(id);
-let presentationMode=false;
-let previousScan=null;
-let lastLogSignature="",lastLogHead="";
-function privateDisplay(value){return presentationMode && value ? "Hidden for presentation" : value;}
-function resetPresentation(){
-  presentationMode=false;document.body?.classList?.remove("presentation-mode");
-  $("btnPresentation").setAttribute("aria-pressed","false");
-  setText($("btnPresentation"),"Presentation mode");$("presentationNote").hidden=true;
-}
-
-/** Safe text write. Never use innerHTML for device-supplied strings. */
-function setText(el, value, fallback){
-  if(!el) return;
-  el.textContent = (value === null || value === undefined || value === "")
-    ? (fallback !== undefined ? fallback : "—")
-    : String(value);
-}
-
-function pushLog(s, level, msg){
-  s.log.unshift({ tSec:s.meta.uptimeSec, level, msg });
-  if(s.log.length > LIMITS.log) s.log.pop();
-}
-
-function fmtUptime(sec){
-  if(sec === null || sec === undefined) return "—";
-  const h=Math.floor(sec/3600), m=Math.floor(sec%3600/60), x=Math.floor(sec%60);
-  return (h?h+"h ":"") + (h||m?m+"m ":"") + x + "s";
-}
-
-function rssiLabel(d){
-  if(d === null) return "Unknown";
-  const q = d >= -55 ? "Excellent" : d >= -67 ? "Good" : d >= -78 ? "Fair" : "Weak";
-  return d + " dBm (" + q + ")";
-}
-
-const STATE_STYLE = {
-  TAMPERED: ["err", "TAMPERED"],
-  IDLE:          ["idle","Idle"],
-  INSPECTING:    ["info","Inspecting"],
-  AWAITING_AUTH: ["warn","Awaiting approval"],
-  AUTHORIZED:    ["ok","Authorized"],
-  BLOCKED:       ["err","Blocked"],
-  FAULT:         ["err","Fault"]
-};
-
-/* ============================================================================
- * 4. RENDER
- * ==========================================================================*/
-function render(s){
-  // connection
-  const dot=$("connDot"), ct=$("connText");
-  dot.className = "dot " + (s.meta.link==="live"?"live":s.meta.link==="stale"?"stale":"off");
-  setText(ct, s.meta.link==="live" ? (IS_DEMO?"Demo stream active":"Connected")
-          : s.meta.link==="stale" ? "Stale, no recent update" : "Offline");
-  setText($("lastUpdate"), s.meta.lastUpdate
-    ? "Updated " + new Date(s.meta.lastUpdate).toLocaleTimeString() : "Updated —");
-
-  // system
-  const st = STATE_STYLE[s.system.state] || ["idle", s.system.state];
-  setText($("sysState"), st[1]);
-  setText($("summaryState"), st[1]);
-  $("sysState").style.color = st[0]==="ok"?"var(--green)":st[0]==="warn"?"var(--amber)"
-                            : st[0]==="err"?"var(--red)":st[0]==="info"?"var(--cyan)":"var(--text)";
-  setText($("sysStateNote"), s.system.note, "—");
-  setText($("uptime"), fmtUptime(s.meta.uptimeSec));
-  setText($("rssi"), rssiLabel(s.meta.rssiDbm));
-  setText($("portState"),
-    s.system.portState==="host" ? "Protected computer"
-    : s.system.portState==="inspection" ? "Inspection host" : "Disconnected");
-
-  // Enclosure light shares the cached hardware sample with Serial Monitor.
-  // A failed API poll or old sample must never leave a live-looking lux value.
-  const light=liveHardware?.sensors;
-  const lightFresh=s.meta.link==="live" && Date.now()-s.meta.lastUpdate<2500 &&
-    Number.isFinite(light?.lightSampledAtMs) &&
-    liveHardware.uptimeMs-light.lightSampledAtMs>=0 &&
-    liveHardware.uptimeMs-light.lightSampledAtMs<=1500;
-  const lightAvailable=lightFresh && light?.lightConnected===true &&
-    typeof light.lux==="number" && Number.isFinite(light.lux) && light.lux>=0;
-  setText($("lightLux"),lightAvailable?light.lux.toFixed(2)+" lux":"Sensor unavailable.");
-  setText($("lightStatus"),lightAvailable?"Connected":"Sensor unavailable.");
-  $("lightStatus").className="badge "+(lightAvailable?"ok":"warn");
-  setText($("lightSample"),lightAvailable?
-    "#"+light.lightSampleId+" at "+light.lightSampledAtMs+" ms uptime":null);
-  const tamper=liveHardware?.tamper;
-  const tampered=tamper?.latched===true;
-  $("tamperAlert").hidden=!tampered;
-  setText($("tamperMessage"),tampered?
-    (s.meta.link!=="live"?"Last known alarm. Reconnect to check current status. ":"")+
-    "Enclosure light fell below 5.00 lux, or a stored tamper lock was restored. USB requests are blocked by policy. Physical USB disconnection is not integrated. Restore light, then clear as admin.":"");
-  $("btnClearTamper").hidden=!tampered;
-  $("btnClearTamper").disabled=!tampered || !lightAvailable || light.lux<5 ||
-    authenticatedSession?.role!=="admin" || presentationMode;
-  const simulation=liveHardware?.usbSimulation;
-  const audio=liveHardware?.speaker;
-  const audioFresh=s.meta.link==="live" && Date.now()-s.meta.lastUpdate<2500 && !!audio;
-  const audioAllowed=audioFresh && audio.pwmReady && authenticatedSession?.role==="admin" && !presentationMode;
-  setText($("audioState"),audioFresh?audio.state:"Unavailable");
-  $("audioState").className="badge "+(!audioFresh || audio.error?"warn":audio.playing?"info":"idle");
-  setText($("audioSelected"),audioFresh && audio.selected?audio.selected:"None");
-  setText($("audioError"),audioFresh?audio.error:"Speaker telemetry unavailable.");
-  setText($("audioFiles"),audioFresh?(audio.files||[]).filter(f=>!f.available).map(f=>f.path+": "+f.error).join(" · "):"");
-  $("audioTone").disabled=!audioAllowed;
-  $("audioStop").disabled=!audioAllowed;
-  for(const [id,path] of [["audioFah","/audio/fah.wav"],["audioNope","/audio/nope.wav"],["audioApproved","/audio/approved.wav"]])
-    $(id).disabled=!audioAllowed || !audio.files?.some(f=>f.path===path && f.available===true);
-  const host=liveHardware?.usbHost;
-  const hostFresh=s.meta.link==="live" && Date.now()-s.meta.lastUpdate<2500 && !!host;
-  setText($("usbHostReady"),hostFresh && host.ready?"MAX3421E ready":"MAX3421E unavailable");
-  $("usbHostReady").className="badge "+(hostFresh && host.ready?"ok":"warn");
-  setText($("usbHostIdentity"),hostFresh && host.present?host.identity:"No device");
-  setText($("usbHostDecision"),hostFresh?host.status:"USB telemetry unavailable. Reconnect to check authorization.");
-  setText($("usbHostDiagnostics"),hostFresh?
-    "Controller SPI: "+(host.controllerConnected?"responding (revision 0x"+Number(host.revision).toString(16)+")":"unavailable")+
-    ". USB enumeration: "+(host.enumerated?"completed":"not completed")+". USB VBUS: unverified.":
-    "Controller communication unavailable. USB VBUS: unverified.");
-  setText($("usbHostApproval"),!hostFresh?"Authorization unavailable":
-    !host.present?"Plug a device into the MAX3421E USB port, then tap a card.":
-    host.accessGranted?"Access authorized (simulation only)":
-    host.approved?"Already approved USB: employee ID required. Tap your employee card.":
-    host.present?"New device: only an admin card can approve it":"Plug a device into the MAX3421E USB port, then tap a card.");
-  const simulationFresh=s.meta.link==="live" && !!simulation;
-  setText($("simUsbData"),!simulationFresh?"Unavailable (simulation)":
-    simulation.dataConnected?"Connected (simulation)":"Disconnected (simulation)");
-  setText($("simUsbPower"),!simulationFresh?"Unavailable (simulation)":
-    simulation.powerOn?"ON (simulation)":"OFF (simulation)");
-  const canSimulate=simulationFresh && authenticatedSession?.role==="admin" && !presentationMode && host?.present!==true;
-  const pendingSimulation=liveHardware?.usb.state==="awaiting_approval";
-  $("btnRequestUsbSimulation").disabled=!canSimulate || !lightAvailable || light.lux<5 ||
-    tampered || tamper?.usbPolicyBlocked!==false || simulation?.dataConnected===true || pendingSimulation;
-  $("btnStartUsbSimulation").disabled=!canSimulate || !lightAvailable || light.lux<5 ||
-    tampered || tamper?.usbPolicyBlocked!==false || simulation?.dataConnected===true || !pendingSimulation;
-  $("btnRejectUsbSimulation").disabled=!canSimulate || !pendingSimulation || tampered || !lightAvailable;
-  $("btnStopUsbSimulation").disabled=!canSimulate || simulation?.dataConnected!==true;
-
-  // usb
-  const ub=$("usbBadge");
-  ub.className = "badge " + (s.usb.inspection==="passed"?"ok"
-                 : s.usb.inspection==="running"?"info"
-                 : s.usb.inspection==="rejected"?"err":"idle");
-  setText(ub, s.usb.present
-    ? (s.usb.inspection==="running"?"Inspecting"
-      :s.usb.inspection==="passed"?"Descriptors read"
-      :s.usb.inspection==="rejected"?"Rejected":"Present")
-    : "No device");
-  $("usbEmpty").hidden = s.usb.present;
-  $("usbBody").hidden = !s.usb.present;
-  if(s.usb.present){
-    setText($("vid"), s.usb.vid); setText($("pid"), s.usb.pid);
-    setText($("mfr"), s.usb.manufacturer, "Not reported");
-    setText($("prod"), s.usb.product, "Not reported");
-    setText($("serial"), s.usb.serial, "Not reported");
-    setText($("devclass"), s.usb.deviceClass);
-    setText($("ifaces"), s.usb.interfaces.length ? s.usb.interfaces.join(", ") : null, "None declared");
-    setText($("inspect"),
-      s.usb.inspection==="passed" ? "Descriptors read, policy matched"
-      : s.usb.inspection==="running" ? "In progress"
-      : s.usb.inspection==="rejected" ? "Rejected by policy" : "—");
-  }
-
-  // power
-  const powerAvailable=s.meta.link==="live" && Date.now()-s.meta.lastUpdate<2500 && validPowerSample(liveHardware);
-  setText($("volts"), powerAvailable?s.power.volts.toFixed(3):null);
-  setText($("amps"), powerAvailable?s.power.milliamps.toFixed(2):null);
-  setText($("watts"), powerAvailable?s.power.milliwatts.toFixed(2):null);
-  setText($("powerSummary"),powerAvailable?s.power.volts.toFixed(3)+" V / "+
-    s.power.milliamps.toFixed(2)+" mA / "+s.power.milliwatts.toFixed(2)+" mW":"Sensor unavailable.");
-  setText($("powerSample"),powerAvailable?"#"+liveHardware.sensors.powerSampleId+
-    " at "+liveHardware.sensors.powerSampledAtMs+" ms uptime":null);
-  const fb=$("faultBadge");
-  fb.className = "badge " + (s.power.fault?"err":"ok");
-  setText(fb, s.power.fault ? "Overcurrent fault" : "No fault");
-  setText($("pwrSource"),
-    s.power.source==="board" ? "Board 5 V supply"
-    : s.power.source==="vbus" ? "Computer VBUS" : null, "Not selected");
-  setText($("climit"), s.power.currentLimitMa===null?null:s.power.currentLimitMa+" mA", "Not configured");
-  drawChart(powerAvailable?s.power.history:[]);
-
-  // auth
-  const A = { none:["No active session","No badge presented."],
-              awaiting:["Awaiting approval","Tap a badge or approve from an authenticated session."],
-              approved:["Approved","Session is active."],
-              denied:["Denied","Approval was refused."] }[s.auth.state] || ["—","—"];
-  setText($("authState"), A[0]);
-  $("authState").style.color = s.auth.state==="approved"?"var(--green)"
-    : s.auth.state==="awaiting"?"var(--amber)"
-    : s.auth.state==="denied"?"var(--red)":"var(--text)";
-  setText($("authNote"), A[1]);
-  setText($("badgeUid"), s.auth.badgeUid, "None");
-  setText($("approvedBy"), s.auth.approvedBy, "—");
-  setText($("sessionStart"), s.auth.sessionStartSec===null?null:fmtUptime(s.auth.sessionStartSec), "—");
-
-  setText($("portState"), tamper?.usbPolicyBlocked?"Policy blocked; physical cutoff not integrated":"Not integrated");
-  setText($("rssi"), "AP-only (no upstream signal)");
-  setText($("usbBadge"),hostFresh && host?.present?host.identified?"Descriptors read":"Identifying":"No enumerated device");
-  setText($("usbEmpty"),hostFresh?host.status+". See USB host & card authorization for the current decision.":"MAX3421E telemetry unavailable.");
-  setText($("faultBadge"), powerAvailable?"INA219 connected":"Sensor unavailable.");
-  $("faultBadge").className="badge "+(powerAvailable?"ok":"warn");
-  setText($("pwrSource"), "INA219 VIN- bus (measurement only)");
-  setText($("climit"), "Not configured (telemetry only)");
-  if(liveHardware){
-    const c=liveHardware.card;
-    const label={no_scan:"No card scanned",admin_recognized:"Admin recognized",employee_recognized:"Employee recognized",access_denied:"Access denied"};
-    setText($("authState"),label[c.result]||c.result);
-    $("authState").style.color=c.colour==="RED"?"var(--red)":c.colour==="GREEN"?"var(--green)":c.colour==="BLUE"?"var(--cyan)":"var(--text)";
-    setText($("authNote"),hostFresh && host.present?host.status:"Tap a card after connecting a USB device. Browser login is separate.");
-    setText($("badgeUid"),privateDisplay(c.uid)||"None");
-    setText($("approvedBy"),c.name ? privateDisplay(c.name)+" / "+c.role : "None");
-    setText($("sessionStart"),c.scannedAtMs===null?null:fmtUptime(c.scannedAtMs/1000));
-    const readerFresh=s.meta.link==="live";
-    setText($("liveReader"),!readerFresh?"Last known: "+(liveHardware.reader.ready?"connected":"unavailable"):
-      liveHardware.reader.ready?"MFRC522 responding":"Reader unavailable.");
-    const version=liveHardware.reader.version;
-    setText($("liveReaderVersion"),liveHardware.reader.ready && Number.isInteger(version)?
-      (readerFresh?"":"Last known: ")+"0x"+version.toString(16).toUpperCase().padStart(2,"0"):"Unavailable");
-    setText($("liveRgb"),liveHardware.rgb.colour);
-    setText($("liveRingReason"),liveHardware.rgb.reason || "Reported ring colour: "+liveHardware.rgb.colour);
-    setText($("liveRingConfig"),Number.isInteger(liveHardware.rgb.pin)?
-      "GPIO"+liveHardware.rgb.pin+" DIN / "+liveHardware.rgb.ledCount+" pixels configured":
-      "Pin not reported. Upload the latest firmware.");
-    $("liveRgbDot").style.background={BLUE:"#0000ff",GREEN:"#00ff00",RED:"#ff0000",YELLOW:"#ffff00",OFF:"#222"}[liveHardware.rgb.colour];
-    setText($("liveCardColour"),c.colour);
-    setText($("liveScanCount"),c.sequence);
-    setText($("livePending"),liveHardware.usb.state==="blocked_tamper"?"Blocked by policy: TAMPERED":liveHardware.usb.state==="blocked_sensor"?"Blocked by policy: Sensor unavailable.":liveHardware.usb.state==="awaiting_approval"?"Pending — ring yellow":liveHardware.usb.state==="denied"?"Request denied":"No request");
-    setText($("liveRfidNote"),"Red: no scan/denied. Yellow: scanning or pending device approval. Blue: admin. Green: employee. Tamper and hardware faults override to red.");
-  }
-  renderLog(s.log);
-  renderAttempts();
-  renderScanFeature();
-  syncControls(s);
-  if(typeof renderDevicePanel==="function") renderDevicePanel();
-  if(typeof renderHistory==="function") renderHistory();
-}
-
-function renderLog(entries){
-  const ul=$("log");
-  const signature=JSON.stringify([presentationMode,entries]);
-  if(signature===lastLogSignature) return;
-  const head=entries.length?entries[0].tSec+"|"+entries[0].msg:"";
-  const changed=!!lastLogHead&&head!==lastLogHead;
-  lastLogSignature=signature;lastLogHead=head;
-  const savedScroll=ul.scrollTop||0;
-  ul.replaceChildren();
-  if(!entries.length){
-    const li=document.createElement("li");
-    li.className="empty"; li.style.display="block";
-    li.textContent="No events recorded yet.";
-    ul.appendChild(li); return;
-  }
-  for(const e of entries){
-    const li=document.createElement("li");
-    const icon=document.createElement("span");
-    icon.className="event-icon "+e.level;icon.setAttribute("aria-hidden","true");
-    icon.textContent=e.level==="err"?"!":e.kind==="rfid"?"◇":e.kind==="admin"?"⚙":"·";
-    const t=document.createElement("time");
-    t.textContent="+"+fmtUptime(e.tSec);
-    const l=document.createElement("span");
-    l.className="lvl "+e.level; l.textContent=e.level.toUpperCase();
-    const m=document.createElement("span");
-    m.className="msg";
-    m.textContent=presentationMode?(e.kind==="rfid"?e.msg.endsWith("access_denied")?"Card denied · identity hidden":"RFID event · identity hidden":"Device event · details hidden"):e.msg;
-    li.append(icon,t,l,m); ul.appendChild(li);
-  }
-  if(savedScroll) ul.scrollTop=savedScroll;
-  if(changed&&ul.classList){ul.classList.remove("log-updated");void ul.offsetWidth;ul.classList.add("log-updated");}
-}
-
-function syncControls(s){
-  const map = {
-    data:   s.system.portState==="disconnected" ? "none"
-            : s.system.portState==="inspection" ? "inspect" : "host",
-    source: s.power.source,
-    power:  (s.power.milliamps>0 || s.power.volts>0.5) ? "on" : "off"
-  };
-  document.querySelectorAll("[data-ctl]").forEach(btn=>{
-    const want = map[btn.dataset.ctl];
-    btn.setAttribute("aria-pressed", String(btn.dataset.val === want));
-    btn.disabled=true;
-  });
-}
-
-/* ---- real INA219 current trend and statistics; no chart dependencies ---- */
-function currentStatistics(hist){
-  const points=hist.filter(p=>Number.isFinite(p.t)&&Number.isFinite(p.mA));
-  if(!points.length) return null;
-  const values=points.map(p=>p.mA);
-  return {points,count:points.length,min:Math.min(...values),peak:Math.max(...values),
-    average:values.reduce((sum,value)=>sum+value,0)/values.length,
-    seconds:Math.max(0,points.at(-1).t-points[0].t)};
-}
-function drawChart(hist){
-  if(DashboardState.meta.link!=="live" || Date.now()-DashboardState.meta.lastUpdate>=2500 || !validPowerSample(liveHardware)) hist=[];
-  const stats=currentStatistics(hist);
-  for(const [id,value] of [["currentMin",stats?.min],["currentAverage",stats?.average],["currentPeak",stats?.peak]])
-    setText($(id),value===undefined?null:value.toFixed(2));
-  setText($("currentTrendStatus"),stats?"Live INA219":"Sensor unavailable.");
-  $("currentTrendStatus").className="badge "+(stats?"ok":"warn");
-  setText($("currentWindow"),stats?
-    stats.count+" received samples over "+stats.seconds.toFixed(1)+" s. Statistics cover the latest "+LIMITS.history+" samples; refresh clears history.":
-    "Sensor unavailable. Waiting for real INA219 samples.");
-  const c=$("chart"); if(!c) return;
-  c.setAttribute("aria-label",stats?
-    "Live INA219 current in milliamps over "+stats.seconds.toFixed(1)+" seconds. Minimum "+stats.min.toFixed(2)+", average "+stats.average.toFixed(2)+", peak "+stats.peak.toFixed(2)+" mA.":
-    "Live INA219 current graph. Sensor unavailable.");
-  const dpr=window.devicePixelRatio||1;
-  const w=c.clientWidth,h=c.clientHeight;
-  if(!w||!h) return;
-  c.width=w*dpr;c.height=h*dpr;
-  const g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-  const css=getComputedStyle(document.documentElement);
-  const edge=css.getPropertyValue("--edge-soft").trim()||"#1f2936";
-  const colour=css.getPropertyValue("--green").trim()||"#34d399";
-  const text=css.getPropertyValue("--text-2").trim()||"#94a3b8";
-  if(!stats || stats.count<2){
-    g.fillStyle=text;g.font="12px system-ui";g.textAlign="center";
-    g.fillText(stats?"Collecting current samples...":"Sensor unavailable.",w/2,h/2);
-    return;
-  }
-  const left=62,right=12,top=24,bottom=32,pw=w-left-right,ph=h-top-bottom;
-  if(pw<=0 || ph<=0) return;
-  const low=Math.min(0,stats.min)*1.1,high=Math.max(1,stats.peak)*1.1;
-  const first=stats.points[0].t,last=stats.points.at(-1).t;
-  const span=Math.max(last-first,0.001);
-  const x=p=>left+(p.t-first)/span*pw,y=value=>top+(high-value)/(high-low)*ph;
-  g.font="11px system-ui";g.fillStyle=text;g.strokeStyle=edge;g.lineWidth=1;
-  g.textAlign="right";
-  for(let i=0;i<=4;i++){
-    const value=high-(high-low)*i/4,py=top+ph*i/4;
-    g.beginPath();g.moveTo(left,py);g.lineTo(w-right,py);g.stroke();
-    g.fillText(value.toFixed(Math.max(Math.abs(low),Math.abs(high))<10?2:0),left-8,py+4);
-  }
-  g.textAlign="left";g.fillText("mA",left,13);
-  for(let i=0;i<=2;i++){
-    g.textAlign=i===0?"left":i===2?"right":"center";
-    g.fillText(i===2?"Now":(span*(i/2-1)).toFixed(1)+" s",left+pw*i/2,h-10);
-  }
-  g.beginPath();g.strokeStyle=colour;g.lineWidth=2;
-  stats.points.forEach((point,index)=>index?g.lineTo(x(point),y(point.mA)):g.moveTo(x(point),y(point.mA)));
-  g.stroke();
-  const newest=stats.points.at(-1);
-  g.beginPath();g.fillStyle=colour;g.arc(x(newest),y(newest.mA),3,0,Math.PI*2);g.fill();
-}
-
-/* ============================================================================
- * 5. CONTROLS + POLL LOOP
- * ==========================================================================*/
-function feedback(msg, kind){
-  const el=$("ctlFeedback");
-  el.className = "notice " + (kind==="err"?"caution":kind==="ok"?"neutral":"caution");
-  el.textContent = msg;
-}
-
-document.querySelectorAll("[data-ctl]").forEach(btn=>{
-  btn.addEventListener("click", async ()=>{
-    const {ctl,val}=btn.dataset;
-    btn.disabled=true;
-    try{
-      const res=await SOURCE.sendCommand(ctl,val);
-      if(res && res.ok){
-        feedback(IS_DEMO
-          ? `Demo only: "${ctl}" set to "${val}". No hardware received this command.`
-          : `Confirmed: ${ctl} = ${val}.`);
-        render(DashboardState);
-      } else {
-        feedback("Command was not confirmed by the device.","err");
-      }
-    }catch(err){
-      feedback("Command failed: "+err.message,"err");
-    }finally{ btn.disabled=false; }
-  });
-});
-
-$("btnEmergency").addEventListener("click", async ()=>{
-  if(!confirm("Emergency disconnect cuts data and power immediately. An in-progress transfer may be interrupted. Continue?")) return;
-  try{
-    await SOURCE.sendCommand("emergency","now");
-    feedback(IS_DEMO ? "Demo only: emergency disconnect simulated. No hardware received this command."
-                     : "Emergency disconnect confirmed.");
-    render(DashboardState);
-  }catch(err){ feedback("Emergency disconnect failed: "+err.message,"err"); }
-});
-
-let misses=0, pollBusy=false;
-async function tick(){
-  if(pollBusy) return;
-  pollBusy=true;
-  try{
-    const s=await SOURCE.readState();
-    misses=0; s.meta.link="live";
-    if(ADMIN_SOURCE.isAdmin() && !cardsBusy && cardsRevision!==liveHardware.registryRevision) await refreshCards();
-    render(s); renderAdmin();
-  }catch(err){
-    misses++;
-    DashboardState.meta.link = misses>3 ? "offline" : "stale";
-    render(DashboardState); renderSession(); renderCards();
-  }finally{pollBusy=false;}
-}
-window.addEventListener("resize", ()=>drawChart(DashboardState.power.history));
-
-/* ============================================================================
- * 6. ADMINISTRATION, DEMO DATA ACCESS LAYER
- * --------------------------------------------------------------------------
- * Every management operation goes through ADMIN_SOURCE. To move to a real
- * backend later, write LIVE_ADMIN_SOURCE with the same method names and
- * change ADMIN_SOURCE. Nothing in the UI below needs to change.
- *
- * PROPOSED future endpoints (NOT implemented in firmware):
- *   GET    /api/cards           POST /api/cards        PUT /api/cards/:uid
- *   DELETE /api/cards/:uid
- *   GET    /api/policy          POST /api/policy       DELETE /api/policy/:id
- *   POST   /api/device/approve  POST /api/device/reject
- *   POST   /api/device/revoke
- *   GET    /api/config/export   POST /api/config/import
- *
- * Authentication, authorization and persistence MUST be enforced on the
- * ESP32. The browser-side role below is a UI demonstration only.
- * ==========================================================================*/
-
-const LS = {
-  cards:"ztusb.demo.cards", policy:"ztusb.demo.policy",
-  audit:"ztusb.demo.audit"
-};
-const ADMIN_LIMITS = { audit:120, cards:200, policy:200 };
-
-function lsRead(key, fallback){
-  try{ const r=localStorage.getItem(key); return r?JSON.parse(r):fallback; }
-  catch(e){ return fallback; }
-}
-function lsWrite(key, val){
-  try{ localStorage.setItem(key, JSON.stringify(val)); return true; }
-  catch(e){ return false; }
-}
-
-/* ---------------------------- validation --------------------------------- */
-function normHex4(v){
-  if(typeof v!=="string") return null;
-  const t=v.trim().replace(/^0x/i,"").toUpperCase();
-  return /^[0-9A-F]{4}$/.test(t) ? "0x"+t : null;
-}
-function normUid(v){
-  if(typeof v!=="string") return null;
-  const t=v.trim().toUpperCase().replace(/[\s-]/g,":");
-  return /^[0-9A-F]{2}(:[0-9A-F]{2}){3,9}$/.test(t) ? t : null;
-}
-function cleanText(v,max){
-  if(typeof v!=="string") return "";
-  return v.trim().slice(0,max);
-}
-
-/* ---------------------------- demo source -------------------------------- */
-const ADMIN_SOURCE = {
-  getSession(){return authenticatedSession;},
-  signOut(){authenticatedSession=null;},
-  isAdmin(){return !presentationMode && !!authenticatedSession && authenticatedSession.role==="admin";},
-  requireAdmin(){if(!this.isAdmin()) throw new Error("Administrator login required.");},
-  listCards(){return liveCards;},
-  listPolicy(){return [];},
-  listAudit(){return (liveHardware?.log||[]).filter(e=>e.kind==="admin").reverse().map(e=>({at:e.atMs,kind:"session",msg:e.message,by:"firmware"}));},
-  exportConfig(){return {schema:"zerotrustusb.live-registry",version:1,cards:this.listCards(),policy:[]};},
-  audit(){},
-  async addCard(uid,owner,role){await changeCard("add",{uid,name:owner,role});},
-  async updateCard(uid,patch){
-    const values={uid};
-    if(patch.owner!==undefined) values.name=patch.owner;
-    if(patch.enabled!==undefined) values.enabled=String(patch.enabled);
-    if(patch.role!==undefined) values.role=patch.role;
-    await changeCard("update",values);
-  },
-  async removeCard(uid){await changeCard("remove",{uid});},
-  addPolicy(){throw new Error("USB policy backend is not integrated.");},
-  updatePolicy(){throw new Error("USB policy backend is not integrated.");},
-  removePolicy(){throw new Error("USB policy backend is not integrated.");},
-  approveDevice(){throw new Error("USB approval backend is not integrated.");},
-  revokeDevice(){throw new Error("USB routing backend is not integrated.");},
-  importConfig(){throw new Error("Runtime configuration import is not implemented.");},
-  resetDemo(){throw new Error("Registry is fixed in firmware.");},
-  clearAudit(){throw new Error("Firmware logs cannot be cleared from this interface.");}
-};
-
-/* ============================================================================
- * 7. ADMINISTRATION UI
- * ==========================================================================*/
-const AUDIT_KIND = { session:"info", card:"ok", policy:"info", device:"warn", config:"info" };
-
-function adminFeedback(elId, msg, isError){
-  const el=$(elId); if(!el) return;
-  el.textContent = msg||"";
-  el.style.color = isError ? "var(--red)" : "var(--green)";
-}
-
-function renderSession(){
-  const s=ADMIN_SOURCE.getSession();
-  const chip=$("roleChip"), txt=$("roleText"), dot=chip.querySelector(".dot");
-  $("signInBox").hidden = !!s;
-  $("adminBody").hidden = !s;
-  $("btnSignOut").hidden = !s;
-  if(s){
-    chip.className="role-chip "+(s.role==="admin"?"admin":"viewer");
-    dot.className="dot "+(s.role==="admin"?"live":"stale");
-    setText(txt, s.name+" · "+(s.role==="admin"?"Administrator":"Viewer"));
-  } else {
-    chip.className="role-chip viewer";
-    dot.className="dot off";
-    setText(txt,"Signed out");
-  }
-  const admin=false;
-  ["btnAddCard","btnAddPolicy","btnApprove","btnReject","btnRevoke",
-   "btnExport","btnReset","btnClearAudit"].forEach(id=>{
-    const b=$(id); if(b) b.disabled=!admin;
-  });
-  ["cUid","cOwner","cRole","pVid","pPid","pSerial","pList"].forEach(id=>{
-    const f=$(id); if(f) f.disabled=!admin;
-  });
-  const fi=$("fileImport"); if(fi) fi.disabled=true;
-  const allowed=ADMIN_SOURCE.isAdmin() && DashboardState.meta.link==="live";
-  const cardAdmin=allowed && cardsEditable && !cardsBusy;
-  ["btnAddCard","cUid","cOwner","cRole"].forEach(id=>{$(id).disabled=!cardAdmin;});
-  $("btnExport").disabled=!ADMIN_SOURCE.isAdmin();
-  $("btnReject").disabled=!allowed || liveHardware?.usb.state!=="awaiting_approval";
-  $("btnResetCard").disabled=!allowed;
-  $("btnPause").disabled=!allowed || liveHardware?.demo?.blinkEnabled!==true;
-  $("btnResume").disabled=false;
-}
-
+const post=(path,values={})=>authRequest(path,{method:'POST',body:new URLSearchParams(values)});
+function closeView(){session=live=null;editable=false;hide('appShell',true);hide('loginGate',false);text('roleText','Signed out');}
+function openView(user){session=user;hide('loginGate',true);hide('appShell',false);hide('adminBody',false);hide('signInBox',true);hide('btnSignOut',false);text('sidebarUser',user.username);text('roleText','Administrator');refresh();}
+function feedback(id,error){text(id,error instanceof Error?error.message:error);}
+async function act(path,values,id='workflowError'){try{await post(path,values);text(id,'Request accepted; check current state.');await refresh();}catch(e){feedback(id,e);}}
+async function loadCards(){const r=await authRequest('/api/cards');cards=r.cards;editable=r.editable;cardRevision=r.revision;hide('firstAdmin',!r.needsProvisioning);renderCards();}
+function button(label,run,disabled=false){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent=label;b.disabled=disabled;b.addEventListener('click',run);return b;}
+function cardMutation(operation,values){return act('/api/cards/'+operation,{...values,revision:cardRevision},'cardErr');}
 function renderCards(){
-  const q=($("cardSearch").value||"").trim().toLowerCase();
-  const all=ADMIN_SOURCE.listCards();
-  const rows=all.filter(c=>!q || c.uid.toLowerCase().includes(q) || c.owner.toLowerCase().includes(q));
-  setText($("cardCount"), all.length+" card"+(all.length===1?"":"s")+(q?` · ${rows.length} shown`:""));
-  const tb=$("cardRows"); tb.replaceChildren();
-  if(!rows.length){
-    const tr=document.createElement("tr"); const td=document.createElement("td");
-    td.colSpan=5; td.className="empty";
-    td.textContent = all.length ? "No cards match that search." : "No cards registered yet.";
-    tr.appendChild(td); tb.appendChild(tr); return;
-  }
-  const admin=ADMIN_SOURCE.isAdmin() && cardsEditable && !cardsBusy && DashboardState.meta.link==="live";
-  for(const c of rows){
-    const tr=document.createElement("tr");
-    const tdU=document.createElement("td"); tdU.className="mono"; tdU.textContent=privateDisplay(c.uid);
-    const tdO=document.createElement("td"); tdO.textContent=privateDisplay(c.owner);
-    const tdR=document.createElement("td"); tdR.textContent=c.role==="admin"?"Administrator":"Employee";
-    const tdS=document.createElement("td");
-    const b=document.createElement("span");
-    b.className="badge "+(c.enabled?"ok":"idle"); b.textContent=c.enabled?"Enabled":"Disabled";
-    tdS.appendChild(b);
-    const tdA=document.createElement("td");
-    const wrap=document.createElement("div"); wrap.className="row-actions";
-    const mk=(label,cls,fn)=>{ const x=document.createElement("button");
-      x.type="button"; x.className="btn-sm"+(cls?" "+cls:""); x.textContent=label;
-      x.disabled=!admin; x.addEventListener("click",fn); return x; };
-    wrap.append(
-      mk("Rename","",async ()=>{
-        const v=prompt("Owner name for "+c.uid, c.owner); if(v===null) return;
-        try{ await ADMIN_SOURCE.updateCard(c.uid,{owner:v}); adminFeedback("cardErr","Card saved on ESP32. Remove and retap to see its new identity.",false); }
-        catch(e){ adminFeedback("cardErr",e.message,true); }
-        renderCards(); renderAudit();
-      }),
-      mk(c.enabled?"Disable":"Enable","",async ()=>{
-        try{ await ADMIN_SOURCE.updateCard(c.uid,{enabled:!c.enabled});
-             adminFeedback("cardErr",`Card ${c.enabled?"disabled":"enabled"}.`,false); }
-        catch(e){ adminFeedback("cardErr",e.message,true); }
-        renderCards(); renderAudit();
-      }),
-      mk("Remove","danger",async ()=>{
-        if(!confirm(`Remove card ${c.uid} (${c.owner})? This cannot be undone.`)) return;
-        try{ await ADMIN_SOURCE.removeCard(c.uid); adminFeedback("cardErr","Card removed from ESP32. It will be unrecognized on the next tap.",false); }
-        catch(e){ adminFeedback("cardErr",e.message,true); }
-        renderCards(); renderAudit();
-      })
-    );
-    tdA.appendChild(wrap);
-    tr.append(tdU,tdO,tdR,tdS,tdA); tb.appendChild(tr);
-  }
+  const body=$('cardRows');body.replaceChildren();const search=($('cardSearch')?.value||'').toLowerCase();
+  for(const c of cards.filter(c=>(c.uid+' '+c.name).toLowerCase().includes(search))){const row=document.createElement('tr');for(const value of[c.uid,c.name,c.role,c.enabled?'Active':'Disabled']){const td=document.createElement('td');td.textContent=value;row.append(td);}const td=document.createElement('td');td.append(button(c.enabled?'Disable':'Enable',()=>cardMutation('update',{uid:c.uid,enabled:String(!c.enabled)}),!editable||!!live?.cardManagement?.pending),button('Rename',()=>{const name=prompt('New owner name',c.name);if(name)cardMutation('update',{uid:c.uid,name});},!editable),button('Remove',()=>{if(confirm('Request removal of '+c.uid+'? An existing admin RFID tap must confirm.'))cardMutation('remove',{uid:c.uid});},!editable));row.append(td);body.append(row);}
+  text('cardCount',cards.length+' saved cards');$('btnAddCard').disabled=!editable||!!live?.cardManagement?.pending;$('provisionAdmin').disabled=!editable||!!live?.cardManagement?.pending;
 }
-
-function renderPolicy(){
-  const q=($("policySearch").value||"").trim().toLowerCase();
-  const all=ADMIN_SOURCE.listPolicy();
-  const rows=all.filter(r=>!q ||
-    r.vid.toLowerCase().includes(q) || r.pid.toLowerCase().includes(q) ||
-    (r.serial||"").toLowerCase().includes(q) || r.list.includes(q));
-  setText($("policyCount"), all.length+" entr"+(all.length===1?"y":"ies")+(q?` · ${rows.length} shown`:""));
-  const tb=$("policyRows"); tb.replaceChildren();
-  if(!rows.length){
-    const tr=document.createElement("tr"); const td=document.createElement("td");
-    td.colSpan=5; td.className="empty";
-    td.textContent = all.length ? "No entries match that search." : "No policy entries yet.";
-    tr.appendChild(td); tb.appendChild(tr); return;
-  }
-  const admin=ADMIN_SOURCE.isAdmin();
-  for(const r of rows){
-    const tr=document.createElement("tr");
-    const tdV=document.createElement("td"); tdV.className="mono"; tdV.textContent=r.vid;
-    const tdP=document.createElement("td"); tdP.className="mono"; tdP.textContent=r.pid;
-    const tdS=document.createElement("td"); tdS.className="mono";
-    tdS.textContent=r.serial||"any";
-    const tdL=document.createElement("td");
-    const b=document.createElement("span");
-    b.className="badge "+(r.list==="allow"?"ok":"err");
-    b.textContent=r.list==="allow"?"Allow":"Block"; tdL.appendChild(b);
-    const tdA=document.createElement("td");
-    const wrap=document.createElement("div"); wrap.className="row-actions";
-    const mk=(label,cls,fn)=>{ const x=document.createElement("button");
-      x.type="button"; x.className="btn-sm"+(cls?" "+cls:""); x.textContent=label;
-      x.disabled=!admin; x.addEventListener("click",fn); return x; };
-    wrap.append(
-      mk(r.list==="allow"?"Set block":"Set allow","",()=>{
-        try{ ADMIN_SOURCE.updatePolicy(r.id,{list:r.list==="allow"?"block":"allow"});
-             adminFeedback("policyErr","Entry updated.",false); }
-        catch(e){ adminFeedback("policyErr",e.message,true); }
-        renderPolicy(); renderAudit();
-      }),
-      mk("Edit serial","",()=>{
-        const v=prompt("Serial number (leave blank for any)", r.serial||""); if(v===null) return;
-        try{ ADMIN_SOURCE.updatePolicy(r.id,{serial:v}); adminFeedback("policyErr","Entry updated.",false); }
-        catch(e){ adminFeedback("policyErr",e.message,true); }
-        renderPolicy(); renderAudit();
-      }),
-      mk("Remove","danger",()=>{
-        if(!confirm(`Remove ${r.list} entry ${r.vid}/${r.pid}? This cannot be undone.`)) return;
-        try{ ADMIN_SOURCE.removePolicy(r.id); adminFeedback("policyErr","Entry removed.",false); }
-        catch(e){ adminFeedback("policyErr",e.message,true); }
-        renderPolicy(); renderAudit();
-      })
-    );
-    tdA.appendChild(wrap);
-    tr.append(tdV,tdP,tdS,tdL,tdA); tb.appendChild(tr);
-  }
+function renderUsbRecords(){
+  const records=live?.approvedDevices||[],holder=$('approvedDeviceRecords'),body=$('policyRows');holder.replaceChildren();body.replaceChildren();
+  const query=($('policySearch')?.value||'').toLowerCase();
+  for(const r of records){const ids=r.vid==null?'Legacy metadata unavailable':r.vid.toString(16).padStart(4,'0')+':'+r.pid.toString(16).padStart(4,'0');const p=document.createElement('p');p.textContent=ids+' · '+(r.enabled?'Enabled':'Disabled')+' · '+r.fingerprint;holder.append(p);if(!(ids+' '+r.fingerprint+' '+r.serial).toLowerCase().includes(query))continue;
+    const row=document.createElement('tr');for(const v of[ids,r.product||r.manufacturer||'Not reported',r.serial||'Not reported',r.enabled?'Enabled':'Disabled']){const td=document.createElement('td');td.textContent=v;row.append(td);}const td=document.createElement('td');td.append(button(r.enabled?'Disable':'Enable',()=>act('/api/usb/approvals/update',{fingerprint:r.fingerprint,enabled:String(!r.enabled)},'policyErr'),!live.usbRegistryReady),button('Remove',()=>{if(confirm('Remove this saved USB approval?'))act('/api/usb/approvals/remove',{fingerprint:r.fingerprint},'policyErr');},!live.usbRegistryReady));row.append(td);body.append(row);
+  }text('policyCount',records.length+' saved device approvals');$('btnAddPolicy').disabled=!live?.usbRegistryReady;
 }
-
-function renderAudit(){
-  const q=($("auditSearch").value||"").trim().toLowerCase();
-  const rows=ADMIN_SOURCE.listAudit().filter(e=>!q ||
-    e.msg.toLowerCase().includes(q) || e.by.toLowerCase().includes(q) || e.kind.includes(q));
-  const ul=$("auditLog"); ul.replaceChildren();
-  if(!rows.length){
-    const li=document.createElement("li");
-    li.className="empty"; li.style.display="block";
-    li.textContent="No administrative events recorded.";
-    ul.appendChild(li); return;
-  }
-  for(const e of rows){
-    const li=document.createElement("li");
-    const t=document.createElement("time");
-    t.textContent="+"+fmtUptime(e.at/1000);
-    const l=document.createElement("span");
-    l.className="lvl "+(AUDIT_KIND[e.kind]||"info"); l.textContent=e.kind.toUpperCase();
-    const m=document.createElement("span");
-    m.className="msg"; m.textContent=e.msg+" — "+e.by;
-    li.append(t,l,m); ul.appendChild(li);
-  }
+function renderLog(){
+  const events=[...(live?.log||[])].reverse();for(const id of['log','eventLog','auditLog']){if(!$(id))continue;$(id).replaceChildren();for(const e of events){const li=document.createElement('li');li.textContent=(e.atMs/1000).toFixed(1)+'s · '+e.kind+' · '+e.message;$(id).append(li);}}
+  const kinds={admin_recognized:0,employee_recognized:0,access_denied:0,other:0};for(const e of events.filter(e=>e.kind==='rfid')){const k=e.message.split('|').at(-1).trim();kinds[k in kinds?k:'other']++;}
+  const values=[kinds.admin_recognized,kinds.employee_recognized,kinds.access_denied,kinds.other],sum=values.reduce((a,b)=>a+b,0),max=Math.max(1,...values);['Admin','Employee','Denied','Other'].forEach((name,i)=>{text('attempt'+name,values[i]);if($('attempt'+name+'Bar'))$('attempt'+name+'Bar').style.height=(values[i]/max*100)+'%';});
+  text('attemptTotal',sum);text('attemptRecognized',values[0]+values[1]);text('attemptDeniedTotal',values[2]);text('summaryDenials',values[2]);text('attemptScope','Retained live RFID log only; recognition is separate from USB authorization.');text('attemptStatus','Live');
 }
-
-function renderDevicePanel(){
-  const s=DashboardState;
-  setText($("adDevPresent"), liveHardware?.usbHost?.present?"Enumerated on MAX3421E":"No enumerated device");
-  setText($("adDevIds"), s.usb.present?((s.usb.vid||"?")+" / "+(s.usb.pid||"?")):null,"—");
-  setText($("adDevAuth"),
-    s.auth.state==="approved"?"Approved"
-    :s.auth.state==="awaiting"?"Awaiting approval"
-    :s.auth.state==="denied"?"Denied":"None");
+function renderRing(ring){
+  const colours={RED:'#ff0000',YELLOW:'#ffb400',BLUE:'#0066ff',GREEN:'#00cc44'};
+  const active=!!ring?.ready&&!!colours[ring.colour],colour=active?colours[ring.colour]:'#555';
+  const graphic=$('readerRing');graphic.className='reader-ring'+(active?'':' unavailable');
+  graphic.style.borderColor=colour;graphic.style.boxShadow=active?'0 0 24px '+colour+'66,0 0 0 12px '+colour+'15':'';
+  graphic.setAttribute('aria-label',active?'GPIO42 physical ring commanded '+ring.colour:'Physical ring status unavailable');
+  text('ringCaption',active?'PHYSICAL RING / '+ring.colour:'PHYSICAL RING / UNAVAILABLE');
+  text('liveRgb',active?ring.colour:'Unavailable');text('liveRingReason',ring?.reason||'Live ring status unavailable');
+  $('liveRgbDot').style.background=colour;
+  text('btnPause',active?'Automatic ring active':'Ring status unavailable');
 }
-
-function renderAdmin(){ renderSession(); renderCards(); renderPolicy(); renderAudit(); renderDevicePanel(); }
-
-/* ---------------------------- wiring ------------------------------------- */
-document.querySelectorAll('.tabs [role="tab"]').forEach(tab=>{
-  tab.addEventListener("click",()=>{
-    document.querySelectorAll('.tabs [role="tab"]').forEach(t=>{
-      const on = t===tab;
-      t.setAttribute("aria-selected",String(on));
-      $(t.getAttribute("aria-controls")).hidden = !on;
-    });
-  });
-});
-
-$("btnSignOut").addEventListener("click",closeGate);
-
-$("btnAddCard").addEventListener("click",async ()=>{
-  try{ await ADMIN_SOURCE.addCard($("cUid").value,$("cOwner").value,$("cRole").value);
-       $("cUid").value=""; $("cOwner").value="";
-       adminFeedback("cardErr","Card saved on ESP32. Remove and retap the card to recognize it.",false); }
-  catch(e){ adminFeedback("cardErr",e.message,true); }
-  renderCards(); renderAudit();
-});
-$("cardSearch").addEventListener("input",renderCards);
-
-$("btnAddPolicy").addEventListener("click",()=>{
-  try{ ADMIN_SOURCE.addPolicy($("pVid").value,$("pPid").value,$("pSerial").value,$("pList").value);
-       $("pVid").value=""; $("pPid").value=""; $("pSerial").value="";
-       adminFeedback("policyErr","Entry added.",false); }
-  catch(e){ adminFeedback("policyErr",e.message,true); }
-  renderPolicy(); renderAudit();
-});
-$("policySearch").addEventListener("input",renderPolicy);
-$("auditSearch").addEventListener("input",renderAudit);
-
-$("btnApprove").addEventListener("click",()=>{
-  try{ ADMIN_SOURCE.approveDevice();
-       adminFeedback("devErr","Demo only: approval applied on screen. No hardware was contacted.",false); }
-  catch(e){ adminFeedback("devErr",e.message,true); }
-  render(DashboardState); renderAdmin();
-});
-$("btnReject").addEventListener("click",async ()=>{
-  if(!liveHardware) return;
-  try{await authRequest("/api/usb/reject",{method:"POST",body:new URLSearchParams({requestId:String(liveHardware.usb.requestId)})});await tick();adminFeedback("devErr","Request rejected; metadata only. USB routing is not integrated.",false);}
-  catch(e){adminFeedback("devErr",e.message,true);}
-});
-
-$("btnRevoke").addEventListener("click",()=>{
-  if(!confirm("Revoke the active authorization? In a real build this would disconnect the device.")) return;
-  try{ ADMIN_SOURCE.revokeDevice();
-       adminFeedback("devErr","Demo only: authorization revoked on screen.",false); }
-  catch(e){ adminFeedback("devErr",e.message,true); }
-  render(DashboardState); renderAdmin();
-});
-
-$("btnExport").addEventListener("click",()=>{
-  try{
-    const data=ADMIN_SOURCE.exportConfig();
-    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-    const a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download="zerotrustusb-live-registry.json";
-    document.body.appendChild(a); a.click();
-    setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },0);
-    adminFeedback("cfgErr","Configuration exported.",false);
-  }catch(e){ adminFeedback("cfgErr",e.message,true); }
-});
-
-$("fileImport").addEventListener("change",ev=>{
-  const f=ev.target.files && ev.target.files[0];
-  if(!f) return;
-  if(f.size>512*1024){ adminFeedback("cfgErr","File is too large (limit 512 KB).",true); ev.target.value=""; return; }
-  const fr=new FileReader();
-  fr.onload=()=>{
-    try{
-      const parsed=JSON.parse(String(fr.result));
-      const res=ADMIN_SOURCE.importConfig(parsed);
-      adminFeedback("cfgErr",`Imported ${res.cards} cards and ${res.policy} policy entries.`,false);
-      renderAdmin();
-    }catch(e){ adminFeedback("cfgErr","Import failed: "+e.message,true); }
-    ev.target.value="";
-  };
-  fr.onerror=()=>{ adminFeedback("cfgErr","Could not read that file.",true); ev.target.value=""; };
-  fr.readAsText(f);
-});
-
-$("btnReset").addEventListener("click",()=>{
-  if(!confirm("Delete all demo cards and policy entries from this browser? This cannot be undone.")) return;
-  try{ ADMIN_SOURCE.resetDemo(); adminFeedback("cfgErr","Demo data reset.",false); }
-  catch(e){ adminFeedback("cfgErr",e.message,true); }
-  renderAdmin();
-});
-
-$("btnClearAudit").addEventListener("click",()=>{
-  if(!confirm("Clear the administrative log?")) return;
-  try{ ADMIN_SOURCE.clearAudit(); }catch(e){ adminFeedback("cfgErr",e.message,true); }
-  renderAudit();
-});
-
-/* ============================================================================
- * 8. ESP32 LOGIN: credentials stay in firmware; the browser uses an HttpOnly cookie.
- * ==========================================================================*/
-let authenticatedSession = null;
-
-async function authRequest(path, options={}){
-  if(presentationMode && (options.method||"GET").toUpperCase()!=="GET" && path!=="/api/logout"){
-    throw new Error("Exit presentation mode to change device state.");
-  }
-  if(location.protocol!=="http:" && location.protocol!=="https:"){
-    throw new Error("Open http://192.168.4.1 while connected to the ESP32 Wi-Fi to sign in.");
-  }
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),10000);
-  try{
-    const headers=new Headers(options.headers||{});
-    if((options.method||"GET").toUpperCase()!=="GET") headers.set("X-ZeroTrustUSB-Request","dashboard");
-    const response=await fetch(path,{...options,headers,credentials:"same-origin",cache:"no-store",signal:controller.signal});
-    const type=response.headers.get("content-type")||"";
-    if(!type.includes("application/json")) throw new Error("Open the dashboard at http://192.168.4.1. This preview has no ESP32 login service.");
-    const data=await response.json();
-    if(response.status===401 && path!=="/api/login" && authenticatedSession){
-      resetPresentation();
-      authenticatedSession=null;
-      $("appShell").hidden=true;$("loginGate").hidden=false;$("gPass").value="";
-      setText($("gateErr"),"Your session expired. Sign in again.");
-      renderSession();
-    }
-    if(!response.ok) throw new Error(data.error||"Sign-in failed. Please try again.");
-    return data;
-  }catch(error){
-    if(error.name==="AbortError" || error instanceof TypeError) throw new Error("Cannot reach the ESP32. Connect to its Wi-Fi and open http://192.168.4.1.");
-    throw error;
-  }finally{ clearTimeout(timeout); }
+function render(){
+  if(!live)return;const r=live,light=r.sensors,a=r.authorization,u=r.usbHost,card=r.card,speaker=r.speaker;
+  const workflowLabel=r.tamper.status!=='NORMAL'?r.tamper.status:({pending_admin:'ADMIN APPROVAL REQUIRED',pending_employee:'EMPLOYEE ID REQUIRED',admin_ack:'ADMIN APPROVAL ACKNOWLEDGED',granted:'APPROVED / SOFTWARE ONLY',denied:'DENIED',fault:'AUTHORIZATION BLOCKED'})[a.state]||'USB UNAVAILABLE';
+  text('uptime',Math.floor(r.uptimeMs/1000)+' s');text('rssi','Access point mode');text('portState','Computer passthrough UNAVAILABLE');text('sysState',workflowLabel);text('summaryState',workflowLabel);text('sysStateNote',a.reason);hide('tamperAlert',r.tamper.status!=='TAMPER DETECTED');text('tamperMessage','Valid enclosure light below 3 lux. Fah plays once; valid >=3 lux re-arms.');
+  text('lightLux',light.lightConnected&&Number.isFinite(light.lux)?light.lux.toFixed(2)+' lux':'Sensor unavailable.');text('lightStatus',r.tamper.status);text('lightSample',light.lightConnected?'Sample '+light.lightSampleId:'No valid sample');
+  text('summaryScans',card.sequence);text('liveScanCount',card.sequence);text('attemptBootCounter',card.sequence);text('summaryReader',!r.reader.ready?'Unavailable':r.reader.cardReadVerified?'UID reads observed':'Tap card to verify');text('liveReader',r.reader.ready?'SPI responds · version 0x'+r.reader.version.toString(16):'Reader unavailable');text('scanFreshness',r.reader.ready?'Live':'Unavailable');
+  text('liveUid',card.uid||'No card scanned');text('liveName',card.name||'None');text('liveRole',card.role);text('liveResult',card.status);text('liveRfidNote',card.status+' · Card recognition alone does not grant USB access.');text('liveCardColour','Recognition only; see role/status above');text('liveRgb',r.ring?.ready?r.ring.colour:'Unavailable');text('liveRingReason',r.ring?.reason||'Ring unavailable');text('liveRingConfig','GPIO42 / 16 GRB pixels / brightness 20 of 255');if($('liveRgbDot'))$('liveRgbDot').style.background=({RED:'#ff0000',YELLOW:'#ffb400',BLUE:'#0066ff',GREEN:'#00cc44'})[r.ring?.colour]||'#555';
+  text('usbHostReady',u.controllerConnected?'Controller responds; VBUS unverified':'USB unavailable');text('usbHostIdentity',u.present?u.vid.toString(16).padStart(4,'0')+':'+u.pid.toString(16).padStart(4,'0'):'No real enumerated USB');text('usbHostDiagnostics',u.status+' · revision 0x'+u.revision.toString(16)+' · VBUS unverified');text('usbHostDecision',a.reason);text('usbHostApproval',a.requiredAction);text('workflowDetails',a.classification+' · '+a.authorizingRole+' '+(a.authorizingId||'')+' · SOFTWARE DECISION ONLY; computer access unavailable');text('livePending',a.requiredAction);
+  text('usbBadge',u.present?'Real descriptor received':'Unavailable');hide('usbEmpty',u.present);hide('usbBody',!u.present);text('usbEmpty','USB unavailable / no real device enumerated. Physical power switching and computer passthrough are unavailable; direct MAX3421E power is unverified.');for(const[id,val]of[['vid',u.vid.toString(16).padStart(4,'0')],['pid',u.pid.toString(16).padStart(4,'0')],['mfr',u.manufacturer],['prod',u.product],['serial',u.serial],['inspect',u.fingerprint||'No usable persistent serial identity']])text(id,val||'Not reported');
+  text('authState',a.state);text('authNote',a.reason);text('approvedBy',(card.name||'None')+' / '+card.role);text('badgeUid',card.uid||'No card scanned');text('sessionStart',card.sequence?(card.scannedAtMs/1000).toFixed(1)+'s since boot':'No scan');text('liveReaderVersion','0x'+r.reader.version.toString(16));text('adDevPresent',u.present?'Yes (MAX descriptors)':'Unavailable');text('adDevIds',u.present?u.vid.toString(16)+':'+u.pid.toString(16):'Unavailable');text('adDevAuth',a.state);
+  const pending=u.present&&u.identified&&!a.fault&&r.tamper.status==='NORMAL';for(const id of['usbApprovePending','btnApprove'])$(id).disabled=!pending||a.state!=='pending_admin'||!u.persistentIdentity;for(const id of['usbRejectPending','btnReject','cardDenyNext'])$(id).disabled=!pending||!['pending_admin','pending_employee'].includes(a.state);$('btnRevoke').disabled=!a.granted;
+  text('cardManagement',r.cardManagement.message);text('audioState',speaker.state);text('audioSelected',speaker.selected||'None');text('audioCarrier',speaker.carrierHz+' Hz');text('audioError',speaker.error);text('audioGain',speaker.volume+'%');if(!editingVolume)$('audioVolume').value=speaker.volume;$('audioMute').textContent=speaker.muted?'Unmute':'Mute';$('audioRepeat').textContent=speaker.autoBeep?'Pause repeating beep':'Resume repeating beep';
+  for(const[id,enabled]of[['audioTone',speaker.pwmReady],['audioVoice',speaker.pwmReady&&speaker.files[2].available],['audioFah',speaker.files[0].available],['audioNope',speaker.files[1].available],['audioApproved',speaker.files[2].available]])$(id).disabled=!enabled;text('audioFiles',speaker.files.map(f=>f.available?'':f.path+': '+f.error).filter(Boolean).join(' · '));
+  for(const id of['volts','amps','watts','currentMin','currentAverage','currentPeak'])text(id,'not connected');text('powerSummary',light.powerConnected?'INA219 CONNECTED':'SENSOR ERROR');text('powerSample','Communication only; VIN+ / VIN− not connected');text('currentTrendStatus','not connected');text('currentWindow','VIN+ / VIN− not connected; no voltage/current samples or graph.');$('chart').setAttribute('aria-label','Current measurements not connected. INA219 communication test only.');text('climit','Not active');text('pwrSource','TPS2116 unverified; not controlled');text('faultBadge','Electrical protection not verified');
+  renderRing(r.ring);renderCards();renderUsbRecords();renderLog();
 }
-function openGate(user){
-  authenticatedSession={name:user.username,role:user.role,at:Date.now()};
-  setText($("sidebarUser"),presentationMode?"Presenter":user.username);
-  $("loginGate").hidden = true;
-  $("appShell").hidden = false;
-  $("gPass").value="";
-  render(DashboardState); renderAdmin(); renderHistory();
-  refreshCards();
-  queueNavigationUpdate();
-}
-async function closeGate(){
-  try{ await authRequest("/api/logout",{method:"POST"}); }
-  catch(error){ feedback("Sign-out failed: "+error.message,"err"); return; }
-  ADMIN_SOURCE.signOut();
-  resetPresentation();
-  $("appShell").hidden = true;
-  $("loginGate").hidden = false;
-  $("gUser").value=""; $("gPass").value=""; $("gateErr").textContent="";
-}
-
-$("gateForm").addEventListener("submit", async ev=>{
-  ev.preventDefault();
-  const button=$("gateSubmit"); button.disabled=true; button.textContent="Signing in…";
-  $("gateErr").textContent="";
-  try{
-    const body=new URLSearchParams({username:$("gUser").value.trim(),password:$("gPass").value});
-    const user=await authRequest("/api/login",{method:"POST",body});
-    openGate(user);
-  }catch(error){
-    $("gateErr").textContent=error.message;
-    $("gPass").value=""; $("gPass").focus();
-  }finally{ button.disabled=false; button.textContent="Sign in"; }
-});
-
-async function restoreSession(){
-  try{ openGate(await authRequest("/api/session")); }catch(error){
-    if(location.protocol==="file:") $("gateErr").textContent=error.message;
-  }
-}
-
-/* ============================================================================
- * 9. DEVICE DECISION HISTORY
- * ==========================================================================*/
-const LS_HIST = "ztusb.demo.history";
-let histFilter = "approved";
-
-function listHistory(){ return []; }
-function recordDecision(decision, reason){
-  const s=DashboardState, who=ADMIN_SOURCE.getSession();
-  const rows=listHistory();
-  rows.unshift({
-    at:Date.now(), decision,
-    vid:s.usb.vid||"—", pid:s.usb.pid||"—",
-    product:s.usb.product||"Not reported",
-    serial:s.usb.serial||"Not reported",
-    interfaces:(s.usb.interfaces||[]).join(", ")||"None declared",
-    by: who ? who.name : "system",
-    reason: reason||""
-  });
-  if(rows.length>100) rows.length=100;
-  lsWrite(LS_HIST,rows);
-}
-
-function renderHistory(){
-  const all=listHistory();
-  const ok=all.filter(r=>r.decision==="approved");
-  const bad=all.filter(r=>r.decision==="blocked");
-  setText($("okCount"),"("+ok.length+")");
-  setText($("badCount"),"("+bad.length+")");
-  $("hTabOk").setAttribute("aria-pressed", String(histFilter==="approved"));
-  $("hTabBad").setAttribute("aria-pressed", String(histFilter==="blocked"));
-
-  const q=($("histSearch").value||"").trim().toLowerCase();
-  const rows=(histFilter==="approved"?ok:bad).filter(r=>!q ||
-    r.vid.toLowerCase().includes(q) || r.pid.toLowerCase().includes(q) ||
-    r.product.toLowerCase().includes(q) || r.by.toLowerCase().includes(q));
-
-  const tb=$("histRows"); tb.replaceChildren();
-  if(!rows.length){
-    const tr=document.createElement("tr"), td=document.createElement("td");
-    td.colSpan=8; td.className="empty";
-    td.textContent = histFilter==="approved"
-      ? "No devices have been approved yet." : "No devices have been blocked yet.";
-    tr.appendChild(td); tb.appendChild(tr); return;
-  }
-  for(const r of rows){
-    const tr=document.createElement("tr");
-    const cell=(txt,mono)=>{ const td=document.createElement("td");
-      if(mono) td.className="mono"; td.textContent=txt; return td; };
-    tr.append(
-      cell(new Date(r.at).toLocaleTimeString()),
-      cell(r.vid,true), cell(r.pid,true),
-      cell(r.product), cell(r.serial,true),
-      cell(r.interfaces), cell(r.by), cell(r.reason||"—")
-    );
-    tb.appendChild(tr);
-  }
-}
-
-$("hTabOk").addEventListener("click",()=>{ histFilter="approved"; renderHistory(); });
-$("hTabBad").addEventListener("click",()=>{ histFilter="blocked"; renderHistory(); });
-$("histSearch").addEventListener("input",renderHistory);
-
-/* ============================================================================
- * 10. LOG EXPORT: EXCEL, PRINT AND EMAIL
- * ==========================================================================*/
-function rfidAttempts(raw=liveHardware){
-  const seen=new Set();
-  return (raw?.log||[]).filter(e=>{
-    if(e.kind!=="rfid") return false;
-    if(e.id!==undefined){if(seen.has(e.id)) return false;seen.add(e.id);}
-    return true;
-  }).map(e=>{
-    const parts=String(e.message||"").split(" | ");
-    const result=parts[parts.length-1].trim();
-    const known=parts.length>=4 && ["admin_recognized","employee_recognized","access_denied"].includes(result);
-    return {id:e.id??"",uptimeSeconds:Number.isFinite(e.atMs)?e.atMs/1000:null,
-      uid:known?parts[0]:"",name:known?parts.slice(1,-2).join(" | "):"",role:known?parts[parts.length-2]:"",
-      outcome:known?result:"unclassified",message:String(e.message||"")};
-  });
-}
-function attemptCounts(rows){
-  const counts={admin_recognized:0,employee_recognized:0,access_denied:0,unclassified:0};
-  rows.forEach(row=>counts[row.outcome]++);
-  return counts;
-}
-function renderAttempts(){
-  const rows=rfidAttempts(),counts=attemptCounts(rows),available=!!liveHardware;
-  const groups=[["Admin","admin_recognized"],["Employee","employee_recognized"],["Denied","access_denied"],["Other","unclassified"]];
-  const maximum=Math.max(1,...Object.values(counts));
-  groups.forEach(([name,key])=>{
-    setText($("attempt"+name),available?counts[key]:null);
-    $("attempt"+name+"Bar").style.height=(available?counts[key]/maximum*100:0)+"%";
-  });
-  setText($("attemptTotal"),available?rows.length:null);
-  setText($("attemptRecognized"),available?counts.admin_recognized+counts.employee_recognized:null);
-  setText($("attemptDeniedTotal"),available?counts.access_denied:null);
-  setText($("attemptBootCounter"),liveHardware?.card.sequence);
-  const fresh=DashboardState.meta.link==="live";
-  setText($("attemptStatus"),!available?"Awaiting telemetry":fresh?liveHardware.bootId==="local-preview"?"Sample snapshot":"Available log":"Last known snapshot");
-  $("attemptStatus").className="badge "+(available&&!fresh?"warn":"idle");
-  $("attemptChart").setAttribute("aria-label",available?`RFID attempts in available log: ${counts.admin_recognized} admin recognized, ${counts.employee_recognized} employee recognized, ${counts.access_denied} denied, ${counts.unclassified} unclassified.`:"No RFID attempt data received");
-  setText($("attemptScope"),available?`${fresh?"":"Last known data. "}${rows.length} RFID events in the retained device log. Firmware retains up to 32 events across all types; older attempts may be missing. The scan counter covers this boot. Recognition is separate from USB approval.`:"Waiting for device telemetry. Recognition outcomes are separate from USB device approvals.");
-  $("btnExcel").disabled=!available || !authenticatedSession || presentationMode;
-}
-
-// Minimal standards-based XLSX writer: ZIP with OOXML sheets, no CDN or build step.
-// All external strings use inlineStr cells, so names such as '=SUM(...)' remain text.
-function excelXML(value){
-  return String(value??"").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,"")
-    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;");
-}
-function excelColumn(index){let name="";for(index++;index;index=Math.floor((index-1)/26))name=String.fromCharCode(65+(index-1)%26)+name;return name;}
-function excelSheet(rows){
-  const data=rows.map((row,r)=>`<row r="${r+1}">${row.map((value,c)=>{
-    const ref=excelColumn(c)+(r+1),style=r===0?1:0;
-    return typeof value==="number"&&Number.isFinite(value)?`<c r="${ref}" s="${style}"><v>${value}</v></c>`:`<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${excelXML(value)}</t></is></c>`;
-  }).join("")}</row>`).join("");
-  const cols=rows[0]?.map((_,i)=>`<col min="${i+1}" max="${i+1}" width="${i===0?25:32}" customWidth="1"/>`).join("")||"";
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${cols}</cols><sheetData>${data}</sheetData></worksheet>`;
-}
-function zipWorkbook(files){
-  const encoder=new TextEncoder(),chunks=[],directory=[];let offset=0;
-  const crc=bytes=>{let c=0xffffffff;for(const byte of bytes){c^=byte;for(let bit=0;bit<8;bit++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^0xffffffff)>>>0;};
-  for(const [name,content] of files){
-    const filename=encoder.encode(name),data=encoder.encode(content),checksum=crc(data);
-    const local=new Uint8Array(30+filename.length),v=new DataView(local.buffer);
-    v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(12,33,true);
-    v.setUint32(14,checksum,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,filename.length,true);local.set(filename,30);
-    chunks.push(local,data);
-    const central=new Uint8Array(46+filename.length),d=new DataView(central.buffer);
-    d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint16(14,33,true);
-    d.setUint32(16,checksum,true);d.setUint32(20,data.length,true);d.setUint32(24,data.length,true);d.setUint16(28,filename.length,true);d.setUint32(42,offset,true);central.set(filename,46);
-    directory.push(central);offset+=local.length+data.length;
-  }
-  const size=directory.reduce((sum,item)=>sum+item.length,0),end=new Uint8Array(22),e=new DataView(end.buffer);
-  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,offset,true);
-  const out=new Uint8Array(offset+size+22);let position=0;
-  for(const part of [...chunks,...directory,end]){out.set(part,position);position+=part.length;}
-  return out;
-}
-function buildExcelWorkbook(){
-  const raw=liveHardware,rows=rfidAttempts(raw),counts=attemptCounts(rows),s=DashboardState;
-  const sheets=[
-    ["Overview",[["Metric","Value"],["Export generated (UTC)",new Date().toISOString()],["Source",raw?.bootId==="local-preview"?"LOCAL PREVIEW - SAMPLE DATA":"ESP32 telemetry snapshot"],["Connection status",s.meta.link],["Last received (UTC)",s.meta.lastUpdate?new Date(s.meta.lastUpdate).toISOString():"Unknown"],["Controller boot ID",raw?.bootId||"Unknown"],["Device uptime (seconds)",s.meta.uptimeSec],["Device scan counter (this boot)",raw?.card.sequence??"Unknown"],["RFID events in retained log",rows.length],["Admin recognized",counts.admin_recognized],["Employee recognized",counts.employee_recognized],["Card denied",counts.access_denied],["Unclassified RFID",counts.unclassified],["Count scope","Available log only; firmware retains up to 32 events across all types. Not lifetime totals."],["Event time reference","Seconds since controller boot, not wall clock"],["USB identification and hardware control",raw?.usbHost?.ready?"MAX3421E identification; physical routing simulated":"Host unavailable; physical routing simulated"],["INA219 voltage (V)",s.power.volts??"Sensor unavailable."],["INA219 current (mA)",s.power.milliamps??"Sensor unavailable."],["INA219 power (mW)",s.power.milliwatts??"Sensor unavailable."],["USB card policy","Admin card enrolls; employee card authorizes approved USB; physical access simulated"]]],
-    ["RFID attempts",[["Event ID","Uptime (seconds)","Card UID","Name","Role","Recognition outcome","Event message"],...rows.map(r=>[r.id,r.uptimeSeconds,r.uid,r.name,r.role,r.outcome,r.message])]],
-    ["Activity log",[["Event ID","Uptime (seconds)","Kind","Message"],...(raw?.log||[]).map(e=>[e.id??"",Number.isFinite(e.atMs)?e.atMs/1000:"",e.kind,e.message])]],
-    ["Registered cards",[["UID","Owner","Role","Enabled"],...liveCards.map(c=>[c.uid,c.owner,c.role,c.enabled?"Yes":"No"])]],
-    ["Device decisions",[["Time","Decision","VID","PID","Product","Serial","Interfaces","Decided by","Reason"],...listHistory().map(r=>[new Date(r.at).toISOString(),r.decision,r.vid,r.pid,r.product,r.serial,r.interfaces,r.by,r.reason])]]
-  ];
-  const types=sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("");
-  const files=[
-    ["[Content_Types].xml",`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${types}</Types>`],
-    ["_rels/.rels",'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
-    ["xl/workbook.xml",`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map(([name],i)=>`<sheet name="${excelXML(name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
-    ["xl/_rels/workbook.xml.rels",`<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
-    ["xl/styles.xml",'<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF20303E"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
-    ...sheets.map(([,values],i)=>[`xl/worksheets/sheet${i+1}.xml`,excelSheet(values)])
-  ];
-  return zipWorkbook(files);
-}
-$("btnExcel").addEventListener("click",()=>{
-  if(!authenticatedSession || !liveHardware || presentationMode) return;
-  try{
-    const blob=new Blob([buildExcelWorkbook()],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-    const url=URL.createObjectURL(blob),link=document.createElement("a");
-    link.href=url;link.download="ZeroTrustUSB-"+new Date().toISOString().replace(/[:.]/g,"-")+".xlsx";
-    document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
-    setText($("excelFeedback"),"Excel workbook downloaded: overview, recorded RFID attempts, activity log, registered cards, and device decisions. Counts cover the available snapshot.");
-  }catch(error){setText($("excelFeedback"),"Excel export failed: "+error.message);}
-});
-function buildLogText(){
-  const s=DashboardState;
-  const L=[];
-  L.push("ZeroTrustUSB - live log export");
-  L.push("Generated: "+new Date().toLocaleString());
-  L.push("RFID, RGB and enclosure light telemetry are live; INA219 power telemetry is live; USB hardware control is not integrated. Event times are uptime.");
-  L.push("");
-  L.push("DEVICE ACTIVITY (timestamps are elapsed uptime, not wall clock)");
-  if(!s.log.length) L.push("  (no events)");
-  s.log.forEach(e=>L.push("  +"+fmtUptime(e.tSec)+"  ["+e.level.toUpperCase()+"]  "+e.msg));
-  L.push("");
-  L.push("ADMINISTRATIVE LOG (elapsed time since boot)");
-  const a=ADMIN_SOURCE.listAudit();
-  if(!a.length) L.push("  (no events)");
-  a.forEach(e=>L.push("  "+"+"+fmtUptime(e.at/1000)+"  ["+e.kind.toUpperCase()+"]  "+e.msg+" - "+e.by));
-  L.push("");
-  L.push("DEVICE DECISIONS");
-  const h=listHistory();
-  if(!h.length) L.push("  (no decisions)");
-  h.forEach(r=>L.push("  "+new Date(r.at).toLocaleString()+"  "+r.decision.toUpperCase()+
-    "  "+r.vid+"/"+r.pid+"  "+r.product+"  by "+r.by+(r.reason?"  ("+r.reason+")":"")));
-  return L.join("\n");
-}
-
-$("btnPrintLogs").addEventListener("click",()=>{ window.print(); });
-
-$("btnEmailLogs").addEventListener("click",()=>{
-  const body=buildLogText();
-  const subject="ZeroTrustUSB live log export";
-  const href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
-  if(href.length>1800){
-    const short=buildLogText().split("\n").slice(0,40).join("\n")+
-      "\n\n[Truncated for email. Use Print for the full log.]";
-    window.location.href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(short);
-  } else {
-    window.location.href=href;
-  }
-});
-
-/* ============================================================================
- * 11. SESSION AND PROCESS CONTROLS
- * ==========================================================================*/
-$("btnPause").addEventListener("click",async ()=>{
-  try{await authRequest("/api/demo/stop",{method:"POST"});await tick();feedback("Demo blink stopped. Real RFID and RGB remain live.");}
-  catch(e){feedback(e.message,"err");}
-});
-$("btnClearTamper").addEventListener("click",async ()=>{
-  $("btnClearTamper").disabled=true;
-  try {
-    await authRequest("/api/tamper/reset",{method:"POST"});
-    setText($("tamperFeedback"),"Tamper cleared. No USB access granted.");
-  } catch(error) { setText($("tamperFeedback"),error.message); }
-  await tick();
-});
-for(const [id,action] of [["audioTone","tone"],["audioFah","fah"],["audioNope","nope"],["audioApproved","approved"],["audioStop","stop"]]) {
-  $(id).addEventListener("click",async()=>{
-    try {
-      await authRequest("/api/audio/control",{method:"POST",body:new URLSearchParams({action})});
-      await tick();
-    } catch(error) { setText($("audioError"),error.message); }
-  });
-}
-for(const [id,action] of [["btnRequestUsbSimulation","request"],["btnStartUsbSimulation","start"],["btnRejectUsbSimulation","reject"],["btnStopUsbSimulation","stop"]]) {
-  $(id).addEventListener("click",async ()=>{
-    $(id).disabled=true;
-    try {
-      const path=action==="reject"?"/api/usb/reject":"/api/usb/simulation/"+action;
-      await authRequest(path,{method:"POST",body:new URLSearchParams({requestId:String(liveHardware?.usb.requestId)})});
-      setText($("usbSimFeedback"),action==="request"?"Simulated device awaiting browser admin approval. The ring follows actual USB/card state.":
-        action==="start"?"Simulated USB approved and connected. Cover the light sensor to test tamper cutoff.":
-        action==="reject"?"Simulated device denied. Ring red. No real USB hardware controlled.":"Simulated USB disconnected. Power OFF (simulation).");
-    } catch(error) { setText($("usbSimFeedback"),error.message); }
-    await tick();
-  });
-}
-$("btnResume").addEventListener("click",()=>tick());
-$("btnResetCard").addEventListener("click",async ()=>{
-  try{await authRequest("/api/card/reset",{method:"POST"});await tick();feedback("Last card scan reset.");}
-  catch(e){feedback(e.message,"err");}
-});
-$("btnEndSession").disabled=true;
-$("btnEmergency").disabled=true;
-
-$("btnSignOutTop").addEventListener("click",async ()=>{
-  if(confirm("Sign out of the dashboard?")) await closeGate();
-});
-
-/* boot */
-function applyAppearance(){
-  const light=lsRead("ztusb.appearance","dark")==="light";
-  document.documentElement.dataset.theme=light?"light":"dark";
-  setText($("btnAppearance"),light?"Evening view":"Daylight view");
-  $("btnAppearance").setAttribute("aria-pressed",String(light));
-  $("btnAppearance").setAttribute("aria-label",light?"Switch to evening appearance":"Switch to daylight appearance");
-  const systemReduced=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches===true;
-  const off=systemReduced||lsRead("ztusb.motionOff",false)===true;
-  document.body.classList.toggle("motion-off",off);
-  $("btnMotion").disabled=systemReduced;
-  $("btnMotion").setAttribute("aria-pressed",String(!off));
-  setText($("btnMotion"),systemReduced?"Motion off · system":off?"Motion off":"Motion on");
-  drawChart(DashboardState.power.history);
-}
-$("btnAppearance").addEventListener("click",()=>{
-  lsWrite("ztusb.appearance",document.documentElement.dataset.theme==="light"?"dark":"light");applyAppearance();
-});
-$("btnMotion").addEventListener("click",()=>{
-  lsWrite("ztusb.motionOff",lsRead("ztusb.motionOff",false)!==true);applyAppearance();
-});
-if(typeof document.querySelector==="function"){
-  applyAppearance();
-  window.matchMedia?.("(prefers-reduced-motion: reduce)").addEventListener?.("change",applyAppearance);
-  const grid=document.querySelector("main>.grid");
-  grid.prepend($("h-rfid").closest(".card"));
-  $("h-state").closest(".card").className="card col-12";
-  $("h-state").closest(".card").after($("h-power").closest(".card"));
-  $("hardwareGrid").append($("h-usb").closest(".card"));
-  for(const id of ["h-ctl","h-admin","h-hist"]) $(id).closest(".card").classList.add("operator-only");
-}
-function renderScanFeature(){
-  const raw=liveHardware,fresh=DashboardState.meta.link==="live" && !!raw;
-  const colour=raw?.rgb.colour||"OFF";
-  const rgb={BLUE:"#0000ff",GREEN:"#00ff00",RED:"#ff0000",YELLOW:"#ffff00",OFF:"#34434c"}[colour]||"#34434c";
-  setText($("summaryScans"),raw?.card.sequence);
-  setText($("summaryReader"),!raw?"Waiting":raw.reader.ready?fresh?"RFID ready":"RFID last known ready":"Reader fault");
-  setText($("summaryDenials"),raw?attemptCounts(rfidAttempts(raw)).access_denied:null);
-  const ring=$("readerRing");
-  ring.className="reader-ring"+(!fresh||!raw?.reader.ready?" unavailable":"");
-  ring.style.borderColor=fresh?rgb:"#71828a";
-  ring.style.boxShadow=fresh&&colour!=="OFF"?"0 0 25px "+rgb+"33, inset 0 0 18px "+rgb+"11":"none";
-  ring.setAttribute("aria-label",!raw?"RGB status unknown":(fresh?"Reported physical RGB ring: ":"Last known RGB ring: ")+colour);
-  setText($("ringCaption"),!raw?"PHYSICAL RING · UNKNOWN":(fresh?"PHYSICAL RING · ":"LAST KNOWN · ")+colour);
-  setText($("scanFreshness"),!raw?"Awaiting telemetry":!fresh?"Last known reading":!raw.reader.ready?"Reader fault":raw.bootId==="local-preview"?"Sample readings":"Live hardware");
-  $("scanFreshness").className="badge "+(raw&&!raw.reader.ready?"err":!fresh&&raw?"warn":"idle");
-  if(fresh&&previousScan?.boot===raw.bootId&&raw.card.sequence>previousScan.sequence&&ring.parentElement){
-    const art=ring.parentElement.parentElement;art.className="scan-art scan-pulse";
-    setTimeout(()=>{art.className="scan-art";},600);
-  }
-  if(raw) previousScan={boot:raw.bootId,sequence:raw.card.sequence};
-  setText($("sidebarUser"),presentationMode?"Presenter":authenticatedSession?.name||"Administrator");
-}
-$("btnPresentation").addEventListener("click",()=>{
-  presentationMode=!presentationMode;
-  document.body.classList.toggle("presentation-mode",presentationMode);
-  $("presentationNote").hidden=!presentationMode;
-  $("btnPresentation").setAttribute("aria-pressed",String(presentationMode));
-  setText($("btnPresentation"),presentationMode?"Exit presentation":"Presentation mode");
-  setText($("excelFeedback"),"");
-  if(presentationMode) $("hardwareDetails").open=false;
-  render(DashboardState);renderAdmin();queueNavigationUpdate();
-});
-const navLinks=document.querySelectorAll(".sidebar nav a");
-const navSections=Array.from(navLinks,link=>({
-  link,
-  section:document.getElementById(link.getAttribute("href").slice(1))?.closest(".card")
-})).filter(item=>item.section);
-let navigationFrame=0;
-let navigationIntentUntil=0;
-function setActiveNavigation(target){
-  navLinks.forEach(item=>{
-    const active=item.getAttribute("href")===target;
-    item.classList.toggle("active",active);
-    if(active) item.setAttribute("aria-current","location");
-    else item.removeAttribute("aria-current");
-  });
-}
-function syncNavigation(){
-  if(navSections.length){
-    const disclosure=document.getElementById((location.hash||"#h-state").slice(1))?.closest("details");
-    if(disclosure) disclosure.open=true;
-  }
-  setActiveNavigation(location.hash||"#h-state");
-}
-function updateNavigationFromScroll(){
-  navigationFrame=0;
-  if($("appShell").hidden || !navSections.length || Date.now()<navigationIntentUntil) return;
-  const readingLine=Math.min(180,window.innerHeight*.25);
-  let candidates=[navSections[0]],latestTop=-Infinity;
-  navSections.forEach(item=>{
-    if(!item.section.getClientRects().length) return;
-    const top=item.section.getBoundingClientRect().top;
-    if(top>readingLine) return;
-    if(top>latestTop+2){ candidates=[item]; latestTop=top; }
-    else if(Math.abs(top-latestTop)<=2) candidates.push(item);
-  });
-  // The bottom of the page may prevent the final card from reaching the reading line.
-  if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-3){
-    const visible=navSections.filter(item=>item.section.getClientRects().length);
-    if(visible.length) candidates=[visible[visible.length-1]];
-  }
-  // Desktop cards can share a row: retain the user's choice while that row is current.
-  const selected=candidates.find(item=>item.link.classList.contains("active"))||candidates[0];
-  setActiveNavigation(selected.link.getAttribute("href"));
-}
-function queueNavigationUpdate(){
-  if(!navSections.length || navigationFrame) return;
-  navigationFrame=window.requestAnimationFrame(updateNavigationFromScroll);
-}
-navLinks.forEach(link=>link.addEventListener("click",()=>{
-  const section=document.getElementById(link.getAttribute("href").slice(1));
-  const disclosure=section?.closest("details");if(disclosure) disclosure.open=true;
-  navigationIntentUntil=Date.now()+1200;
-  setActiveNavigation(link.getAttribute("href"));
-  // Preserve the selected item during native smooth anchor scrolling.
-  setTimeout(queueNavigationUpdate,1250);
-}));
-window.addEventListener("hashchange",syncNavigation);
-window.addEventListener("scroll",queueNavigationUpdate,{passive:true});
-window.addEventListener("resize",queueNavigationUpdate);
-window.addEventListener("scrollend",()=>{navigationIntentUntil=0;queueNavigationUpdate();});
-function resumeScrollNavigation(){navigationIntentUntil=0;queueNavigationUpdate();}
-window.addEventListener("wheel",resumeScrollNavigation,{passive:true});
-window.addEventListener("touchstart",resumeScrollNavigation,{passive:true});
-window.addEventListener("keydown",event=>{
-  if(["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"," "].includes(event.key) && !event.target.closest("input,select,textarea")) resumeScrollNavigation();
-});
-syncNavigation();
-$("navSearch").addEventListener("input",()=>{
-  const query=$("navSearch").value.trim().toLowerCase();
-  let matches=0;
-  navLinks.forEach(link=>{
-    link.hidden=!link.textContent.toLowerCase().includes(query);
-    if(!link.hidden) matches++;
-  });
-  $("navSearchEmpty").hidden=matches>0;
-});
-// Start only after all data sources and event handlers are initialized.
-render(DashboardState);
-renderAdmin();
-tick();
-setInterval(tick, 1000);
-restoreSession();
+async function refresh(){if(!session||refreshing)return;refreshing=true;try{live=await authRequest('/api/state');if(cardRevision!==live.registryRevision||!cards.length)await loadCards();render();}catch(e){renderRing(null);text('sysState','Connection unavailable');text('gateErr',e.message);for(const id of['btnApprove','btnReject','usbApprovePending','usbRejectPending','btnAddCard','btnAddPolicy','cardDenyNext'])if($(id))$(id).disabled=true;}finally{refreshing=false;}}
+$('btnResume').onclick=()=>refresh();
+$('gateForm').addEventListener('submit',async e=>{e.preventDefault();$('gateSubmit').disabled=true;try{openView(await post('/api/login',{username:$('gUser').value.trim(),password:$('gPass').value}));$('gPass').value='';text('gateErr','');}catch(err){feedback('gateErr',err);}finally{$('gateSubmit').disabled=false;}});
+$('btnSignOut').addEventListener('click',async()=>{try{await post('/api/logout');closeView();}catch(e){feedback('gateErr',e);}});
+document.querySelectorAll('.tabs [role="tab"]').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.tabs [role="tab"]').forEach(t=>{const on=t===tab;t.setAttribute('aria-selected',String(on));$(t.getAttribute('aria-controls')).hidden=!on;});}));
+$('btnAddCard').onclick=()=>cardMutation('add',{uid:$('cUid').value,name:$('cOwner').value,role:$('cRole').value});
+$('provisionAdmin').onclick=()=>{if(confirm('Arm explicit first-admin setup for this exact UID? Remove and retap that card to save.'))act('/api/cards/provision',{uid:$('cUid').value,name:$('cOwner').value,confirm:'FIRST_ADMIN'},'cardErr');};
+$('cardSearch').oninput=renderCards;$('policySearch').oninput=renderUsbRecords;
+$('btnAddPolicy').onclick=()=>act('/api/usb/approvals/add',{fingerprint:$('pFingerprint').value,vid:$('pVid').value,pid:$('pPid').value,serial:$('pSerial').value},'policyErr');
+for(const[id,action]of[['btnApprove','approve'],['usbApprovePending','approve'],['btnReject','reject'],['usbRejectPending','reject'],['btnRevoke','session/revoke'],['cardDenyNext','card-deny']])$(id).onclick=()=>{if(!live)return;const insertion=live.authorization.insertion;act('/api/usb/'+action,{insertion});};
+for(const[id,action]of[['audioTone','beep'],['audioFah','fah'],['audioNope','nope'],['audioApproved','approved'],['audioStop','stop'],['audioVoice','voice'],['audioMute','toggle_mute'],['audioRepeat','repeat']])$(id).onclick=()=>act('/api/speaker',{action},'audioError');
+$('audioVolume').oninput=()=>{editingVolume=true;text('audioGain',$('audioVolume').value+'%');};$('audioVolume').onchange=async()=>{try{await post('/api/speaker',{volume:$('audioVolume').value});}catch(e){feedback('audioError',e);}finally{editingVolume=false;refresh();}};
+$('btnResetCard').onclick=()=>act('/api/rfid/clear',{},'liveRfidNote');
+$('btnExport').disabled=false;$('btnExport').onclick=()=>{const blob=new Blob([JSON.stringify({cards,approvedDevices:live?.approvedDevices||[]},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ZeroTrustUSB-records.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+for(const id of['fileImport','btnReset','btnClearAudit','resetProtection','btnClearTamper','btnExcel','btnPresentation'])if($(id)){$(id).disabled=true;$(id).title='Unavailable in this firmware; saved data is preserved';}
+document.querySelectorAll('[data-ctl],#inspectionStart,#inspectionStop').forEach(b=>{b.disabled=true;b.title='Physical USB/power control unverified and disabled';});
+text('cfgErr','Import/reset disabled to preserve saved roles. USB records require a full real descriptor fingerprint; VID/PID alone cannot recreate it.');
+const banner=document.querySelector('.demo-banner');if(banner){const strong=banner.querySelector('strong'),span=banner.querySelector('span');if(strong)strong.textContent='LIVE RFID + LIGHT + AUDIO';if(span)span.textContent='USB computer passthrough/TPS2116 unverified. No simulated insertion or hardware success.';}
+authRequest('/api/session').then(openView).catch(()=>closeView());setInterval(refresh,750);
 
 </script>
 </body>

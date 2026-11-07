@@ -1,0 +1,13 @@
+{
+  "bodies": 102,
+  "source": "Adafruit_CAD_Parts/5858 USB Host FeatherWing",
+  "scaled": false,
+  "source_bbox_mm": [
+    -0.41374,
+    0,
+    0,
+    50.8,
+    22.86,
+    8.5
+  ]
+}

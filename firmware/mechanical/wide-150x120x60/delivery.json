@@ -1,0 +1,13 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v72",
+  "saved": true,
+  "archive": "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\wide-150x120x60\\ZeroTrustUSB_150x120x60_RFID_PROVISIONAL_EDITABLE.f3d",
+  "bytes": 553671,
+  "RFID_body_mm": [
+    59.9,
+    39.7,
+    2
+  ],
+  "shown_view": "Lid and display hidden; opaque green RFID; main PCB temporarily transparent for inspection",
+  "connection_space_hidden": true
+}

@@ -1,0 +1,25 @@
+{
+  "target_id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v106",
+  "continuous_withdrawal_mm": [
+    0,
+    8
+  ],
+  "direction": "case -Y; lid and two rear-wall screws removed",
+  "swept_containing_prism_mm": [
+    [
+      58.00000000000001,
+      69.8,
+      31.500000000000004
+    ],
+    [
+      92.30000000000001,
+      117.0,
+      43.77000000000001
+    ]
+  ],
+  "boundary_candidates": [],
+  "inside_solid_seeds": [],
+  "fixed_bodies_requiring_face_test": 1,
+  "method": "Conservative face bounding boxes exclude every fixed-solid boundary from the open swept prism; outside point containment verifies the free-space region. No reused transient wrappers or expensive Boolean sweeps."
+}

@@ -1,0 +1,39 @@
+{
+  "source": "https://github.com/RaspbianFrance/rfid-rc522",
+  "file": "rc522-rfid.step",
+  "license": "GPL-3.0",
+  "manufacturer_model": false,
+  "exact_purchased_model_verified": false,
+  "scaled": false,
+  "community_board_mm": [
+    59.9,
+    39.2,
+    1.5
+  ],
+  "user_documented_reference_mm": [
+    59.9,
+    39.7,
+    2
+  ],
+  "community_overall_depth_mm": 8.3,
+  "board_width_difference_mm": 0.5,
+  "board_thickness_difference_mm": 0.5,
+  "header_geometry": "Community right-angle 8-pin header; physical match unverified",
+  "closed_bounds_mm": {
+    "min": [
+      45.05,
+      3.499999999999997,
+      10.25
+    ],
+    "max": [
+      104.95000000000002,
+      11.799999999999997,
+      49.45
+    ]
+  },
+  "hidden_fit_reference_retained": true,
+  "collisions": [],
+  "lid_removal_clear": true,
+  "timeline_messages": [],
+  "other_modules_fit_unverified": true
+}

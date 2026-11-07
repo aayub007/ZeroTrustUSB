@@ -1,0 +1,12 @@
+{
+    "cad_commit":  "c128bceb1f96b6ea8b68f250bda986ba85da24ea",
+    "cad_file":  {
+                     "path":  "4090 USB C Breakout/4090 USB C Breakout.step",
+                     "sha":  "0c5b52a5000cad6fd1f42b74e3660ea18d899109"
+                 },
+    "pcb_commit":  "7973099481a65c3ff5689a037ec01d45db234d2c",
+    "pcb_file":  {
+                     "path":  "Adafruit TS3USB30 USB 1 to 2 Switch.brd",
+                     "sha":  "bcef181d70d9c66021b76299354db43411eaa732"
+                 }
+}

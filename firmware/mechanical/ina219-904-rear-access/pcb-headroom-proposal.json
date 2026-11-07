@@ -1,0 +1,49 @@
+{
+  "proposed_clearance_mm": 25,
+  "clearance_user_approval_pending": false,
+  "pcb_top_mm": 12.600000000000001,
+  "current_case_mm": [
+    150,
+    120,
+    60
+  ],
+  "proposed_case_mm": [
+    150,
+    120,
+    85
+  ],
+  "current_minimum_gaps_mm": {
+    "Click_tie": 8.600000000000005,
+    "INA_board": 9.399999999999999,
+    "USB_host_lowest_modeled_body": 7.399999999999999,
+    "USB_entry_cradle": 18.400000000000006,
+    "USB_switch_carrier": 18.900000000000002
+  },
+  "proposed_parameter_values_mm": {
+    "closed_height": 85,
+    "click_z": 41,
+    "ina_board_bottom_z": 38.5,
+    "host_origin_z": 43,
+    "entry_usb_origin_z": 42,
+    "switch_z": 46.5,
+    "rear_pc_usb_z": 62,
+    "rear_esp_usb_z": 62,
+    "rear_power_z": 45
+  },
+  "proposed_minimum_gaps_mm": {
+    "Click_tie": 25.6,
+    "INA_board": 25.9,
+    "USB_host": 30.4,
+    "USB_entry_cradle": 26.4,
+    "USB_switch_carrier": 26.4
+  },
+  "changes_applied": true,
+  "no_extra_reference_solid_created": true,
+  "user_approved": true,
+  "approved_clearance_mm": 25,
+  "final_case_mm": [
+    150.0,
+    120.0,
+    85.0
+  ]
+}

@@ -1,0 +1,42 @@
+﻿[
+    {
+        "name":  "Adafruit INA219 STEMMA QT.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/master/Adafruit%20INA219%20STEMMA%20QT.brd",
+        "sha":  "4c60c98544b16fe8dcfce5438e8d1b2c92816882"
+    },
+    {
+        "name":  "Adafruit INA219 STEMMA QT.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/master/Adafruit%20INA219%20STEMMA%20QT.sch",
+        "sha":  "09f3a3a0f80132d33d8075397707458864964d3e"
+    },
+    {
+        "name":  "Adafruit_INA219_CurPowerMonitor.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/master/Adafruit_INA219_CurPowerMonitor.brd",
+        "sha":  "c4d9b3c04163a502317763e1176650bea9d4519d"
+    },
+    {
+        "name":  "Adafruit_INA219_CurPowerMonitor.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/master/Adafruit_INA219_CurPowerMonitor.sch",
+        "sha":  "2ad69ecfc57f45c95152190da66eb076af8f6d52"
+    },
+    {
+        "name":  "INA219 FeatherWing.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/master/INA219%20FeatherWing.brd",
+        "sha":  "9eda3eb499d72d8a8638c9a094af87ced5dd6577"
+    },
+    {
+        "name":  "INA219 FeatherWing.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/master/INA219%20FeatherWing.sch",
+        "sha":  "77e5674e1190e0c41ff7a22f725591601843f93a"
+    },
+    {
+        "name":  "README.md",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-INA219-Current-Sensor-PCB/master/README.md",
+        "sha":  "69d157b9c11ccddd406889f579c6708e60b83be9"
+    },
+    {
+        "name":  "assets",
+        "download_url":  null,
+        "sha":  "7dd5503e2f4445ced2151d0967eba450b0a295a8"
+    }
+]

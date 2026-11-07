@@ -1,0 +1,15 @@
+{
+  "case_height_mm": 85.0,
+  "checked_source_parts": [
+    "Board (1)",
+    "User_Library-PinHeaderX5-1_PinHeaderX5_Body_1",
+    "User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1",
+    "User_Library-PinHeaderX5-1_PinHeaderX5_Body_1",
+    "User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1",
+    "User_Library-PinHeaderX5-1_PinHeaderX5_Body_1",
+    "User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1",
+    "User_Library-PinHeaderX5-1_PinHeaderX5_Body_1",
+    "User_Library-PinHeaderX5-1_PinHeaderX5_Pins_1"
+  ],
+  "interferences": []
+}

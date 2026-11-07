@@ -1,0 +1,27 @@
+{
+  "leads": [
+    {
+      "component": "Speaker_Red_Lead_VO_PLUS_InsulationOD_UNMEASURED",
+      "insulated_path_length_mm": 59.39920206190004,
+      "illustrative_bare_end_mm": 1.8,
+      "minimum_sampled_centerline_radius_mm": 2.8945255488959734,
+      "exact_service_loop_arc_radius_mm": 3,
+      "termination": "VO+",
+      "source_and_termination_locations_unverified": true
+    },
+    {
+      "component": "Speaker_Black_Lead_VO_MINUS_NOT_GND_InsulationOD_UNMEASURED",
+      "insulated_path_length_mm": 57.87291357567929,
+      "illustrative_bare_end_mm": 1.8,
+      "minimum_sampled_centerline_radius_mm": 2.945575622154915,
+      "exact_service_loop_arc_radius_mm": 3,
+      "termination": "VO-; not GND",
+      "source_and_termination_locations_unverified": true
+    }
+  ],
+  "assumed_wire_OD_mm": 1,
+  "nominal_listing_lead_length_mm": 80,
+  "termination": "Bare leads into source-polarity amplifier output screw terminal; user delegated choice. Actual plug removal is an assembly step only.",
+  "native_path_and_pipe_features": true,
+  "physical_interfaces_unmeasured": true
+}

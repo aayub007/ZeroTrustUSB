@@ -1,0 +1,322 @@
+{
+  "outline": [
+    {
+      "x1": "0",
+      "y1": "17.78",
+      "x2": "0",
+      "y2": "2.54",
+      "width": "0",
+      "layer": "20"
+    },
+    {
+      "x1": "0",
+      "y1": "2.54",
+      "x2": "2.54",
+      "y2": "0",
+      "width": "0",
+      "layer": "20",
+      "curve": "90"
+    },
+    {
+      "x1": "2.54",
+      "y1": "0",
+      "x2": "22.86",
+      "y2": "0",
+      "width": "0",
+      "layer": "20"
+    },
+    {
+      "x1": "22.86",
+      "y1": "0",
+      "x2": "25.4",
+      "y2": "2.54",
+      "width": "0",
+      "layer": "20",
+      "curve": "90"
+    },
+    {
+      "x1": "25.4",
+      "y1": "2.54",
+      "x2": "25.4",
+      "y2": "17.78",
+      "width": "0",
+      "layer": "20"
+    },
+    {
+      "x1": "25.4",
+      "y1": "17.78",
+      "x2": "22.86",
+      "y2": "20.32",
+      "width": "0",
+      "layer": "20",
+      "curve": "90"
+    },
+    {
+      "x1": "22.86",
+      "y1": "20.32",
+      "x2": "2.54",
+      "y2": "20.32",
+      "width": "0",
+      "layer": "20"
+    },
+    {
+      "x1": "2.54",
+      "y1": "20.32",
+      "x2": "0",
+      "y2": "17.78",
+      "width": "0",
+      "layer": "20",
+      "curve": "90"
+    }
+  ],
+  "mounts": [
+    {
+      "element": "U$20",
+      "x": 2.54,
+      "y": 17.78,
+      "diameter": 2.5
+    },
+    {
+      "element": "U$21",
+      "x": 22.86,
+      "y": 17.78,
+      "diameter": 2.5
+    },
+    {
+      "element": "U$25",
+      "x": 2.54,
+      "y": 2.54,
+      "diameter": 2.5
+    },
+    {
+      "element": "U$27",
+      "x": 22.86,
+      "y": 2.54,
+      "diameter": 2.5
+    }
+  ],
+  "components": [
+    {
+      "name": "U1",
+      "library": "microbuilder",
+      "package": "SOT23-8",
+      "value": "INA219BIDCNT",
+      "x": "12.7",
+      "y": "6.985",
+      "smashed": "yes",
+      "rot": "R180"
+    },
+    {
+      "name": "C1",
+      "library": "microbuilder",
+      "package": "0603-NO",
+      "value": "0.1\u00b5F",
+      "x": "10.16",
+      "y": "7.112",
+      "smashed": "yes",
+      "rot": "R270"
+    },
+    {
+      "name": "A0",
+      "library": "microbuilder",
+      "package": "SOLDERJUMPER_REFLOW_NOPASTE",
+      "value": "",
+      "x": "20.955",
+      "y": "5.715",
+      "smashed": "yes",
+      "rot": "MR0"
+    },
+    {
+      "name": "A1",
+      "library": "microbuilder",
+      "package": "SOLDERJUMPER_REFLOW_NOPASTE",
+      "value": "",
+      "x": "20.955",
+      "y": "7.874",
+      "smashed": "yes",
+      "rot": "MR0"
+    },
+    {
+      "name": "JP1",
+      "library": "microbuilder",
+      "package": "1X06_ROUND_70",
+      "value": "",
+      "x": "12.7",
+      "y": "2.54",
+      "smashed": "yes"
+    },
+    {
+      "name": "R5",
+      "library": "microbuilder",
+      "package": "2512",
+      "value": "0.1/1% (PT2512FK-070R1L)",
+      "x": "12.7",
+      "y": "11.176",
+      "smashed": "yes"
+    },
+    {
+      "name": "J1",
+      "library": "microbuilder",
+      "package": "TERMBLOCK_1X2-3.5MM",
+      "value": "3.5mm",
+      "x": "12.7",
+      "y": "16.51",
+      "smashed": "yes",
+      "rot": "R180"
+    },
+    {
+      "name": "C2",
+      "library": "microbuilder",
+      "package": "0805-NO",
+      "value": "10uF",
+      "x": "8.382",
+      "y": "7.112",
+      "smashed": "yes",
+      "rot": "R270"
+    },
+    {
+      "name": "R6",
+      "library": "microbuilder",
+      "package": "RESPACK_4X0603",
+      "value": "10K",
+      "x": "16.51",
+      "y": "6.985",
+      "smashed": "yes",
+      "rot": "R270"
+    },
+    {
+      "name": "U$20",
+      "library": "microbuilder",
+      "package": "MOUNTINGHOLE_2.5_PLATED",
+      "value": "MOUNTINGHOLE2.5",
+      "x": "2.54",
+      "y": "17.78",
+      "smashed": "yes"
+    },
+    {
+      "name": "U$21",
+      "library": "microbuilder",
+      "package": "MOUNTINGHOLE_2.5_PLATED",
+      "value": "MOUNTINGHOLE2.5",
+      "x": "22.86",
+      "y": "17.78",
+      "smashed": "yes"
+    },
+    {
+      "name": "CONN3",
+      "library": "microbuilder",
+      "package": "JST_SH4",
+      "value": "STEMMA_I2C_QT",
+      "x": "22.86",
+      "y": "10.16",
+      "smashed": "yes",
+      "rot": "R90"
+    },
+    {
+      "name": "CONN4",
+      "library": "microbuilder",
+      "package": "JST_SH4",
+      "value": "STEMMA_I2C_QT",
+      "x": "2.54",
+      "y": "10.16",
+      "smashed": "yes",
+      "rot": "R270"
+    },
+    {
+      "name": "FID3",
+      "library": "microbuilder",
+      "package": "FIDUCIAL_1MM",
+      "value": "FIDUCIAL_1MM",
+      "x": "1.016",
+      "y": "5.461",
+      "smashed": "yes"
+    },
+    {
+      "name": "FID4",
+      "library": "microbuilder",
+      "package": "FIDUCIAL_1MM",
+      "value": "FIDUCIAL_1MM",
+      "x": "24.257",
+      "y": "14.986",
+      "smashed": "yes"
+    },
+    {
+      "name": "U$25",
+      "library": "microbuilder",
+      "package": "MOUNTINGHOLE_2.5_PLATED",
+      "value": "MOUNTINGHOLE2.5",
+      "x": "2.54",
+      "y": "2.54",
+      "smashed": "yes"
+    },
+    {
+      "name": "U$27",
+      "library": "microbuilder",
+      "package": "MOUNTINGHOLE_2.5_PLATED",
+      "value": "MOUNTINGHOLE2.5",
+      "x": "22.86",
+      "y": "2.54",
+      "smashed": "yes"
+    },
+    {
+      "name": "U$29",
+      "library": "microbuilder",
+      "package": "ADAFRUIT_3.5MM",
+      "value": "",
+      "x": "7.239",
+      "y": "6.985",
+      "smashed": "yes",
+      "rot": "R180"
+    },
+    {
+      "name": "U$30",
+      "library": "microbuilder",
+      "package": "PCBFEAT-REV-040",
+      "value": "",
+      "x": "6.223",
+      "y": "18.415",
+      "smashed": "yes",
+      "rot": "MR0"
+    },
+    {
+      "name": "U$31",
+      "library": "silks",
+      "package": "STEMMAQT",
+      "value": "",
+      "x": "22.479",
+      "y": "6.096",
+      "smashed": "yes",
+      "rot": "MR90"
+    },
+    {
+      "name": "U$32",
+      "library": "silks",
+      "package": "STEMMAQT",
+      "value": "",
+      "x": "3.048",
+      "y": "14.605",
+      "smashed": "yes",
+      "rot": "MR270"
+    },
+    {
+      "name": "D1",
+      "library": "microbuilder",
+      "package": "CHIPLED_0603_NOOUTLINE",
+      "value": "GREEN",
+      "x": "3.556",
+      "y": "14.351",
+      "smashed": "yes",
+      "rot": "R90"
+    },
+    {
+      "name": "R7",
+      "library": "microbuilder",
+      "package": "0603-NO",
+      "value": "10K",
+      "x": "5.588",
+      "y": "13.716",
+      "smashed": "yes",
+      "rot": "R90"
+    }
+  ]
+}

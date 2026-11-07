@@ -1,0 +1,149 @@
+<!-- ZeroTrustUSB: developed with ChatGPT assistance. Existing source credits and licenses remain applicable. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b10">
+  <title>Circuit Quest · Hardware Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="game-theme.css">
+  <link rel="stylesheet" href="arena.css">
+  <link rel="stylesheet" href="circuit-flow.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="circuit-background" aria-hidden="true">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs>
+        <path id="trace-a" pathLength="1000" d="M-40 96H210L278 164H500L570 234H655"/>
+        <path id="trace-b" pathLength="1000" d="M-30 250H135L208 323H353L413 383H595"/>
+        <path id="trace-c" pathLength="1000" d="M-40 468H205L277 540H435L508 467H630"/>
+        <path id="trace-d" pathLength="1000" d="M-30 753H142L225 670H389L469 590H619"/>
+        <path id="trace-e" pathLength="1000" d="M170 1040V881L247 804H483L558 729H696"/>
+        <path id="trace-f" pathLength="1000" d="M1640 95H1430L1360 165H1167L1090 242H942"/>
+        <path id="trace-g" pathLength="1000" d="M1640 310H1471L1395 386H1243L1181 448H968"/>
+        <path id="trace-h" pathLength="1000" d="M1640 526H1470L1390 606H1240L1165 531H940"/>
+        <path id="trace-i" pathLength="1000" d="M1640 790H1416L1336 710H1174L1100 636H970"/>
+        <path id="trace-j" pathLength="1000" d="M1440 1040V940L1334 834H1183L1113 764H949"/>
+        <path id="trace-k" pathLength="1000" d="M600-40V70L672 142V286"/>
+        <path id="trace-l" pathLength="1000" d="M987-40V58L907 138V290"/>
+        <path id="trace-m" pathLength="1000" d="M585 1040V875L676 784V701"/>
+        <path id="trace-n" pathLength="1000" d="M1025 1040V901L936 812V715"/>
+      </defs>
+      <g class="circuit-base"><use href="#trace-a"/><use href="#trace-b"/><use href="#trace-c"/><use href="#trace-d"/><use href="#trace-e"/><use href="#trace-f"/><use href="#trace-g"/><use href="#trace-h"/><use href="#trace-i"/><use href="#trace-j"/><use href="#trace-k"/><use href="#trace-l"/><use href="#trace-m"/><use href="#trace-n"/></g>
+      <g class="circuit-nodes"><circle cx="210" cy="96" r="5"/><circle cx="135" cy="250" r="5"/><circle cx="205" cy="468" r="5"/><circle cx="142" cy="753" r="5"/><circle cx="247" cy="804" r="5"/><circle cx="1430" cy="95" r="5"/><circle cx="1471" cy="310" r="5"/><circle cx="1470" cy="526" r="5"/><circle cx="1416" cy="790" r="5"/><circle cx="1334" cy="834" r="5"/><circle cx="672" cy="142" r="4"/><circle cx="907" cy="138" r="4"/></g>
+      <g class="circuit-chip"><rect x="718" y="405" width="166" height="176" rx="13"/><rect x="738" y="425" width="126" height="136" rx="5"/><path d="M744 388V405M772 388V405M801 388V405M830 388V405M859 388V405M744 581V598M772 581V598M801 581V598M830 581V598M859 581V598M701 432H718M701 462H718M701 492H718M701 522H718M701 552H718M884 432H901M884 462H901M884 492H901M884 522H901M884 552H901"/></g>
+      <g class="circuit-signals"><use href="#trace-a"/><use href="#trace-b"/><use href="#trace-c"/><use href="#trace-d"/><use href="#trace-e"/><use href="#trace-f"/><use href="#trace-g"/><use href="#trace-h"/><use href="#trace-i"/><use href="#trace-j"/><use href="#trace-k"/><use href="#trace-l"/><use href="#trace-m"/><use href="#trace-n"/></g>
+    </svg>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Circuit Quest home"><span class="brand-mark">CQ</span><span>CIRCUIT QUEST<small>THE BRASS VAULT / EXPERIMENT 01</small></span></a>
+    <nav aria-label="Views"><button id="player-tab" class="tab active" aria-pressed="true">Dashboard</button><button id="operator-tab" class="tab" aria-pressed="false">Tools & settings <span>↗</span></button></nav>
+    <span id="connection" class="status-pill">● BROWSER SIMULATION</span>
+  </header>
+  <div class="mode-note" id="mode-note">DEMO LAB <span>A browser simulation. No physical hardware is connected.</span></div>
+  <main id="player-view">
+    <div class="dashboard-heading"><div><span class="eyebrow"><span class="mini-diamond" aria-hidden="true">◆</span> LIVE ARENA / PHYSICAL ESCAPE ROOM</span><h1>CIRCUIT QUEST<span>_</span></h1><p>Crack the circuit. Beat your time. Claim the top spot.</p></div><div class="mission-seal"><span>04</span><div>LOCKS TO RELEASE<small>HARDWARE GAME · LIVE SCOREBOARD</small></div></div></div>
+    <section class="game-hud" aria-label="Four core game statistics">
+      <article><span class="hud-index">01 / CLOCK</span><small>MISSION TIME</small><strong id="hud-time">00:00.0</strong><p id="hud-time-note">Awaiting RFID session</p></article>
+      <article><span class="hud-index">02 / RUN</span><small>CURRENT SCORE</small><strong id="hud-score">0.0<span>s</span></strong><p id="hud-score-note">Time + hint penalties · lower wins</p></article>
+      <article><span class="hud-index">03 / RECORD</span><small id="hud-best-label">BEST SCORE</small><strong id="hud-best">—</strong><p id="hud-best-note">No completed runs yet</p></article>
+      <article><span class="hud-index">04 / LEADER</span><small>TOP PLAYER</small><strong id="hud-leader">Unclaimed</strong><p id="hud-leader-note">Finish a run to set the pace</p></article>
+    </section>
+    <div class="dashboard-stats"><article><small>SESSION STATE</small><strong id="summary-state">Standby</strong></article><article><small>PUZZLE PROGRESS</small><strong id="summary-progress">0 / 4</strong></article><article><small>DEVICE FAULTS</small><strong id="summary-faults">0</strong></article><article><small>MOVEMENT ALERTS</small><strong id="summary-alerts">0</strong></article></div>
+    <div class="game-layout">
+      <section class="vault-scene" aria-label="Physical vault status">
+        <div class="scene-heading"><span class="eyebrow">CQ—001 / VAULT STATUS</span><h1>The mechanism room.</h1><p>Physical vault status · telemetry visualization</p></div>
+        <div class="scene-orbit" aria-hidden="true"><span class="orbit-label">CIRCUIT QUEST · THE BRASS VAULT ·</span></div>
+        <div class="vault-frame" id="vault-frame">
+          <svg class="vault-art" viewBox="0 0 560 490" role="img" aria-labelledby="vault-title">
+            <title id="vault-title">A brass vault with four puzzle mechanisms and a hinged door</title>
+            <defs>
+              <linearGradient id="case" x2="1" y2="1"><stop stop-color="#727466"/><stop offset=".45" stop-color="#333b34"/><stop offset="1" stop-color="#141d19"/></linearGradient>
+              <linearGradient id="brass" x2=".8" y2="1"><stop stop-color="#f7db92"/><stop offset=".3" stop-color="#a97b39"/><stop offset=".5" stop-color="#e2bd72"/><stop offset="1" stop-color="#755127"/></linearGradient>
+              <radialGradient id="door-metal"><stop stop-color="#4a5146"/><stop offset=".75" stop-color="#292e27"/><stop offset="1" stop-color="#131b16"/></radialGradient>
+              <radialGradient id="inside"><stop stop-color="#efc980"/><stop offset=".45" stop-color="#82623b"/><stop offset="1" stop-color="#131915"/></radialGradient>
+              <filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="15" flood-opacity=".55"/></filter>
+              <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1H4" stroke="#fff" stroke-opacity=".025"/></pattern>
+            </defs>
+            <g class="circuit-traces" fill="none" stroke="#9b8659" stroke-opacity=".3" stroke-width="1">
+              <path d="M18 161H43L56 148H73M14 334H37L57 314H75M479 158H505L523 140H547M480 337H508L528 357H550"/>
+              <circle cx="18" cy="161" r="4"/><circle cx="14" cy="334" r="4"/><circle cx="547" cy="140" r="4"/><circle cx="550" cy="357" r="4"/>
+              <path d="M186 29H370M277 12V42M190 462H363M277 450V478"/>
+              <circle cx="277" cy="245" r="224" stroke-dasharray="2 16"/>
+            </g>
+            <ellipse cx="280" cy="440" rx="211" ry="22" fill="#090e0b" opacity=".55"/>
+            <g filter="url(#shadow)">
+              <path d="M64 94L101 58H461L494 91V419L464 440H88L64 418Z" fill="#101713" stroke="#65705c" stroke-width="2"/>
+              <rect x="77" y="76" width="400" height="351" rx="22" fill="url(#case)" stroke="#a19471" stroke-width="3"/>
+              <rect x="94" y="94" width="366" height="314" rx="15" fill="#131b16" stroke="#111a15" stroke-width="8"/>
+              <rect x="108" y="106" width="338" height="289" rx="10" fill="url(#inside)"/>
+              <text x="277" y="257" text-anchor="middle" fill="#f3d697" font-family="monospace" font-size="24">LID OPEN</text>
+              <g id="vault-door">
+                <rect x="103" y="103" width="347" height="298" rx="12" fill="url(#door-metal)" stroke="url(#brass)" stroke-width="5"/>
+                <rect x="115" y="115" width="323" height="274" rx="8" fill="url(#grain)" stroke="#7c795b"/>
+                <path d="M132 139h48m-48 0v43M420 139h-48m48 0v43M132 365h48m-48 0v-43M420 365h-48m48 0v-43" stroke="#aa8a4e" stroke-width="2" fill="none"/>
+                <g fill="#bc9b62" stroke="#352b1d" stroke-width="2"><circle cx="125" cy="125" r="5"/><circle cx="428" cy="125" r="5"/><circle cx="125" cy="379" r="5"/><circle cx="428" cy="379" r="5"/></g>
+                <g id="vault-wheel" transform="translate(277 245)">
+                  <circle r="91" fill="#111a15" stroke="url(#brass)" stroke-width="8"/>
+                  <circle r="78" fill="#29332a" stroke="#716c4c" stroke-width="2"/>
+                  <circle r="62" fill="none" stroke="#7e744b" stroke-dasharray="2 8" stroke-width="8"/>
+                  <g id="wheel-spokes" stroke="url(#brass)" stroke-width="13" stroke-linecap="round"><path d="M0-57V57M-57 0H57M-40-40L40 40M-40 40L40-40"/></g>
+                  <circle r="26" fill="url(#brass)" stroke="#e0be77" stroke-width="2"/>
+                  <circle r="17" fill="#283126"/><path d="M-6-5L0-10L6-5V5L0 10L-6 5Z" fill="#c6a062"/>
+                </g>
+                <g class="mechanism" id="mechanism-0"><rect x="166" y="119" width="39" height="18" rx="4"/><circle cx="185" cy="128" r="4"/></g>
+                <g class="mechanism" id="mechanism-1"><rect x="407" y="205" width="18" height="39" rx="4"/><circle cx="416" cy="224" r="4"/></g>
+                <g class="mechanism" id="mechanism-2"><rect x="348" y="367" width="39" height="18" rx="4"/><circle cx="367" cy="376" r="4"/></g>
+                <g class="mechanism" id="mechanism-3"><rect x="127" y="267" width="18" height="39" rx="4"/><circle cx="136" cy="286" r="4"/></g>
+                <rect x="235" y="349" width="83" height="22" rx="2" fill="url(#brass)"/>
+                <text x="277" y="364" text-anchor="middle" fill="#372c1c" font-family="monospace" font-size="10" letter-spacing="2">CQ — 001</text>
+              </g>
+              <g fill="url(#brass)" stroke="#3e3727" stroke-width="2"><rect x="91" y="145" width="19" height="45" rx="5"/><rect x="91" y="312" width="19" height="45" rx="5"/></g>
+            </g>
+          </svg>
+          <div class="vault-caption"><span id="latch-caption">LATCH COMMAND · LOCK</span><span id="lid-caption">LID · CLOSED</span></div>
+        </div>
+        <ol class="progress-track" id="progress-track" aria-label="Puzzle progress"><li><span>01</span>Binary</li><li><span>02</span>Wiring</li><li><span>03</span>Angle</li><li><span>04</span>Distance</li></ol>
+        <div class="scene-footer"><span>LATCH ENGAGEMENT IS NOT MEASURED</span><span>↗</span></div>
+      </section>
+      <section class="puzzle-panel" aria-label="Session monitor">
+        <div class="panel-top"><span id="stage-label" class="eyebrow">AWAITING YOUR ARRIVAL</span><span class="live-dot" id="stage-dot"></span></div>
+        <div class="metrics"><div><small>MISSION TIME</small><strong id="timer">00:00.0</strong></div><div><small>HINT PENALTY</small><strong id="penalty">+00s</strong></div><span id="difficulty-tag">NORMAL</span></div>
+        <div id="puzzle-content"></div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div id="hint-content" class="hint-content" hidden></div>
+        <footer class="panel-footer"><button id="hint-button" class="text-button" disabled>◇ Issue hint <span>+30s</span></button><span id="progress-label">0 / 4 RELEASED</span></footer>
+      </section>
+    </div>
+    <section class="mission-route" aria-label="Physical game sequence"><div class="route-heading"><span class="eyebrow">THE ESCAPE SEQUENCE</span><span id="route-status">Awaiting session</span></div><ol id="mission-route"><li><b>⌁</b><span>RFID</span><small>ENTRY</small></li><li><b>01</b><span>Binary</span><small>LOGIC</small></li><li><b>02</b><span>Wiring</span><small>CIRCUIT</small></li><li><b>03</b><span>Encoder</span><small>ALIGNMENT</small></li><li><b>04</b><span>Distance</span><small>HOLD</small></li><li><b>↗</b><span>Latch</span><small>RELEASE</small></li><li><b>◇</b><span>Lid</span><small>CONFIRM</small></li></ol></section>
+    <section class="instrument-strip" aria-label="Current sensor readings">
+      <article><span class="instrument-icon" aria-hidden="true">⌁</span><div><small>RFID SESSION</small><strong id="instrument-rfid">No session</strong><span id="instrument-rfid-note">Awaiting card</span></div></article>
+      <article><span class="instrument-icon" aria-hidden="true">◴</span><div><small>LOGICAL ANGLE</small><strong id="instrument-angle">—</strong><span id="instrument-angle-note">Unreferenced</span></div></article>
+      <article><span class="instrument-icon" aria-hidden="true">↔</span><div><small>DISTANCE SENSOR</small><strong id="instrument-distance">—</strong><span id="instrument-distance-note">No valid reading</span></div></article>
+      <article><span class="instrument-icon" aria-hidden="true">⌑</span><div><small>LID SWITCH</small><strong id="instrument-lid">Closed</strong><span id="instrument-lid-note">Measured position</span></div></article>
+    </section>
+    <section class="arena-board" aria-label="Player standings and run activity">
+      <div class="standings"><div class="section-heading"><div><span class="eyebrow">THE RACE AGAINST THE CLOCK</span><h2>Leaderboard<span>↗</span></h2></div><div id="standings-filter"></div></div><div class="board-note"><span id="record-scope">DEMO RESULTS · THIS TAB ONLY</span><span>LOWER SCORE WINS</span></div><div id="standings-table"></div></div>
+      <div class="run-card"><div class="run-card-heading"><span class="eyebrow">WHO DID WHAT</span><span id="run-status">STANDBY</span></div><label>Inspect a run<select id="run-selector"><option value="current">Current session</option></select></label><h2 id="run-player">Awaiting player</h2><div id="run-stats" class="run-stats"></div><ol id="run-milestones" class="run-milestones"></ol><p class="fine-print" id="run-note">Stage completion is reported by the controller.</p></div>
+    </section>
+    <div class="section-heading"><h2>Backstage console</h2><span class="eyebrow">PHYSICAL INPUTS / COMMANDED OUTPUTS</span></div>
+    <div id="dashboard-telemetry" class="operator-grid"></div>
+  </main>
+  <main id="operator-view" hidden>
+    <div class="operator-heading"><div><span class="eyebrow">CONFIGURATION & DIAGNOSTICS</span><h1>Tools & settings.</h1><p>Choose the data source, configure demonstration settings, and test virtual inputs.</p></div><label>Data source<select id="mode-select"><option value="demo">Browser simulation</option><option value="live">Live ESP32 (proposed API)</option></select></label></div>
+    <div class="operator-grid">
+      <section class="operator-card"><h2>Device & session</h2><dl id="device-details"></dl><div class="button-row"><button data-command="reset">Reset</button><button data-command="lock">Lock request</button><button data-command="unlock">Unlock request</button><button data-command="hint">Hint</button></div><div id="operator-demo-stage" style="margin-top:20px"><label>Demo-only stage selection<select id="operator-stage"><option value="binary">Binary</option><option value="wires">Wiring</option><option value="encoder">Encoder</option><option value="distance">Distance</option></select></label><button id="operator-skip" style="margin-top:10px">Apply stage override</button></div><p class="fine-print">Reset and lock require a closed lid. A latch command does not prove physical lock engagement.</p></section>
+      <section class="operator-card"><h2>Sensor telemetry</h2><dl id="sensor-details"></dl></section>
+      <section class="operator-card"><h2>Outputs</h2><div id="oled-preview" class="oled-preview"></div><dl id="output-details"></dl><div class="button-row"><button data-command="test-oled">Test OLED</button><button data-command="test-rgb">Test RGB</button><button data-command="test-audio">Request track 1</button></div><p class="fine-print">DFPlayer request only; playback feedback is not connected. Output tests exclude the run from player records.</p></section>
+      <section class="operator-card"><h2>Encoder configuration</h2><form id="encoder-settings"><label>Counts per revolution<input name="countsPerRevolution" type="number" min="1" max="10000" value="24" required></label><div class="field-pair"><label>Example target (°)<input name="target" type="number" min="0" max="359.99" step=".01" value="135" required></label><label>Tolerance (°)<input name="tolerance" type="number" min="0" max="180" step=".01" value="3" required></label></div><label>Demo reference method<select name="referenceMethod"><option value="zero-current-count">Current count becomes logical zero</option><option value="known-logical-angle">Current count has a known logical angle</option></select></label><label>Known reference angle (°; second method only)<input name="referenceAngle" type="number" min="0" max="359.99" step=".01" value="0" required></label><label>Acceptance rule<select name="acceptance"><option value="automatic">Firmware accepts in tolerance</option><option value="hold">Firmware accepts after 1 second in tolerance</option></select></label><button type="submit">Apply demo settings</button></form><p class="fine-print">Example settings only. Logical angle wraps at 360°. Actual reference and acceptance policies are unspecified; firmware owns them.</p></section>
+      <section class="operator-card"><h2>Player records</h2><label>Difficulty<select id="leaderboard-filter"><option value="normal">Normal</option><option value="easy">Easy</option><option value="hard">Hard</option></select></label><div id="leaderboard"></div><p class="fine-print">Lower score wins. Demo and operator-modified runs are excluded. Live records come only from the backend.</p></section>
+      <section class="operator-card"><h2>Event journal</h2><ol id="event-log" class="event-log" aria-label="Timestamped events"></ol></section>
+    </div>
+    <details class="simulation-tray" id="simulation-tray"><summary><span>⌁ Simulation workbench</span><span>TEST VIRTUAL INPUTS ↓</span></summary><div id="simulation-controls"></div></details>
+  </main>
+  <footer class="page-footer"><span>CIRCUIT QUEST <b>✦</b> FOLLOW THE SIGNAL.</span><span>ESP32-S3 / PHYSICAL ESCAPE SYSTEM</span></footer>
+  <div id="mechanism-toast" class="mechanism-toast" role="status" aria-live="polite" hidden><span aria-hidden="true">✦</span><div><strong>Mechanism released</strong><small id="mechanism-toast-detail"></small></div></div>
+</body>
+</html>

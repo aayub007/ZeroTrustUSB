@@ -1,0 +1,17 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v66",
+  "id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "saved": true,
+  "editable_archive": "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\compact-150x100x60\\ZeroTrustUSB_150x100x60_EDITABLE.f3d",
+  "archive_bytes": 544309,
+  "outside_mm": [
+    150,
+    100,
+    60
+  ],
+  "pcb_reference_mm": [
+    130,
+    80,
+    1.6
+  ]
+}

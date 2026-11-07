@@ -14,9 +14,12 @@ struct Status {
 };
 void begin(bool filesystemReady);
 bool request(Command command);
+// PCM gain applied by the sole audio worker; no second LEDC owner.
+void setLevel(uint8_t percent,bool muted);
+void reportSettings(); // Task-safe request; only audio worker touches driver APIs.
 void stopStaleApproval();
 Status snapshot();
 inline Command commandFor(SpeakerCue cue) {
-  return cue==SpeakerCue::Fah?Command::Fah:cue==SpeakerCue::Nope?Command::Nope:Command::Approved;
+  return cue==SpeakerCue::Pending?Command::Tone:cue==SpeakerCue::Fah?Command::Fah:cue==SpeakerCue::Nope?Command::Nope:Command::Approved;
 }
 }

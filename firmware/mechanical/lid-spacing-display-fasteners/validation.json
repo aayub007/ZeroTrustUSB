@@ -1,0 +1,115 @@
+{
+  "closed_assembly_intersections": [],
+  "ring_fasteners": [
+    {
+      "name": "NeoPixel1643_M2x5_Clamp_Screw_1_NOMINAL_NO_THREADS",
+      "engagement_mm": 3,
+      "pilot_intersection_mm3": 3.3929200658767154,
+      "expected_intersection_mm3": 3.392920065876975,
+      "other_intersections": [],
+      "driver_diameter_mm": 3.0,
+      "driver_approach_mm": 15.0,
+      "3mm_driver_15mm_approach_lid_removed": []
+    },
+    {
+      "name": "NeoPixel1643_M2x5_Clamp_Screw_2_NOMINAL_NO_THREADS",
+      "engagement_mm": 3,
+      "pilot_intersection_mm3": 3.3929200658767362,
+      "expected_intersection_mm3": 3.392920065876975,
+      "other_intersections": [],
+      "driver_diameter_mm": 3.0,
+      "driver_approach_mm": 15.0,
+      "3mm_driver_15mm_approach_lid_removed": []
+    },
+    {
+      "name": "NeoPixel1643_M2x5_Clamp_Screw_3_NOMINAL_NO_THREADS",
+      "engagement_mm": 3,
+      "pilot_intersection_mm3": 3.3929200658767154,
+      "expected_intersection_mm3": 3.392920065876975,
+      "other_intersections": [],
+      "driver_diameter_mm": 3.0,
+      "driver_approach_mm": 15.0,
+      "3mm_driver_15mm_approach_lid_removed": []
+    },
+    {
+      "name": "Display2050_M2p5x6_Screw_1_NOMINAL_NO_THREADS",
+      "engagement_mm": 4,
+      "pilot_intersection_mm3": 5.780530482604758,
+      "expected_intersection_mm3": 5.780530482605219,
+      "other_intersections": [],
+      "driver_diameter_mm": 4.0,
+      "driver_approach_mm": 20,
+      "3mm_driver_15mm_approach_lid_removed": []
+    },
+    {
+      "name": "Display2050_M2p5x6_Screw_2_NOMINAL_NO_THREADS",
+      "engagement_mm": 4,
+      "pilot_intersection_mm3": 5.780530482604735,
+      "expected_intersection_mm3": 5.780530482605219,
+      "other_intersections": [],
+      "driver_diameter_mm": 4.0,
+      "driver_approach_mm": 20,
+      "3mm_driver_15mm_approach_lid_removed": []
+    },
+    {
+      "name": "Display2050_M2p5x6_Screw_3_NOMINAL_NO_THREADS",
+      "engagement_mm": 4,
+      "pilot_intersection_mm3": 5.780530482604756,
+      "expected_intersection_mm3": 5.780530482605219,
+      "other_intersections": [],
+      "driver_diameter_mm": 4.0,
+      "driver_approach_mm": 20,
+      "3mm_driver_15mm_approach_lid_removed": []
+    },
+    {
+      "name": "Display2050_M2p5x6_Screw_4_NOMINAL_NO_THREADS",
+      "engagement_mm": 4,
+      "pilot_intersection_mm3": 5.780530482604709,
+      "expected_intersection_mm3": 5.780530482605219,
+      "other_intersections": [],
+      "driver_diameter_mm": 4.0,
+      "driver_approach_mm": 20,
+      "3mm_driver_15mm_approach_lid_removed": []
+    }
+  ],
+  "lid_lift_checks": [
+    {
+      "lift_mm": 0.1,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 3,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 10,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 65,
+      "collision_mm3": 0
+    }
+  ],
+  "published_6p7mm_height_reservation_intersections": [],
+  "published_height_top_z_mm": 59.699999999999996,
+  "modeled_LED_face_z_mm": 55.97,
+  "outside_lid_z_mm": 60.0,
+  "display_origin_x_mm": 5.6,
+  "ring_center_xy_mm": [
+    122.2,
+    92.19999999999999
+  ],
+  "retainer_to_display_PCB_nominal_edge_gap_mm": 4.87055147936243,
+  "modeled_LED_corner_to_aperture_radial_gap_mm": 0.28759568583361883,
+  "source_1643_PCB_and_12_LED_XY_verified": true,
+  "complete_exact_SKU_manufacturer_STEP_available": false,
+  "package_solids_from_2643_reference": true,
+  "actual_package_heights_and_FDM_fit_unverified": true,
+  "no_board_mount_holes_invented": true,
+  "no_wiring_or_electronics_changes": true,
+  "real_lid_movement_and_followers_passed": true,
+  "lid_pose_preserved": true,
+  "timeline_messages": [],
+  "practical_service_spacing_passed": true,
+  "all_seven_lid_fasteners_checked": true
+}

@@ -1,0 +1,42 @@
+{
+  "reference_only": true,
+  "accurate_adapter_model_created": false,
+  "exact_SKU_STEP_or_mechanical_drawing_found": false,
+  "published_generic_maximum_mm": [
+    50,
+    21,
+    10
+  ],
+  "female_seller_image_thickness_inch": 0.4,
+  "reserved_envelope_mm": [
+    50,
+    21,
+    10.2
+  ],
+  "closed_reserved_bounds_mm": [
+    [
+      3,
+      60,
+      25
+    ],
+    [
+      53,
+      81,
+      35.2
+    ]
+  ],
+  "modeled_existing_geometry_intersections": [],
+  "provisional_bare_PCB_top_clearance_mm": 12.4,
+  "actual_populated_PCB_fit_verified": false,
+  "adapter_removal_required_before_main_PCB_lift": true,
+  "female_socket_projection_and_profile_unverified": true,
+  "mount_created": false,
+  "case_cutout_created": false,
+  "electrical_connections_added": false,
+  "existing_geometry_untouched": true,
+  "existing_assembly_poses_preserved": true,
+  "timeline_messages": [],
+  "source": "https://www.amazon.com/dp/B08M5HXDSJ",
+  "seller_dimension_image": "seller-image-3.jpg",
+  "measurement_request_answer": "User asked to rely on product link; missing dimensions are not fabricated."
+}

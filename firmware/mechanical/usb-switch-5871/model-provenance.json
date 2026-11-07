@@ -1,0 +1,59 @@
+{
+  "source": "Adafruit-TS3USB30-PCB",
+  "complete_5871_manufacturer_STEP_found": false,
+  "source_board_outline_mm": [
+    20.32,
+    22.86
+  ],
+  "corner_radius_mm": 2.54,
+  "mount_drill_mm": 2.5,
+  "mount_holes_source_mm": [
+    {
+      "name": "P$1",
+      "drill": 2.5,
+      "element": "U$23",
+      "shape": "",
+      "y": 2.54,
+      "diameter": "3.2",
+      "x": 17.78
+    },
+    {
+      "name": "P$1",
+      "drill": 2.5,
+      "element": "U$31",
+      "shape": "",
+      "y": 2.54,
+      "diameter": "3.2",
+      "x": 2.54
+    },
+    {
+      "name": "P$1",
+      "drill": 2.5,
+      "element": "U$28",
+      "shape": "",
+      "y": 20.32,
+      "diameter": "3.2",
+      "x": 2.54
+    },
+    {
+      "name": "P$1",
+      "drill": 2.5,
+      "element": "U$29",
+      "shape": "",
+      "y": 20.32,
+      "diameter": "3.2",
+      "x": 17.78
+    }
+  ],
+  "usb_connector_source": "Adafruit_CAD_Parts/4090 USB C Breakout; exact same named package; no scaling; tab centroid alignment <=0.0025mm",
+  "connector_y_alignment_mm": -5.10793051847112,
+  "pcb_thickness_basis": "Eagle two-layer stack: 1.5 mm dielectric + 2 x 0.035 mm copper; physical board thickness unmeasured",
+  "published_overall_mm": [
+    24,
+    20.3,
+    4.9
+  ],
+  "other_component_heights_nominal": true,
+  "installed_headers_unverified": true,
+  "timeline_messages": []
+}

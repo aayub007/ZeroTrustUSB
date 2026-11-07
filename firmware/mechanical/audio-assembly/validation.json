@@ -1,0 +1,118 @@
+{
+  "outside_mm": [
+    150,
+    120,
+    60
+  ],
+  "amplifier_manufacturer_STEP": true,
+  "amp_native_envelope_mm": [
+    24.130000000000003,
+    15.240000000000009,
+    3.1000000000000014
+  ],
+  "amp_origin_mm": [
+    20.0,
+    101.29999999999998,
+    7.000000000000001
+  ],
+  "amp_mount_coordinates_board_mm": [
+    [
+      21.59,
+      2.286
+    ],
+    [
+      21.59,
+      12.954
+    ]
+  ],
+  "amp_STEP_mount_drill_mm": 2.54,
+  "amp_Eagle_mount_drill_mm": 2.2,
+  "amp_screw_diameter_mm": 2,
+  "speaker_ASIN": "B0D7SC3ZFG",
+  "speaker_listing_envelope_mm": [
+    15,
+    10,
+    3.5
+  ],
+  "speaker_manufacturer_STEP_found": false,
+  "speaker_is_simplified_envelope": true,
+  "speaker_origin_mm": [
+    70.0,
+    112.69999999999999,
+    15.0
+  ],
+  "speaker_mounting_holes_invented": false,
+  "audio_fastener_checks": [
+    {
+      "name": "PAM8302_M2x6_Screw_1_NOMINAL_NO_THREADS",
+      "center_mm": [
+        41.59,
+        103.58599999999998
+      ],
+      "engagement_mm": 4.4,
+      "intentional_pilot_annulus_mm3": 4.9762827632860045,
+      "other_intersections_mm3": 0,
+      "driver_intersections_mm3": 0
+    },
+    {
+      "name": "PAM8302_M2x6_Screw_2_NOMINAL_NO_THREADS",
+      "center_mm": [
+        41.59,
+        114.25399999999999
+      ],
+      "engagement_mm": 4.4,
+      "intentional_pilot_annulus_mm3": 4.9762827632860045,
+      "other_intersections_mm3": 0,
+      "driver_intersections_mm3": 0
+    },
+    {
+      "name": "MiniSpeaker_Retainer_M2x6_Screw_1_NOMINAL_NO_THREADS",
+      "center_mm": [
+        66.5,
+        114.3
+      ],
+      "engagement_mm": 4.500000000000002,
+      "intentional_pilot_annulus_mm3": 5.089380098815236,
+      "other_intersections_mm3": 0,
+      "driver_intersections_mm3": 0
+    },
+    {
+      "name": "MiniSpeaker_Retainer_M2x6_Screw_2_NOMINAL_NO_THREADS",
+      "center_mm": [
+        88.5,
+        114.3
+      ],
+      "engagement_mm": 4.500000000000002,
+      "intentional_pilot_annulus_mm3": 5.089380098815236,
+      "other_intersections_mm3": 0,
+      "driver_intersections_mm3": 0
+    }
+  ],
+  "solid_collisions": [],
+  "lid_removal": [
+    {
+      "lift_mm": 0.1,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 3,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 10,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 60,
+      "collision_mm3": 0
+    }
+  ],
+  "pcb_swept_volume_collision_mm3": 0,
+  "amp_speaker_retainer_removal_clear": true,
+  "reserved_amp_height_above_STEP_mm": 12,
+  "installed_connector_geometry_verified": false,
+  "speaker_grille_and_clamping_provisional": true,
+  "audio_performance_tested": false,
+  "lid_pose_preserved": true,
+  "timeline_messages": []
+}

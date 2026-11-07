@@ -1,0 +1,32 @@
+{
+  "protected_box_mm": [
+    [
+      10.0,
+      20.0,
+      12.600000000000001
+    ],
+    [
+      140.0,
+      100.0,
+      37.6
+    ]
+  ],
+  "dimensions_mm": {
+    "outside_length": 150.0,
+    "outside_width": 120.0,
+    "closed_height": 85.0,
+    "pcb_length": 130.0,
+    "pcb_width": 80.0,
+    "pcb_thickness": 1.6000000000000003,
+    "pcb_overhead_clearance": 25.0
+  },
+  "exact_candidates": [
+    "Enclosure_Base/Enclosure_Base"
+  ],
+  "interferences": [],
+  "feature_messages": [],
+  "base_bodies": 1,
+  "lid_bodies": 1,
+  "no_physical_keepout_solid_added": true,
+  "actual_populated_PCB_and_wires_not_supplied": true
+}

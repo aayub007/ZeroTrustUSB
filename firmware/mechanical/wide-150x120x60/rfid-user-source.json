@@ -1,0 +1,27 @@
+{
+    "source":  "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5531/4411_CN0090%20other%20related%20document%20%281%29.pdf",
+    "document_title":  "SunFounder MFRC522 RFID Module",
+    "source_page_one_based":  2,
+    "reader_outline_mm":  [
+                              59.9,
+                              39.7
+                          ],
+    "card_outline_mm":  [
+                            85.5,
+                            54
+                        ],
+    "key_fob_envelope_mm":  [
+                                28,
+                                35.3,
+                                4
+                            ],
+    "reader_populated_depth_mm":  null,
+    "reader_hole_diameter_and_positions":  null,
+    "reader_connector_location_and_access":  null,
+    "CAD_assumed_depth_mm":  10,
+    "identity_note":  "User supplied this module document for their RFID hardware; prior Amazon ASIN identification is retained historically. Exact delivered revision is not established by the document.",
+    "schematic_and_firmware_changed":  false,
+    "current_CAD_reader_body_thickness_mm":  2,
+    "current_CAD_thickness_source":  "User reports 0.2 cm; body only, actual pins and protruding parts not established",
+    "previous_CAD_10mm_depth_is_historical":  true
+}

@@ -1,0 +1,17 @@
+﻿{
+    "document":  "ZeroTrustUSB_C15_Mechanical_Drawing v92",
+    "id":  "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+    "archive":  "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\usb-host-5858\\floor-holder\\ZeroTrustUSB_USB5858_FloorHolder_EDITABLE.f3d",
+    "archive_bytes":  3931672,
+    "history_enabled":  true,
+    "timeline_count":  422,
+    "lid_visible":  true,
+    "outside_mm":  [
+                       150,
+                       120,
+                       60
+                   ],
+    "electronics_firmware_unchanged":  true,
+    "physical_print_fit_unverified":  true,
+    "lid_movement_verified":  true
+}

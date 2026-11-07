@@ -1,0 +1,32 @@
+{
+  "closed_base_lid_interference_mm3": 0,
+  "assumed_display_header_boxes_mm": [
+    [
+      [
+        6.640000000000001,
+        19.620000000000005,
+        70.0
+      ],
+      [
+        9.64,
+        70.42,
+        78.0
+      ]
+    ],
+    [
+      [
+        97.57199999999999,
+        19.620000000000005,
+        70.0
+      ],
+      [
+        100.57199999999999,
+        70.42,
+        78.0
+      ]
+    ]
+  ],
+  "interferences": [],
+  "installed_headers_not_measured": true,
+  "feature_messages": []
+}

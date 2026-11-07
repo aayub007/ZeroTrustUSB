@@ -14,7 +14,39 @@ static QueueHandle_t commands=nullptr;
 static portMUX_TYPE statusLock=portMUX_INITIALIZER_UNLOCKED;
 static Status state;
 static bool filesystem=false, initialized=false;
+static uint8_t volumePercent=25;
+static bool muted=false;
+static bool settingsRequested=false;
+void reportSettings() {
+  portENTER_CRITICAL(&statusLock);settingsRequested=true;portEXIT_CRITICAL(&statusLock);
+}
+static void printSettings() {
+  int rate=0,bits=0,channels=0;int8_t rawGain=0;
+  const esp_err_t formatResult=pwm_audio_get_param(&rate,&bits,&channels);
+  const esp_err_t gainResult=pwm_audio_get_volume(&rawGain);
+  const uint32_t carrier=ledc_get_freq(LEDC_LOW_SPEED_MODE,LEDC_TIMER_0);
+  portENTER_CRITICAL(&statusLock);
+  const unsigned gain=muted?0:volumePercent;
+  portEXIT_CRITICAL(&statusLock);
+  if(formatResult!=ESP_OK || gainResult!=ESP_OK || !carrier) {
+    Serial.println("[audio settings] READBACK FAILED");return;
+  }
+  Serial.printf("[audio settings] GPIO16 ONLY | PWM actual=%lu Hz | resolution=10 bits | low-speed LEDC channel0/timer0 | PCM signed little-endian %d-bit, %d channel(s), %d Hz\n",
+    (unsigned long)carrier,bits,channels,rate);
+  Serial.printf("[audio settings] PCM gain=%u%% (100%%=unity); driver raw gain=%d/16 | buffer=2048 bytes | sample timer TG1:T0 | analog carrier filtering NOT verified\n",gain,int(rawGain));
+  timer_config_t timerConfig={};uint64_t ticks=0;
+  if(timer_get_config(TIMER_GROUP_1,TIMER_0,&timerConfig)==ESP_OK &&
+     timer_get_alarm_value(TIMER_GROUP_1,TIMER_0,&ticks)==ESP_OK && timerConfig.divider && ticks)
+    Serial.printf("[audio settings] APB=%lu Hz, sample-divider=%lu, alarm=%llu ticks => configured sample timing %.2f Hz (not scope measured)\n",
+      (unsigned long)getApbFrequency(),(unsigned long)timerConfig.divider,(unsigned long long)ticks,
+      double(getApbFrequency())/double(timerConfig.divider)/double(ticks));
+}
 static const char *paths[]={"/audio/fah.wav","/audio/nope.wav","/audio/approved.wav"};
+void setLevel(uint8_t percent,bool mute) {
+  portENTER_CRITICAL(&statusLock);
+  volumePercent=percent>100?100:percent;muted=mute;
+  portEXIT_CRITICAL(&statusLock);
+}
 
 Status snapshot() {
   portENTER_CRITICAL(&statusLock); const Status result=state; portEXIT_CRITICAL(&statusLock); return result;
@@ -57,6 +89,8 @@ static bool inspect(unsigned index,File &file,WavInfo &wav) {
   snprintf(state.fileErrors[index],sizeof(state.fileErrors[index]),"%s",valid?"":error);
   portEXIT_CRITICAL(&statusLock);
   if(!valid) Serial.printf("[audio] %s: %s\n",paths[index],error);
+  else Serial.printf("[audio file] %s | mono signed PCM16LE | %lu Hz | %lu samples | %.3f s\n",
+    paths[index],(unsigned long)wav.sampleRate,(unsigned long)(wav.dataBytes/2),double(wav.dataBytes)/32000.0);
   return valid;
 }
 static bool cancelled() { return uxQueueMessagesWaiting(commands)>0; }
@@ -78,7 +112,7 @@ static bool writePcm(int16_t *samples,size_t bytes,const char *path) {
 static void play(Command command) {
   const bool tone=command==Command::Tone;
   const unsigned index=command==Command::Fah?0:command==Command::Nope?1:2;
-  const char *selected=tone?"tone:1000Hz/200ms":paths[index];
+  const char *selected=tone?"tone:800Hz/200ms":paths[index];
   update("opening",selected,"",true,false);
   File file; WavInfo wav;
   if(!tone && !inspect(index,file,wav)) {
@@ -86,25 +120,37 @@ static void play(Command command) {
   }
   uint32_t total=tone?3200:wav.dataBytes/2; // tone always stops after nominal 200 ms
   if(pwm_audio_set_param(RATE,static_cast<ledc_timer_bit_t>(16),1)!=ESP_OK ||
-     pwm_audio_set_volume(-15)!=ESP_OK || pwm_audio_start()!=ESP_OK) {
+     pwm_audio_set_volume(0)!=ESP_OK || pwm_audio_start()!=ESP_OK) {
     failure(selected,"PWM start failed"); return;
   }
   update("playing",selected,"",true,true);
-  Serial.printf("[audio] playing %s | mono PCM16/16000 | gain 1/16 | playback unverified\n",selected);
+  printSettings();
+  Serial.printf("[audio] playing %s | mono PCM16/16000 | dashboard PCM volume | audibility needs confirmation\n",selected);
   alignas(4) int16_t samples[512];
   uint32_t position=0;
+  int32_t sourcePeak=0,outputPeak=0;
   while(position<total && !cancelled()) {
     const size_t count=(total-position)>512?512:(total-position);
     if(tone) {
-      for(size_t i=0;i<count;++i) samples[i]=int16_t(12000*sin(2*M_PI*1000*(position+i)/RATE));
+      for(size_t i=0;i<count;++i) samples[i]=int16_t(12000*sin(2*M_PI*800*(position+i)/RATE));
     } else if(file.read(reinterpret_cast<uint8_t*>(samples),count*2)!=count*2) {
       failure(selected,"Truncated WAV while reading samples"); return;
     }
     // 10 ms fades avoid abrupt PCM edges. File parsing has already checked alignment.
+    portENTER_CRITICAL(&statusLock);
+    const unsigned gain=muted?0:volumePercent;
+    portEXIT_CRITICAL(&statusLock);
     for(size_t i=0;i<count;++i) {
+      const int32_t source=samples[i];
+      const int32_t magnitude=source<0?-source:source;
+      if(magnitude>sourcePeak) sourcePeak=magnitude;
       const uint32_t at=position+i;
       const uint32_t fade=at<160?at:total-1-at<160?total-1-at:160;
-      samples[i]=int32_t(samples[i])*fade/160;
+      const int32_t faded=int32_t(samples[i])*int32_t(fade)/160;
+      samples[i]=int16_t(faded*int32_t(gain)/100);
+      const int32_t output=samples[i];
+      const int32_t outputMagnitude=output<0?-output:output;
+      if(outputMagnitude>outputPeak) outputPeak=outputMagnitude;
     }
     size_t bytes=count*2;
     if(bytes%4) { samples[count]=0; bytes+=2; } // driver requires 4-byte writes
@@ -119,6 +165,8 @@ static void play(Command command) {
   quiet();
   if(snapshot().state[0]!='e') update(cancelled()?"interrupted":"idle",selected,"",false,false);
   Serial.printf("[audio] stopped %s; GPIO16 quiet\n",selected);
+  Serial.printf("[audio levels] source peak=%ld, output peak=%ld /32768 | %lu/%lu samples queued | static/audibility NOT verified\n",
+    (long)sourcePeak,(long)outputPeak,(unsigned long)position,(unsigned long)total);
 }
 static void worker(void*) {
   pwm_audio_config_t config={};
@@ -126,7 +174,7 @@ static void worker(void*) {
   config.gpio_num_left=PIN; config.gpio_num_right=-1;
   config.ledc_channel_left=LEDC_CHANNEL_0; config.ledc_channel_right=LEDC_CHANNEL_1;
   config.ledc_timer_sel=LEDC_TIMER_0; config.duty_resolution=LEDC_TIMER_10_BIT;
-  config.ringbuf_len=8192; // 256 ms of mono PCM16, internal RAM
+  config.ringbuf_len=2048; // 64 ms of mono PCM16; bounded volume/mute latency.
   initialized=pwm_audio_init(&config)==ESP_OK;
   if(!initialized) {
     gpio_reset_pin(static_cast<gpio_num_t>(PIN)); gpio_set_direction(static_cast<gpio_num_t>(PIN),GPIO_MODE_OUTPUT);
@@ -135,6 +183,11 @@ static void worker(void*) {
     Serial.println("[audio] PWM initialization failed; GPIO16 quiet"); vTaskDelete(nullptr); return;
   }
   quiet();
+  // Explicit PCM16 even at idle: the driver init defaults to 8-bit stereo.
+  if(pwm_audio_set_param(RATE,static_cast<ledc_timer_bit_t>(16),1)!=ESP_OK || pwm_audio_set_volume(0)!=ESP_OK) {
+    failure(nullptr,"Initial PCM configuration failed");vTaskDelete(nullptr);return;
+  }
+  printSettings();
   for(unsigned i=0;i<3;++i) { File file; WavInfo wav; inspect(i,file,wav); }
   portENTER_CRITICAL(&statusLock);
   state.ready=true; state.carrierHz=ledc_get_freq(LEDC_LOW_SPEED_MODE,LEDC_TIMER_0);
@@ -143,7 +196,11 @@ static void worker(void*) {
   Serial.println("[audio] buffered PWM ready on GPIO16; idle is silent; use Test Tone first");
   Command command;
   for(;;) {
-    if(xQueueReceive(commands,&command,portMAX_DELAY)!=pdTRUE) continue;
+    portENTER_CRITICAL(&statusLock);
+    const bool report=settingsRequested;settingsRequested=false;
+    portEXIT_CRITICAL(&statusLock);
+    if(report) printSettings();
+    if(xQueueReceive(commands,&command,pdMS_TO_TICKS(50))!=pdTRUE) continue;
     quiet();
     if(command==Command::Stop) { update("stopped",nullptr,"",false,false); continue; }
     play(command);

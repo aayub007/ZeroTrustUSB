@@ -1,0 +1,320 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v53",
+  "id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "history_enabled": true,
+  "components": [
+    "Enclosure_Base",
+    "Removable_Lid",
+    "PCB_Reference_PROVISIONAL_160x100_Mounts_Unverified"
+  ],
+  "old_joints_remaining": 0,
+  "user_parameters": 34,
+  "timeline_messages": [],
+  "fully_constrained_sketches": [
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Base_Solid_Floor_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Base_Perimeter_Walls_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Four_Lid_Screw_Bosses_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Four_Lid_M3_Tap_Pilots_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Four_Central_PCB_Standoffs_PROVISIONAL_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Four_PCB_M3_Tap_Pilots_PROVISIONAL_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Lid_Plate_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Lid_Inside_Locating_Lip_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Lid_Lip_Clearance_Around_Four_Bosses_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Four_Lid_M3_Clearance_Holes_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Four_Lid_Button_Head_Counterbores_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "PCB_Reference_PROVISIONAL_160x100_Mounts_Unverified",
+      "sketch": "Centered_PCB_Reference_Plate_PROVISIONAL_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "PCB_Reference_PROVISIONAL_160x100_Mounts_Unverified",
+      "sketch": "Four_PCB_Clearance_Holes_PROVISIONAL_Sketch",
+      "fully_constrained": true
+    }
+  ],
+  "outside_dimensions_mm": [
+    220,
+    185,
+    75
+  ],
+  "bounds": {
+    "Enclosure_Base": {
+      "min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_mm": [
+        220.0,
+        185.0,
+        72.0
+      ]
+    },
+    "Removable_Lid": {
+      "min_mm": [
+        0.0,
+        0.0,
+        69.0
+      ],
+      "max_mm": [
+        220.0,
+        185.0,
+        75.0
+      ]
+    },
+    "PCB_Reference_PROVISIONAL_160x100_Mounts_Unverified": {
+      "min_mm": [
+        30.0,
+        42.5,
+        11.0
+      ],
+      "max_mm": [
+        190.0,
+        142.5,
+        12.600000000000001
+      ]
+    }
+  },
+  "solid_interferences": [],
+  "pcb_outline_and_thickness_mm": [
+    160,
+    100,
+    1.6
+  ],
+  "pcb_pattern_verified": false,
+  "provisional_hole_coordinates_board_local_mm": [
+    [
+      5,
+      5
+    ],
+    [
+      155,
+      5
+    ],
+    [
+      5,
+      95
+    ],
+    [
+      155,
+      95
+    ]
+  ],
+  "provisional_hole_pitch_mm": [
+    150,
+    90
+  ],
+  "pcb_underside_clearance_above_floor_mm": 8,
+  "pcb_side_clearance_to_inner_walls_mm": [
+    27,
+    39.5
+  ],
+  "pcb_conservative_vertical_sweep_mm": 64,
+  "pcb_sweep_base_interference_mm3": 0,
+  "lid_lift_checks": [
+    {
+      "lift_mm": 0.1,
+      "base_interference_mm3": 0,
+      "pcb_interference_mm3": 0
+    },
+    {
+      "lift_mm": 1,
+      "base_interference_mm3": 0,
+      "pcb_interference_mm3": 0
+    },
+    {
+      "lift_mm": 3,
+      "base_interference_mm3": 0,
+      "pcb_interference_mm3": 0
+    },
+    {
+      "lift_mm": 10,
+      "base_interference_mm3": 0,
+      "pcb_interference_mm3": 0
+    }
+  ],
+  "nominal_fastener_checks": [
+    {
+      "set": "Lid",
+      "index": 1,
+      "center_mm": [
+        7.000000000000001,
+        7.000000000000001
+      ],
+      "engagement_mm": 10.8,
+      "intentional_pilot_overlap_mm3": 23.32632545290314,
+      "expected_annulus_mm3": 23.326325452904214,
+      "head_interference_mm3": 0,
+      "other_shank_interference_mm3": 0,
+      "tool_interference_mm3": 0
+    },
+    {
+      "set": "Lid",
+      "index": 2,
+      "center_mm": [
+        213.0,
+        7.000000000000001
+      ],
+      "engagement_mm": 10.8,
+      "intentional_pilot_overlap_mm3": 23.326325452903177,
+      "expected_annulus_mm3": 23.326325452904214,
+      "head_interference_mm3": 0,
+      "other_shank_interference_mm3": 0,
+      "tool_interference_mm3": 0
+    },
+    {
+      "set": "Lid",
+      "index": 3,
+      "center_mm": [
+        7.000000000000001,
+        178.0
+      ],
+      "engagement_mm": 10.8,
+      "intentional_pilot_overlap_mm3": 23.326325452903177,
+      "expected_annulus_mm3": 23.326325452904214,
+      "head_interference_mm3": 0,
+      "other_shank_interference_mm3": 0,
+      "tool_interference_mm3": 0
+    },
+    {
+      "set": "Lid",
+      "index": 4,
+      "center_mm": [
+        213.0,
+        178.0
+      ],
+      "engagement_mm": 10.8,
+      "intentional_pilot_overlap_mm3": 23.326325452903177,
+      "expected_annulus_mm3": 23.326325452904214,
+      "head_interference_mm3": 0,
+      "other_shank_interference_mm3": 0,
+      "tool_interference_mm3": 0
+    },
+    {
+      "set": "PCB",
+      "index": 1,
+      "center_mm": [
+        35.0,
+        47.5
+      ],
+      "engagement_mm": 6.399999999999999,
+      "intentional_pilot_overlap_mm3": 13.823007675794516,
+      "expected_annulus_mm3": 13.823007675795084,
+      "head_interference_mm3": 0,
+      "other_shank_interference_mm3": 0,
+      "tool_interference_mm3": 0
+    },
+    {
+      "set": "PCB",
+      "index": 2,
+      "center_mm": [
+        185.0,
+        47.5
+      ],
+      "engagement_mm": 6.399999999999999,
+      "intentional_pilot_overlap_mm3": 13.82300767579448,
+      "expected_annulus_mm3": 13.823007675795084,
+      "head_interference_mm3": 0,
+      "other_shank_interference_mm3": 0,
+      "tool_interference_mm3": 0
+    },
+    {
+      "set": "PCB",
+      "index": 3,
+      "center_mm": [
+        35.0,
+        137.5
+      ],
+      "engagement_mm": 6.399999999999999,
+      "intentional_pilot_overlap_mm3": 13.82300767579448,
+      "expected_annulus_mm3": 13.823007675795084,
+      "head_interference_mm3": 0,
+      "other_shank_interference_mm3": 0,
+      "tool_interference_mm3": 0
+    },
+    {
+      "set": "PCB",
+      "index": 4,
+      "center_mm": [
+        185.0,
+        137.5
+      ],
+      "engagement_mm": 6.399999999999999,
+      "intentional_pilot_overlap_mm3": 13.82300767579448,
+      "expected_annulus_mm3": 13.823007675795084,
+      "head_interference_mm3": 0,
+      "other_shank_interference_mm3": 0,
+      "tool_interference_mm3": 0
+    }
+  ],
+  "parameter_edit_restore": {
+    "changed_wall_mm": 3.2,
+    "changed_lid_clearance_mm": 0.35,
+    "changed_pcb_length_mm": 162,
+    "changed_pcb_bounds": {
+      "min_mm": [
+        29.000000000000004,
+        42.5,
+        11.0
+      ],
+      "max_mm": [
+        191.0,
+        142.5,
+        12.600000000000001
+      ]
+    },
+    "changed_messages": [],
+    "restored_messages": []
+  },
+  "limitations": [
+    "PCB outline and thickness are provisional; no verified final mounting pattern is available.",
+    "Screws are transient check envelopes only; the saved model contains exactly three components.",
+    "M3 pilot diameters, printed/tapped threads, button-head envelopes and printer/material fit require physical confirmation.",
+    "No populated PCB or component models were added; nearby physical components remain outside this model scope."
+  ]
+}

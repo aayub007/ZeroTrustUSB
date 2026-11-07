@@ -1,0 +1,83 @@
+{
+  "previous_retainer_gap_mm": 0.38,
+  "retainer_clearance_lower_bound_mm": 4.87055147936243,
+  "collar_clearance_lower_bound_mm": 4.855551479362429,
+  "measured_retainer_to_display_PCB_mm": 5.876799248847664,
+  "target_gap_mm": 4.0,
+  "display_origin_xy_mm": [
+    5.6,
+    12.000000000000002
+  ],
+  "ring_center_xy_mm": [
+    122.2,
+    92.19999999999999
+  ],
+  "display_mount_centres_mm": [
+    [
+      8.139999999999999,
+      14.540000000000003
+    ],
+    [
+      99.58000000000001,
+      14.540000000000003
+    ],
+    [
+      8.139999999999999,
+      75.5
+    ],
+    [
+      99.58000000000001,
+      75.5
+    ]
+  ],
+  "display_screw_count": 4,
+  "display_screws": "Nominal M2.5 x 6, D5 x 1.6 head, 4 mm engagement, existing D2.1 pilots x4.2; hardware/FDM fit unverified",
+  "header_service_reservations": [
+    {
+      "header": "JP2",
+      "source_drills": 20,
+      "assumed_header_depth_mm": 8,
+      "assumed_wire_approach_mm": 5,
+      "closed_bounds_mm": [
+        [
+          6.639999999999998,
+          19.390000000000008,
+          40.0
+        ],
+        [
+          9.639999999999999,
+          70.65,
+          53.0
+        ]
+      ],
+      "collisions": []
+    },
+    {
+      "header": "JP1",
+      "source_drills": 20,
+      "assumed_header_depth_mm": 8,
+      "assumed_wire_approach_mm": 5,
+      "closed_bounds_mm": [
+        [
+          97.572,
+          19.390000000000008,
+          40.0
+        ],
+        [
+          100.57200000000002,
+          70.65,
+          53.0
+        ]
+      ],
+      "collisions": []
+    }
+  ],
+  "headers_actual_profile_unverified": true,
+  "box_enlarged": false,
+  "outside_mm": [
+    150,
+    120,
+    60
+  ],
+  "timeline_messages": []
+}

@@ -1,0 +1,185 @@
+{
+  "history_enabled": true,
+  "timeline_messages": [],
+  "closed_alignment_collisions": [],
+  "display_fasteners": [
+    {
+      "center_mm": [
+        64.27999999999999,
+        62.019999999999996
+      ],
+      "engagement_mm": 4.000000000000001,
+      "intentional_thread_annulus_mm3": 5.780530482604835,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0
+    },
+    {
+      "center_mm": [
+        155.72,
+        62.019999999999996
+      ],
+      "engagement_mm": 4.000000000000001,
+      "intentional_thread_annulus_mm3": 5.780530482604835,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0
+    },
+    {
+      "center_mm": [
+        64.27999999999999,
+        122.98
+      ],
+      "engagement_mm": 4.000000000000001,
+      "intentional_thread_annulus_mm3": 5.780530482604835,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0
+    },
+    {
+      "center_mm": [
+        155.72,
+        122.98
+      ],
+      "engagement_mm": 4.000000000000001,
+      "intentional_thread_annulus_mm3": 5.780530482604835,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0
+    }
+  ],
+  "lid_assembly_lift_checks": [
+    {
+      "lift_mm": 0.1,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 3,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 10,
+      "collision_mm3": 0
+    }
+  ],
+  "parameter_edit_restore_passed": true,
+  "user_lid_pose_preserved": true,
+  "source_based_not_manufacturer_STEP": true,
+  "mounting_pitch_mm": [
+    91.44,
+    60.96
+  ],
+  "mounting_hole_diameter_mm": 3,
+  "board_outline_bounds_mm": [
+    96.52,
+    66.04
+  ],
+  "unverified_stack": {
+    "pcb_thickness_mm": 2,
+    "panel_gap_mm": 0.3,
+    "front_recess_mm": 1.4
+  },
+  "sketch_constraints": [
+    {
+      "component": "Adafruit2050_PCB_ExactOutline_NominalThickness",
+      "sketch": "MANUFACTURER_2050_Outline_And_FPC_Slot_Sketch",
+      "fully_constrained": false
+    },
+    {
+      "component": "Adafruit2050_PCB_ExactOutline_NominalThickness",
+      "sketch": "MANUFACTURER_4_Mounts_And_40_Header_Drills_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Adafruit2050_LCD_DatasheetModel_StackUnverified",
+      "sketch": "DATASHEET_LCD_Outer_Envelope_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Adafruit2050_LCD_DatasheetModel_StackUnverified",
+      "sketch": "DATASHEET_Visible_Active_Area_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Base_Solid_Floor_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Base_Perimeter_Walls_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Four_Lid_Screw_Bosses_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Four_Lid_M3_Tap_Pilots_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Four_Central_PCB_Standoffs_PROVISIONAL_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Enclosure_Base",
+      "sketch": "Four_PCB_M3_Tap_Pilots_PROVISIONAL_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Lid_Plate_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Lid_Inside_Locating_Lip_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Lid_Lip_Clearance_Around_Four_Bosses_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Four_Lid_M3_Clearance_Holes_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Four_Lid_Button_Head_Counterbores_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Display2050_Provisional_Underside_Panel_Pocket_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Display2050_Touch_View_Opening_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Display2050_Four_Retaining_Bosses_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "Removable_Lid",
+      "sketch": "Display2050_Four_Blind_M2_5_Pilots_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "PCB_Reference_PROVISIONAL_160x100_Mounts_Unverified",
+      "sketch": "Centered_PCB_Reference_Plate_PROVISIONAL_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "component": "PCB_Reference_PROVISIONAL_160x100_Mounts_Unverified",
+      "sketch": "Four_PCB_Clearance_Holes_PROVISIONAL_Sketch",
+      "fully_constrained": true
+    }
+  ]
+}

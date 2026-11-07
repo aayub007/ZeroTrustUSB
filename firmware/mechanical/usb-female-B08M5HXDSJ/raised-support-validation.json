@@ -1,0 +1,29 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v103",
+  "adapter_raised_mm": 9,
+  "adapter_shift_rearward_mm": 19,
+  "adapter_underside_z_mm": 34,
+  "adapter_top_z_mm": 44.2,
+  "cradle_underside_z_mm": 31,
+  "bare_pcb_top_z_mm": 12.6,
+  "minimum_support_to_bare_pcb_vertical_gap_mm": 18.400000000000006,
+  "adapter_to_bare_pcb_gap_mm": 21.4,
+  "closed_clearance_checks_pending": false,
+  "physical_adapter_fit_verified": false,
+  "actual_populated_pcb_clearance_verified": false,
+  "hardware": [
+    "Entry_USB_Wall_M3x10_Screw_1_NOMINAL_NO_THREADS",
+    "Entry_USB_Wall_M3x10_Screw_2_NOMINAL_NO_THREADS",
+    "Entry_USB_Strap_M2p5x10_Screw_1_NOMINAL_NO_THREADS",
+    "Entry_USB_Strap_M2p5x10_Screw_2_NOMINAL_NO_THREADS"
+  ],
+  "timeline_messages": [],
+  "unrelated_assembly_poses_preserved": true,
+  "closed_modeled_geometry_intersections": [],
+  "cartridge_withdrawal_1_2_4_8mm_intersections": [],
+  "strap_screw_to_closed_display_pcb_vertical_gap_mm": 4.200000000000003,
+  "wall_screw_nominal_engagement_mm": 7,
+  "strap_screw_nominal_engagement_mm": 7,
+  "archive": "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\usb-female-B08M5HXDSJ\\ZeroTrustUSB_Raised_USB_Removable_Cradle_PROVISIONAL_EDITABLE.f3d",
+  "saved": true
+}

@@ -1,0 +1,14 @@
+{
+  "body_face_and_thickness_mm": [
+    59.90000000000001,
+    39.7,
+    1.9999999999999996
+  ],
+  "thickness_source": "User reports 0.2 cm",
+  "connection_space_depth_mm": 10,
+  "extra_connector_length_mm": 15,
+  "extra_wire_length_mm": 10,
+  "appearance": "Opaque green for clarity, illustrative material only",
+  "right_rear_clip_suppressed_for_connector_access": true,
+  "final_retention_and_populated_geometry_unverified": true
+}

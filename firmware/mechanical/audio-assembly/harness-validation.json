@@ -1,0 +1,94 @@
+{
+  "solid_collisions": [],
+  "wire_to_wire_minimum_gap_mm": 0.0,
+  "nominal_available_wire_length_mm": 80,
+  "routes": [
+    {
+      "component": "Speaker_Red_Lead_VO_PLUS_InsulationOD_UNMEASURED",
+      "insulated_path_length_mm": 59.39920206190004,
+      "illustrative_bare_end_mm": 1.8,
+      "minimum_sampled_centerline_radius_mm": 2.8945255488959734,
+      "exact_service_loop_arc_radius_mm": 3,
+      "termination": "VO+",
+      "source_and_termination_locations_unverified": true
+    },
+    {
+      "component": "Speaker_Black_Lead_VO_MINUS_NOT_GND_InsulationOD_UNMEASURED",
+      "insulated_path_length_mm": 57.87291357567929,
+      "illustrative_bare_end_mm": 1.8,
+      "minimum_sampled_centerline_radius_mm": 2.945575622154915,
+      "exact_service_loop_arc_radius_mm": 3,
+      "termination": "VO-; not GND",
+      "source_and_termination_locations_unverified": true
+    }
+  ],
+  "speaker_right_boss_offset_mm": 8,
+  "right_boss_center_mm": [
+    93,
+    114.3
+  ],
+  "amplifier_speaker_head_diameter_mm": 3.5,
+  "driver_diameter_mm": 3,
+  "amp_terminal_source_footprint_mm": [
+    7,
+    7
+  ],
+  "terminal_height_and_ports_assumed": true,
+  "audio_fasteners": [
+    {
+      "name": "PAM8302_M2x6_Screw_1_NOMINAL_NO_THREADS",
+      "engagement_mm": 4.4,
+      "other_solid_interference_mm3": 0,
+      "3mm_driver_interference_mm3": 0
+    },
+    {
+      "name": "PAM8302_M2x6_Screw_2_NOMINAL_NO_THREADS",
+      "engagement_mm": 4.4,
+      "other_solid_interference_mm3": 0,
+      "3mm_driver_interference_mm3": 0
+    },
+    {
+      "name": "MiniSpeaker_Retainer_M2x6_Screw_1_NOMINAL_NO_THREADS",
+      "engagement_mm": 4.500000000000002,
+      "other_solid_interference_mm3": 0,
+      "3mm_driver_interference_mm3": 0
+    },
+    {
+      "name": "MiniSpeaker_Retainer_M2x6_Screw_2_NOMINAL_NO_THREADS",
+      "engagement_mm": 4.500000000000002,
+      "other_solid_interference_mm3": 0,
+      "3mm_driver_interference_mm3": 0
+    }
+  ],
+  "lid_lifts": [
+    {
+      "lift_mm": 0.1,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 3,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 10,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 60,
+      "collision_mm3": 0
+    }
+  ],
+  "central_pcb_swept_volume_collision_mm3": 0,
+  "user_lid_pose_preserved": true,
+  "tie_is_visual_representation_only": true,
+  "speaker_terminals_and_frame_unmeasured": true,
+  "wire_diameter_unmeasured": true,
+  "fabrication_ready": false,
+  "remaining_fit_checks": [
+    "Speaker frame/tabs, cable exit and holder contact must be measured.",
+    "Wire insulation OD, actual bend limits and final stripped length must be measured.",
+    "Installed output terminal height/ports and M2 head dimensions must match the model.",
+    "FDM fit and speaker acoustic performance must be tested."
+  ],
+  "timeline_messages": []
+}

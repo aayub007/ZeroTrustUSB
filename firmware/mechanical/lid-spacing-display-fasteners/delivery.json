@@ -1,0 +1,15 @@
+﻿{
+    "document":  "ZeroTrustUSB_C15_Mechanical_Drawing v95",
+    "archive":  "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\lid-spacing-display-fasteners\\ZeroTrustUSB_LidSpacing_DisplayScrews_EDITABLE.f3d",
+    "bytes":  4401906,
+    "outside_mm":  [
+                       150,
+                       120,
+                       60
+                   ],
+    "display_screws_modeled":  4,
+    "real_lid_assembly_motion_verified":  true,
+    "header_dimensions_provisional":  true,
+    "electronics_firmware_preserved":  true,
+    "measured_display_retainer_gap_mm":  5.8767992488476644
+}

@@ -1,0 +1,17 @@
+﻿{
+    "document":  "ZeroTrustUSB_C15_Mechanical_Drawing v93",
+    "archive":  "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\neopixel-1643\\ZeroTrustUSB_NeoPixel1643_EDITABLE.f3d",
+    "archive_bytes":  4302499,
+    "lid_visible":  true,
+    "history_enabled":  true,
+    "timeline_count":  518,
+    "outside_mm":  [
+                       150,
+                       120,
+                       60
+                   ],
+    "exact_SKU_STEP_unavailable":  true,
+    "model_source_based_and_height_unverified":  true,
+    "electronics_firmware_unchanged":  true,
+    "modeled_fit_and_rigid_lid_assembly_movement_passed":  true
+}

@@ -20,13 +20,13 @@
     "output_sha256": "246fca63d2c0b1e519e9263e5ac4404140b9c55dc983898455cce29d37b4a733"
   },
   "approved.wav": {
-    "source": "meme-okay-lets-go.wav",
-    "source_sha256": "d0c26c97ac45c17b8800d7e7142de34e00261ea3b3c1ef9b26d2bed0f670db0f",
+    "source": "approved-user-1548ba6caa33.wav",
+    "source_sha256": "1548ba6caa337f600bfdb38f49640756b0e39f5bb32828f5e80fa1a50d7e6503",
     "original_channels": 2,
     "original_rate": 44100,
-    "original_frames": 349184,
-    "output_frames": 126688,
-    "output_bytes": 253420,
-    "output_sha256": "b8cea8cd146b9db4f9b6165b2e69b8d1485b2c4c58bcac449562f3d58fec15e9"
+    "original_frames": 81792,
+    "output_frames": 29675,
+    "output_bytes": 59394,
+    "output_sha256": "eb37edb00754d0fb707dafbf14b6d6f9afe2b8e0529d91f6928e004712417b8f"
   }
 }

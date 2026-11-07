@@ -229,13 +229,15 @@ static esp_err_t rb_wait_semaphore(ringbuf_handle_t *rb, TickType_t ticks_to_wai
  * Note:
  * In order to improve efficiency, register is operated directly
  */
-static inline void ledc_set_left_duty_fast(uint32_t duty_val)
+/* These helpers must reside in IRAM even when -Os chooses not to inline them.
+ * LittleFS/NVS can disable flash cache while the PWM timer interrupt runs. */
+static void IRAM_ATTR ledc_set_left_duty_fast(uint32_t duty_val)
 {
     *g_ledc_left_duty_val = (duty_val) << 4; /* Discard decimal part */
     *g_ledc_left_conf0_val |= 0x00000014;
     *g_ledc_left_conf1_val |= 0x80000000;
 }
-static inline void ledc_set_right_duty_fast(uint32_t duty_val)
+static void IRAM_ATTR ledc_set_right_duty_fast(uint32_t duty_val)
 {
     *g_ledc_right_duty_val = (duty_val) << 4; /* Discard decimal part */
     *g_ledc_right_conf0_val |= 0x00000014;

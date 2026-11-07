@@ -1,0 +1,10 @@
+{
+  "source": "approved-user-1548ba6caa33.wav",
+  "source_sha256": "1548ba6caa337f600bfdb38f49640756b0e39f5bb32828f5e80fa1a50d7e6503",
+  "original_channels": 2,
+  "original_rate": 44100,
+  "original_frames": 81792,
+  "output_frames": 29675,
+  "output_bytes": 59394,
+  "output_sha256": "eb37edb00754d0fb707dafbf14b6d6f9afe2b8e0529d91f6928e004712417b8f"
+}

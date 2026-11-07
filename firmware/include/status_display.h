@@ -54,10 +54,10 @@ class StatusDisplay {
       screen_.fillRoundRect(12, 42, 456, 38, 5, s.accent);
       const uint16_t ink = s.accent == HX8357_BLUE ? WHITE : BG;
       text(22, 47, clipped(s.headline, 36), 2, ink);
-      text(22, 68, "USB DATA / POWER SWITCHING: SIMULATION ONLY", 1, ink);
+      text(22, 68, "INSPECTION ONLY: COMPUTER PASSTHROUGH UNAVAILABLE", 1, ink);
     }
     line(s.reader, previous_.reader, 22, 93, 432, 10, 1, MUTED, PANEL);
-    line(s.uid, previous_.uid, 22, 108, 432, 18, 2, WHITE, PANEL);
+    line(s.uid, previous_.uid, 22, 108, 432, 18, 1, WHITE, PANEL);
     line(s.identity, previous_.identity, 22, 133, 432, 10, 1, CYAN, PANEL);
     line(s.light, previous_.light, 22, 181, 128, 18, s.light.length()>10?1:2, WHITE, PANEL);
     line(s.voltage, previous_.voltage, 176, 181, 128, 18, s.voltage.length()>10?1:2, WHITE, PANEL);

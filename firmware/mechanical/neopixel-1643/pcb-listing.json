@@ -1,0 +1,94 @@
+[
+    {
+        "name":  "Adafruit NeoPixel Ring 12 rev B.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2012%20rev%20B.brd"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 12 rev B.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2012%20rev%20B.sch"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 12.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2012.brd"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 12.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2012.sch"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 16 B.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2016%20B.brd"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 16 B.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2016%20B.sch"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 16 rev C.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.brd"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 16 rev C.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2016%20rev%20C.sch"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 16.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2016.brd"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 16.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2016.sch"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 24 B.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2024%20B.brd"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 24 B.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2024%20B.sch"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 24 rev C.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2024%20rev%20C.brd"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 24 rev C.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2024%20rev%20C.sch"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 24.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2024.brd"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 24.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2024.sch"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 60 Quarter rev B.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2060%20Quarter%20rev%20B.brd"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 60 Quarter rev B.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2060%20Quarter%20rev%20B.sch"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 60 Quarter.brd",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2060%20Quarter.brd"
+    },
+    {
+        "name":  "Adafruit NeoPixel Ring 60 Quarter.sch",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/Adafruit%20NeoPixel%20Ring%2060%20Quarter.sch"
+    },
+    {
+        "name":  "README.md",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/README.md"
+    },
+    {
+        "name":  "assets",
+        "download_url":  null
+    },
+    {
+        "name":  "license.txt",
+        "download_url":  "https://raw.githubusercontent.com/adafruit/Adafruit-NeoPixel-Ring/master/license.txt"
+    }
+]

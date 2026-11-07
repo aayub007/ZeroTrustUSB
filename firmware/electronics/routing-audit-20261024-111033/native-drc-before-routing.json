@@ -1,0 +1,552 @@
+{
+  "document": "ZeroTrustUSB_C15_Final_Schematic v3",
+  "document_id": "urn:adsk.wipprod:dm.lineage:Orcn1BkXSB-ZZ63GjLeAUw",
+  "checked": true,
+  "counts": {
+    "Air Wire": 90
+  },
+  "errors": [
+    {
+      "description": "Air Wire",
+      "x": 13004800,
+      "y": 10972800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 21945600,
+      "y": 24384000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18694400,
+      "y": 20523200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 16963136,
+      "y": 21742400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 20320000,
+      "y": 23368000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 17272000,
+      "y": 10972800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18897600,
+      "y": 14630400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18724800,
+      "y": 24993600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 36372800,
+      "y": 10393600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 28041600,
+      "y": 26009600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 36169600,
+      "y": 20147200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 15231872,
+      "y": 20320000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 14727936,
+      "y": 23368000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 12899136,
+      "y": 19507200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 10566400,
+      "y": 16256000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 10566400,
+      "y": 21539200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 30073600,
+      "y": 8128000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 26009600,
+      "y": 7721600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 34950400,
+      "y": 21539200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 34950400,
+      "y": 18288000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 35356800,
+      "y": 15036800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 35763200,
+      "y": 13411200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 16963136,
+      "y": 19100800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18694400,
+      "y": 21336000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 35560000,
+      "y": 11785600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 17272000,
+      "y": 11785600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 10972800,
+      "y": 10363200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 15646400,
+      "y": 9956800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18897600,
+      "y": 7924800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 13614400,
+      "y": 8128000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 31902400,
+      "y": 7721600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 34544000,
+      "y": 8940800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 36576000,
+      "y": 23571200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 36779200,
+      "y": 10363200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 38608000,
+      "y": 9347200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 30886400,
+      "y": 26009600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 29260800,
+      "y": 27228800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 33324800,
+      "y": 27228800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 34950400,
+      "y": 25196800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 16256000,
+      "y": 16256000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 13004800,
+      "y": 15036800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 20523200,
+      "y": 11785600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 17272000,
+      "y": 13411200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 13004800,
+      "y": 13817600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 17272000,
+      "y": 13004800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 20523200,
+      "y": 12598400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 13004800,
+      "y": 13817600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 17272000,
+      "y": 13817600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 20523200,
+      "y": 12192000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 16256000,
+      "y": 15849600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 20320000,
+      "y": 18694400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18694400,
+      "y": 22148800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 27228800,
+      "y": 25806400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 20320000,
+      "y": 18694400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18694400,
+      "y": 22961600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 27635200,
+      "y": 26212800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 17068800,
+      "y": 8128000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 26212800,
+      "y": 11176000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 36169600,
+      "y": 11988800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 15540736,
+      "y": 23774400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 12899136,
+      "y": 21539200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 24278336,
+      "y": 19507200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 35763200,
+      "y": 12395200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18588736,
+      "y": 19100800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 12598400,
+      "y": 27228800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 13411200,
+      "y": 27228800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 19710400,
+      "y": 26212800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 13614400,
+      "y": 16662400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 32715200,
+      "y": 9347200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 25572800,
+      "y": 19507200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 33121600,
+      "y": 9753600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 33731200,
+      "y": 19913600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 34137600,
+      "y": 24790400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18694400,
+      "y": 13817600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18694400,
+      "y": 14630400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 18694400,
+      "y": 19507200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 16256000,
+      "y": 21539200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 16256000,
+      "y": 17068800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 33934400,
+      "y": 11785600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 34747200,
+      "y": 11785600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 33324800,
+      "y": 21539200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 34137600,
+      "y": 21539200,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 27635200,
+      "y": 27228800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 28448000,
+      "y": 27228800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 20523200,
+      "y": 17881600,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 20523200,
+      "y": 18694400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 36169600,
+      "y": 17302400,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 34137600,
+      "y": 20492800,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 34137600,
+      "y": 22352000,
+      "layer": 19
+    },
+    {
+      "description": "Air Wire",
+      "x": 38201600,
+      "y": 19273600,
+      "layer": 19
+    }
+  ],
+  "routing_performed": false,
+  "blocker": "Normal MCP scripts rejected while Electronics Select command active after native DRC."
+}

@@ -1,3 +1,5 @@
+> Superseded workflow: see [authorization-workflow.md](authorization-workflow.md) for the current inspection-only state machine, employee-only reuse, dashboard approval and hardware fault handling. The earlier integration notes below are historical.
+
 # MAX3421E identification and card authorization
 
 The Adafruit USB Host FeatherWing #5858 uses shared SPI SCK12/MOSI11/MISO13,

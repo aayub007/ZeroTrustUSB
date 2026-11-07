@@ -1,0 +1,15 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v54",
+  "id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "save_succeeded": true,
+  "editable_export": "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\simple-rebuild-20261023\\ZeroTrustUSB_Simple_Enclosure_EDITABLE.f3d",
+  "export_bytes": 388694,
+  "capture_history_enabled": true,
+  "components": [
+    "Enclosure_Base",
+    "Removable_Lid",
+    "PCB_Reference_PROVISIONAL_160x100_Mounts_Unverified"
+  ],
+  "old_design_backup": "ZeroTrustUSB_Before_Simple_Reset_BACKUP.f3d",
+  "cloud_search_status": "Offline; no newer PCB geometry could be inspected. Native document.save returned True."
+}

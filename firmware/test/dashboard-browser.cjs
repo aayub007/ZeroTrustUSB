@@ -70,6 +70,33 @@ const server = http.createServer(async (req, res) => {
     res.end(JSON.stringify({editable:true,revision:registryRevision,cards:registry})); return;
   }
   if (req.url === '/api/state') { res.end(JSON.stringify({...hardwareState,registryRevision})); return; }
+  if(['/api/inspection/start','/api/inspection/stop'].includes(req.url)) {
+    assert.equal(req.method,'POST');
+    let body='';for await(const chunk of req) body+=chunk;
+    const p=hardwareState.inspection;
+    if(req.url.endsWith('/start')) {
+      assert.equal(new URLSearchParams(body).get('bootId'),hardwareState.bootId);
+      if(p.limiterReadbackMatched) {
+        p.active=true;p.state='checking_power';p.reason='Checking VBUS design thresholds';p.enLow=false;p.oeHigh=true;
+        res.writeHead(202);res.end('{"ok":true}');return;
+      }
+      p.state='blocked_configuration';
+      p.reason='No verified current-limit configuration or validated INA219 output-voltage range exists. Inspection blocked.';
+      res.writeHead(409);res.end(JSON.stringify({error:p.reason}));return;
+    }
+    p.active=false;p.state='stopped';p.reason='Inspection stopped; USB data disconnected, load disabled.';
+    p.oeHigh=true;p.enLow=true;p.selectLow=true;
+    res.end('{"ok":true}');return;
+  }
+  if (hardwareState.authorization && ['/api/usb/approve','/api/usb/reject','/api/usb/session/revoke'].includes(req.url)) {
+    let body='';for await(const chunk of req)body+=chunk;
+    const p=hardwareState.authorization,args=new URLSearchParams(body);
+    if(args.get('insertion')!==p.insertion) {res.writeHead(409);res.end('{"error":"USB insertion changed; refresh and retry"}');return;}
+    if(p.fault || req.url==='/api/usb/approve' && p.state!=='pending_admin') {res.writeHead(409);res.end('{"error":"Authorization not permitted"}');return;}
+    if(req.url==='/api/usb/approve') {p.state='admin_ack';p.colour='BLUE';p.granted=true;p.authorizingRole='Dashboard administrator';p.authorizingId='test-user';p.reason='Admin approved; authorization granted';}
+    else {p.state='denied';p.colour='RED';p.granted=false;p.reason='Rejected by administrator';}
+    p.requiredAction=p.reason;res.end('{"ok":true}');return;
+  }
   if (req.url === '/api/audio/control' && req.method==='POST') {
     let body=''; for await(const chunk of req) body+=chunk;
     const action=new URLSearchParams(body).get('action');
@@ -555,6 +582,99 @@ let browser, socket;
   assert.equal(await evaluate('document.documentElement.dataset.theme'),'light','Saved appearance restores after reload');
   await evaluate('document.getElementById("btnAppearance").click()');
   assert.equal(await evaluate('(()=>{const log=document.getElementById("log"),first=log.firstChild;renderLog(DashboardState.log);return log.firstChild===first;})()'),true,'Unchanged telemetry does not rebuild or animate the log');
+  if(!live) {
+    hardwareState.usbHost={ready:true,present:true,identified:true,persistentIdentity:true,vid:0x1234,pid:0x5678,serial:'sample',manufacturer:'Maker',product:'Drive',identity:'USB 1234:5678',status:'Admin approval required.'};
+    hardwareState.authorization={state:'pending_admin',reason:'Admin approval required.',requiredAction:'Admin approval required.',classification:'new',colour:'YELLOW',insertion:'browser-test:1',sequence:1,granted:false,fault:false,authorizingRole:'None',authorizingId:'',inspectionOnly:true,computerPassthroughAvailable:false,computerDataConnected:false,powerSource:'VIN2 selected / output inactive',currentLimitFault:false};
+    hardwareState.cardManagement={pending:true,message:'Tap an existing registered admin RFID card to confirm add'};
+    await until('!document.getElementById("usbApprovePending").disabled');
+    assert.match(await evaluate('document.getElementById("workflowDetails").textContent'),/computer passthrough unavailable/);
+    assert.match(await evaluate('document.getElementById("cardManagement").textContent'),/existing registered admin RFID/);
+    await evaluate('document.getElementById("usbApprovePending").click()');
+    await until('liveHardware.authorization?.state==="admin_ack" && document.getElementById("liveRgb").textContent==="BLUE"');
+    assert.equal(hardwareState.authorization.authorizingRole,'Dashboard administrator');
+    assert.equal(hardwareState.authorization.computerDataConnected,false);
+    hardwareState.authorization.state='granted';hardwareState.authorization.colour='GREEN';
+    await until('document.getElementById("liveRgb").textContent==="GREEN"');
+    Object.assign(hardwareState.authorization,{state:'pending_employee',classification:'approved',requiredAction:'Employee verification required.',reason:'Employee verification required.',granted:false,colour:'YELLOW',insertion:'browser-test:2'});
+    await until('liveHardware.authorization?.insertion==="browser-test:2" && document.getElementById("liveRgb").textContent==="YELLOW"');
+    assert.equal(await evaluate('document.getElementById("usbApprovePending").disabled'),true,'Dashboard admin cannot replace employee verification');
+    assert.equal(await evaluate('authRequest("/api/usb/approve",{method:"POST",body:new URLSearchParams({insertion:"browser-test:1"})}).then(()=>false,e=>e.message.includes("insertion changed"))'),true,'A stale insertion cannot approve another device');
+    Object.assign(hardwareState.authorization,{state:'fault',fault:true,reason:'Current Limit FLT active',requiredAction:'Clear fault; reset required',colour:'RED',currentLimitFault:true});
+    await until('document.getElementById("liveRgb").textContent==="RED" && document.getElementById("usbHostDecision").textContent.includes("FLT")');
+    assert.equal(await evaluate('document.getElementById("usbRejectPending").disabled'),true);
+    assert.match(await evaluate('document.getElementById("faultBadge").textContent'),/FLT active/);
+    Object.assign(hardwareState.authorization,{state:'pending_admin',fault:false,currentLimitFault:false,classification:'new',reason:'Admin approval required.',requiredAction:'Admin approval required.',colour:'YELLOW'});
+    await until('!document.getElementById("usbApprovePending").disabled');
+    assert.equal(await evaluate('(()=>{DashboardState.meta.link="stale";render(DashboardState);return document.getElementById("usbApprovePending").disabled;})()'),true,'Stale telemetry disables approval');
+    await until('!document.getElementById("usbApprovePending").disabled');
+  }
+  if(!live) {
+    delete hardwareState.authorization;
+    hardwareState.benchMode=true;
+    hardwareState.reader={ready:true,version:0xb2,cardReadVerified:true};
+    hardwareState.card={sequence:3,uid:'63 DE 5E F6',role:'Unverified',name:'',result:'uid_read',scannedAtMs:123000,colour:'NOT_IMPLEMENTED'};
+    hardwareState.rgb={implemented:false,colour:'NOT_IMPLEMENTED',reason:'Not implemented'};
+    hardwareState.components=[
+      {id:'light',name:'VEML7700 enclosure light',implemented:true,status:'Working',detail:'61.26 lux; shared TFT/Serial sample'},
+      {id:'rfid',name:'MFRC522 UID reading',implemented:true,status:'Working',detail:'UID received this connection'},
+      {id:'tft',name:'HX8357D display',implemented:true,status:'Output active',detail:'Driver initialized; physical screen feedback is not wired'},
+      {id:'power',name:'INA219 voltage / current',implemented:false,status:'Not implemented',detail:'Not active in current test'},
+      {id:'usb',name:'MAX3421E enumeration',implemented:false,status:'Not implemented',detail:'Not active in current test'}];
+    await until('!document.getElementById("benchComponents").hidden && document.getElementById("summaryReader").textContent==="Working"');
+    assert.match(await evaluate('document.getElementById("componentStatusRows").textContent'),/VEML7700.*Working/);
+    assert.match(await evaluate('document.getElementById("componentStatusRows").textContent'),/HX8357D.*Output active/);
+    for(const id of ['liveRgb','audioState','powerSummary','usbHostReady']) assert.match(await evaluate(`document.getElementById('${id}').textContent`),/Not implemented/);
+    assert.equal(await evaluate('document.getElementById("btnAddCard").disabled'),true,'Bench UI must not enable card management');
+    assert.equal(await evaluate('document.getElementById("audioTone").disabled'),true);
+    assert.match(await evaluate('document.getElementById("cardRows").textContent'),/preserved/);
+    hardwareState.reader.cardReadVerified=false;
+    hardwareState.components[1].status='Unverified';
+    await until('document.getElementById("summaryReader").textContent==="Tap to verify"');
+    assert.match(await evaluate('document.getElementById("liveReader").textContent'),/UID reading unverified/,'SPI response alone must not claim working card reading');
+    assert.equal(await evaluate('(()=>{DashboardState.meta.link="stale";render(DashboardState);return document.getElementById("summaryReader").textContent;})()'),'Stale');
+    assert.match(await evaluate('document.getElementById("componentStatusRows").textContent'),/Stale/);
+    assert.equal(await evaluate('document.getElementById("audioTone").disabled'),true);
+    await until('document.getElementById("benchFreshness").textContent==="Live firmware status"');
+    hardwareState.rgb={implemented:true,colour:'BLUE',pin:42,ledCount:16,rolesLoaded:true,reason:'Admin identified only; no USB permission granted'};
+    hardwareState.card={...hardwareState.card,role:'Admin',result:'admin_recognized',colour:'BLUE'};
+    await until('document.getElementById("liveRgb").textContent==="BLUE"');
+    hardwareState.inspection={implemented:true,active:false,state:'blocked_configuration',reason:'No verified current-limit configuration.',oeHigh:true,enLow:true,selectLow:true,fltHigh:true,controllerVerified:true,limiterConfigurationVerified:false,voltageCriteriaVerified:false};
+    hardwareState.limiterReadOnly={attempted:true,verified:false,detail:'Readback captured; protection NOT verified',raw:[0xFE80,null,0xFFFF,0xFFF0],nominalResistanceOhm:null,nominalCurrentEstimateA:null};
+    await until('!document.getElementById("inspectionStart").disabled');
+    assert.match(await evaluate('document.getElementById("limiterReadOnly").textContent'),/Wiper0=0xFE80.*NV wiper0=unavailable.*NOT verified/,'Read-only telemetry must preserve partial raw reads without claiming a verified setting');
+    const beforeInspection=JSON.stringify({usb:hardwareState.usb,card:hardwareState.card});
+    await evaluate('document.getElementById("inspectionStart").click()');
+    await until('document.getElementById("inspectionError").textContent.includes("No verified current-limit configuration")');
+    assert.equal(hardwareState.inspection.active,false);
+    assert.equal(hardwareState.inspection.enLow,true);
+    assert.equal(hardwareState.inspection.oeHigh,true);
+    assert.equal(JSON.stringify({usb:hardwareState.usb,card:hardwareState.card}),beforeInspection,'Blocked start must not change USB routing or card identity');
+    await evaluate('document.getElementById("inspectionStop").click()');
+    await until('document.getElementById("inspectionState").textContent==="stopped"');
+    assert.match(await evaluate('document.getElementById("inspectionOutputs").textContent'),/OE14=HIGH.*S15=LOW.*EN48=LOW/);
+    hardwareState.inspection.limiterReadbackMatched=true;
+    hardwareState.inspection.voltageMinDesign=4.40;hardwareState.inspection.voltageMaxDesign=5.25;
+    await until('!document.getElementById("inspectionStart").disabled');
+    await evaluate('document.getElementById("inspectionStart").click()');
+    await until('document.getElementById("inspectionState").textContent==="checking_power"');
+    assert.equal(await evaluate('document.getElementById("inspectionStart").disabled'),true,'An active inspection cannot be restarted/extended');
+    hardwareState.inspection={...hardwareState.inspection,state:'enumerated',reason:'Descriptor test only',oeHigh:false,voltage:4.740,currentMa:247.25,nominalCurrentMa:500,volatileWiper:239,vid:0x1234,pid:0xabcd,descriptors:'VID=1234 PID=abcd',manufacturer:'Mock manufacturer',product:'Mock device',busDiagnostics:'J=1 K=0 attach-event=1'};
+    await until('document.getElementById("inspectionOutputs").textContent.includes("1234:abcd")');
+    assert.match(await evaluate('document.getElementById("inspectionOutputs").textContent'),/NOT bench verified.*NOT calibration/);
+    assert.match(await evaluate('document.getElementById("inspectionOutputs").textContent'),/Nominal 500 mA register/);
+    assert.match(await evaluate('document.getElementById("inspectionOutputs").textContent'),/247\.250 mA.*NOT bench calibrated/);
+    assert.match(await evaluate('document.getElementById("inspectionOutputs").textContent'),/4\.740 V.*4\.40–5\.25 V/,'Show the actual low-power test window from firmware');
+    assert.match(await evaluate('document.getElementById("inspectionOutputs").textContent'),/Bus: J=1 K=0 attach-event=1/,'Keep real host bus diagnostics visible');
+    assert.equal(await evaluate('document.getElementById("usbApprovePending").disabled'),true);
+    await evaluate('document.getElementById("inspectionStop").click()');
+    await until('document.getElementById("inspectionState").textContent==="stopped"');
+    assert.equal(hardwareState.inspection.enLow,true);assert.equal(hardwareState.inspection.oeHigh,true);
+    assert.equal(await evaluate('(()=>{DashboardState.meta.link="stale";renderInspectionTest(DashboardState);return document.getElementById("inspectionStart").disabled;})()'),true);
+    assert.match(await evaluate('document.getElementById("authNote").textContent'),/identification only/);
+    assert.match(await evaluate('document.getElementById("approvedBy").textContent'),/No USB authorization/);
+    assert.equal(await evaluate('document.getElementById("usbApprovePending").disabled'),true);
+    assert.equal(await evaluate('document.getElementById("audioTone").disabled'),true);
+  }
   await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
   assert.equal(await evaluate('document.documentElement.scrollWidth > innerWidth'), false, 'Mobile overflow');
   await evaluate('document.getElementById("btnAppearance").click()');

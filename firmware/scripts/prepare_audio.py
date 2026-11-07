@@ -13,7 +13,7 @@ import wave
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {"fah.wav": "fahhhhhhhhhhhhhh.wav", "nope.wav": "nope-meme-sound-effect.wav",
-           "approved.wav": "meme-okay-lets-go.wav"}
+           "approved.wav": "approved-user-1548ba6caa33.wav"}
 
 def convert(source, target):
     with wave.open(str(source), "rb") as w:

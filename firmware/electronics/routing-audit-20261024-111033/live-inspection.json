@@ -1,0 +1,242 @@
+{
+  "board_document": "ZeroTrustUSB_C15_Final_Schematic v3",
+  "board_id": "urn:adsk.wipprod:dm.lineage:Orcn1BkXSB-ZZ63GjLeAUw",
+  "board_backup": "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\electronics\\routing-audit-20261024-111033\\BEFORE_ROUTING_LIVE_BOARD.brd",
+  "schematic_backup": "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\electronics\\routing-audit-20261024-111033\\BEFORE_ROUTING_LINKED_SCHEMATIC.sch",
+  "board_modified_flag_after_export": true,
+  "checked": false,
+  "elements": 30,
+  "signals": 37,
+  "stored_api_error_count": 393,
+  "stored_error_descriptions": {
+    "Air Wire": 46,
+    "Board Outline Clearance": 7,
+    "Overlap": 55,
+    "Copper Clearance": 285
+  },
+  "signal_summaries": [
+    {
+      "name": "+3V3",
+      "contacts": 12,
+      "wire_count": 42,
+      "via_count": 0
+    },
+    {
+      "name": "GND",
+      "contacts": 28,
+      "wire_count": 119,
+      "via_count": 0
+    },
+    {
+      "name": "RFID_CS",
+      "contacts": 2,
+      "wire_count": 103,
+      "via_count": 0
+    },
+    {
+      "name": "SPI_SCK",
+      "contacts": 4,
+      "wire_count": 3,
+      "via_count": 0
+    },
+    {
+      "name": "SPI_MOSI",
+      "contacts": 4,
+      "wire_count": 3,
+      "via_count": 0
+    },
+    {
+      "name": "SPI_MISO",
+      "contacts": 4,
+      "wire_count": 3,
+      "via_count": 0
+    },
+    {
+      "name": "RFID_RST",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "I2C_SDA",
+      "contacts": 4,
+      "wire_count": 3,
+      "via_count": 0
+    },
+    {
+      "name": "I2C_SCL",
+      "contacts": 4,
+      "wire_count": 3,
+      "via_count": 0
+    },
+    {
+      "name": "USB_5V_LIMITED",
+      "contacts": 2,
+      "wire_count": 20,
+      "via_count": 0
+    },
+    {
+      "name": "USB_5V_SENSED",
+      "contacts": 3,
+      "wire_count": 5,
+      "via_count": 0
+    },
+    {
+      "name": "EXT_5V",
+      "contacts": 5,
+      "wire_count": 15,
+      "via_count": 0
+    },
+    {
+      "name": "AUDIO_PWM",
+      "contacts": 2,
+      "wire_count": 123,
+      "via_count": 0
+    },
+    {
+      "name": "SPK_P",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "SPK_N",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "PC_USB_5V",
+      "contacts": 2,
+      "wire_count": 6,
+      "via_count": 0
+    },
+    {
+      "name": "USB_5V_SELECTED",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "USB_POWER_SELECT",
+      "contacts": 2,
+      "wire_count": 92,
+      "via_count": 0
+    },
+    {
+      "name": "USB_POWER_STATUS",
+      "contacts": 3,
+      "wire_count": 2,
+      "via_count": 0
+    },
+    {
+      "name": "LIMIT_EN",
+      "contacts": 2,
+      "wire_count": 101,
+      "via_count": 0
+    },
+    {
+      "name": "LIMIT_FAULT",
+      "contacts": 2,
+      "wire_count": 88,
+      "via_count": 0
+    },
+    {
+      "name": "USB_CS",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "USB_IRQ",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "USB_RST",
+      "contacts": 2,
+      "wire_count": 9,
+      "via_count": 0
+    },
+    {
+      "name": "TS_SELECT",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "TS_OE",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "DEVICE_USB_DM",
+      "contacts": 2,
+      "wire_count": 193,
+      "via_count": 0
+    },
+    {
+      "name": "DEVICE_USB_DP",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "HOST_USB_DM",
+      "contacts": 2,
+      "wire_count": 34,
+      "via_count": 0
+    },
+    {
+      "name": "HOST_USB_DP",
+      "contacts": 2,
+      "wire_count": 36,
+      "via_count": 0
+    },
+    {
+      "name": "PC_USB_DM",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "PC_USB_DP",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "TFT_CS",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "TFT_DC",
+      "contacts": 2,
+      "wire_count": 1,
+      "via_count": 0
+    },
+    {
+      "name": "RING_DATA",
+      "contacts": 2,
+      "wire_count": 7,
+      "via_count": 0
+    },
+    {
+      "name": "N$1",
+      "contacts": 2,
+      "wire_count": 7,
+      "via_count": 0
+    },
+    {
+      "name": "INSERT_SW",
+      "contacts": 3,
+      "wire_count": 19,
+      "via_count": 0
+    }
+  ],
+  "board_geometry_modified_by_assistant": false
+}

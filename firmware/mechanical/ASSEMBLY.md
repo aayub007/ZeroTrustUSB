@@ -1,3 +1,14 @@
+> **Current 2026-11-01, Fusion v117:** case **150 x 120 x 85 mm**, with **25 mm protected above the 130 x 80 mm PCB reference**. The approved headroom change is applied and exact modeled clearance checks passed. Only overhanging project modules/mounts and their cable passages were raised; base and lid remain the two printed parts. See [current CAD, meshes, views and physical-fit limits](ina219-904-rear-access/STATUS.md). Earlier entries below are historical.
+
+> **Work in progress, 2026-11-01:** Current Limit pins have an open edge cradle and 15.4mm wall clearance; user-confirmed INA219 STEMMA QT and three rear cable pass-throughs are modeled. **PCB header/wiring headroom remains unresolved:** current 60mm case has local 7.4–9.6mm gaps. A 150 x 120 x 85mm / 25mm protected-PCB-space revision awaits the size choice. See [current CAD, views and limits](ina219-904-rear-access/STATUS.md). Older records below are historical.
+
+> **Current 2026-11-01:** MIKROE-4999 manufacturer STEP added to the existing mechanical document. Current enclosure: **150 x 120 x 60 mm**, with a **130 x 80 x 1.6 mm provisional PCB reference**. USB carriers and Click guides are integral with the base; printed straps/retainers are replaced by hardware washers and a provisional integral speaker clip. The print set is base plus lid. See [current CAD, meshes, validation, hardware and fit limits](current-limit-4999/README.md). Earlier records below are historical.
+
+> **Current on 2026-10-24:** existing Fusion document saved as **v103**. The female USB adapter is raised **9 mm** and shifted rearward **19 mm**, with its outside opening following the position. A separate removable cradle attaches through two outside M3x10 screws; a removable strap uses two M2.5x10 screws. Support-to-bare-PCB gap is **18.4 mm**, adapter-to-bare-PCB gap **21.4 mm**. Closed modeled interference, inward removal and timeline checks passed. Actual adapter fit and final populated-PCB clearance remain unverified. See [current support, views, validation and editable CAD](usb-female-B08M5HXDSJ/RAISED-SUPPORT.md). Earlier assembly descriptions below are historical.
+
+> **Work in progress:** Adafruit #5871 source-CAD model and carrier were built, but the Fusion MCP connection failed during final validation. Their final saved/recovered state and delivery archive are unconfirmed. See [current status](usb-switch-5871/STATUS.md). The completed v103 delivery above remains the last fully verified assembly.
+
+
 # ZeroTrustUSB provisional enclosure assembly
 
 The provisional assembly is saved in the existing `ZeroTrustUSB_C15_Mechanical_Drawing` Fusion document, lineage `HuNoXnpKRzaUNEx4vQy8gQ`. Final observed checkpoint: v47. Capture Design History remains enabled. The original layout is retained in `Before_Enclosure_Assembly.f3d`.

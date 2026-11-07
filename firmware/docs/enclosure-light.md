@@ -133,6 +133,6 @@ are local dashboard and Serial/activity-log alerts, not email or phone push.
 
 ## Future physical cutoff
 
-The TS3USB30 test program uses GPIO15 HIGH to disable USB data, with GPIO14 for path selection. Its wiring must be confirmed before integrating it into main firmware. The current-limit test uses GPIO48 but does not establish its disable polarity. Existing USB_CS on GPIO10 is a chip-select, not a USB cutoff. The dashboard explicitly distinguishes firmware policy blocking from physical disconnection. Keep Wi-Fi and monitoring alive to deliver alerts.
+The corrected TS3USB30 wiring is OE=GPIO14 (HIGH disables USB data) and S=GPIO15 (LOW selects PORT1). Firmware and the standalone test share include/usb_switch_pins.h. The current bench firmware holds OE HIGH and S LOW. Load EN GPIO48 starts LOW and can be enabled only by the manual TEST_LIMITER command for a bounded no-load test. Existing USB_CS on GPIO10 is a chip-select, not a USB cutoff. Firmware output commands do not prove physical disconnection. Historical backups retain their original wiring and must not be uploaded without applying the corrected pin header.
 
 INA219 is now supported on the same shared bus. See [INA219 power telemetry](ina219.md) for measurement wiring, API fields and testing. USB cutoff remains a labeled simulation.

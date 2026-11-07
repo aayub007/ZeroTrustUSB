@@ -1,0 +1,17 @@
+{
+  "socket_front_x_mm": -0.5,
+  "opening_width_mm": 15.100000000000001,
+  "opening_height_mm": 7.6,
+  "clearance_each_side_mm": 0.3,
+  "base_solids": 1,
+  "removed_wall_volume_mm3": 344.27999999996973,
+  "adapter_base_intersections": [],
+  "timeline_messages": [],
+  "other_assembly_poses_preserved": true,
+  "mount_added": false,
+  "wiring_added": false,
+  "physical_adapter_fit_verified": false,
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v102",
+  "archive": "C:\\Users\\aayus\\Desktop\\Fall2026\\TPJ\\ZeroTrustUSB-push\\firmware\\mechanical\\usb-female-B08M5HXDSJ\\ZeroTrustUSB_ExternalUSB_Port_PROVISIONAL_EDITABLE.f3d",
+  "saved": true
+}

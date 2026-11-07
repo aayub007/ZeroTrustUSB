@@ -1,0 +1,143 @@
+{
+  "closed_bounds": {
+    "usb_host": {
+      "min_mm": [
+        133.0000000000001,
+        21.200000000000063,
+        20.000000000000004
+      ],
+      "max_mm": [
+        141.50000000000009,
+        72.41373898069709,
+        42.86
+      ]
+    },
+    "usb_carrier": {
+      "min_mm": [
+        135.0000000000001,
+        19.4000000000001,
+        18.199999999999992
+      ],
+      "max_mm": [
+        146.5000000000001,
+        73.80000000000008,
+        51.00000000000001
+      ]
+    }
+  },
+  "solid_collisions": [],
+  "future_35x18x12_plug_reservation_collisions": [],
+  "fasteners": [
+    {
+      "name": "USB5858_Board_M2x5_Screw_1_NOMINAL_NO_THREADS",
+      "receiver_intersection_mm3": 3.8792386086528166,
+      "expected_thread_pilot_intersection_mm3": 3.8792386086526753,
+      "other_collisions": [],
+      "engagement_mm": 3.43,
+      "3mm_driver_15mm_approach_collisions": []
+    },
+    {
+      "name": "USB5858_Board_M2x5_Screw_2_NOMINAL_NO_THREADS",
+      "receiver_intersection_mm3": 3.8792386086529156,
+      "expected_thread_pilot_intersection_mm3": 3.8792386086526753,
+      "other_collisions": [],
+      "engagement_mm": 3.43,
+      "3mm_driver_15mm_approach_collisions": []
+    },
+    {
+      "name": "USB5858_Board_M2x5_Screw_3_NOMINAL_NO_THREADS",
+      "receiver_intersection_mm3": 3.8792386086528228,
+      "expected_thread_pilot_intersection_mm3": 3.8792386086526753,
+      "other_collisions": [],
+      "engagement_mm": 3.43,
+      "3mm_driver_15mm_approach_collisions": []
+    },
+    {
+      "name": "USB5858_Board_M2x5_Screw_4_NOMINAL_NO_THREADS",
+      "receiver_intersection_mm3": 3.879238608652891,
+      "expected_thread_pilot_intersection_mm3": 3.8792386086526753,
+      "other_collisions": [],
+      "engagement_mm": 3.43,
+      "3mm_driver_15mm_approach_collisions": []
+    },
+    {
+      "name": "USB5858_Carrier_M2x8_Screw_1_NOMINAL_NO_THREADS",
+      "receiver_intersection_mm3": 5.6548667764612315,
+      "expected_thread_pilot_intersection_mm3": 5.654866776461626,
+      "other_collisions": [],
+      "engagement_mm": 5,
+      "3mm_driver_15mm_approach_collisions": [
+        {
+          "part": "USB5858_Board_M2x5_Screw_4_NOMINAL_NO_THREADS",
+          "mm3": 1.1302436440431327
+        }
+      ]
+    },
+    {
+      "name": "USB5858_Carrier_M2x8_Screw_2_NOMINAL_NO_THREADS",
+      "receiver_intersection_mm3": 5.654866776461336,
+      "expected_thread_pilot_intersection_mm3": 5.654866776461626,
+      "other_collisions": [],
+      "engagement_mm": 5,
+      "3mm_driver_15mm_approach_collisions": [
+        {
+          "part": "usb_host",
+          "mm3": 3.737837376553009
+        },
+        {
+          "part": "USB5858_Board_M2x5_Screw_3_NOMINAL_NO_THREADS",
+          "mm3": 1.1258473096892172
+        }
+      ]
+    }
+  ],
+  "lid_lifts": [
+    {
+      "mm": 0.1,
+      "collision_mm3": 0
+    },
+    {
+      "mm": 3,
+      "collision_mm3": 0
+    },
+    {
+      "mm": 10,
+      "collision_mm3": 0
+    },
+    {
+      "mm": 30,
+      "collision_mm3": 0
+    },
+    {
+      "mm": 65,
+      "collision_mm3": 0
+    }
+  ],
+  "pcb_removal_sweep_collision_mm3": 0,
+  "timeline_messages": [],
+  "lid_pose_preserved": true,
+  "source_holes_mm": [
+    [
+      2.54,
+      2.54,
+      2.5
+    ],
+    [
+      48.26,
+      2.54,
+      2.54
+    ],
+    [
+      2.54,
+      20.32,
+      2.5
+    ],
+    [
+      48.26,
+      20.32,
+      2.54
+    ]
+  ],
+  "source_geometry_unscaled": true,
+  "physical_revision_headers_and_fdm_fit_unverified": true
+}

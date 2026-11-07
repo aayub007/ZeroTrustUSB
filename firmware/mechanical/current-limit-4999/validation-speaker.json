@@ -1,0 +1,7 @@
+{
+  "stage": "speaker",
+  "closed_lid_normalized_without_moving_document": true,
+  "bbox_candidates_tested": 5,
+  "interferences": [],
+  "feature_messages": []
+}

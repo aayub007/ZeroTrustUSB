@@ -1,0 +1,49 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing",
+  "document_id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "version_observed_before_async_save": 117,
+  "capture_design_history": true,
+  "outside_mm": [
+    150.0,
+    120.0,
+    85.0
+  ],
+  "pcb_reference_mm": [
+    130.0,
+    80.0,
+    1.6000000000000003
+  ],
+  "base_bodies": 1,
+  "lid_bodies": 1,
+  "pin_tip_to_inner_wall_mm": 15.389800613639999,
+  "user_lid_inspection_pose_preserved": true,
+  "INA219_QT_four_hole_version_user_confirmed": true,
+  "pass_through_purpose_user_confirmed": true,
+  "actual_plug_dimensions_verified": false,
+  "terminal_height_verified": false,
+  "actual_populated_main_pcb_verified": false,
+  "source_manufacturer_body_volumes_preserved": true,
+  "feature_messages": [],
+  "print_parts": [
+    "Enclosure_Base",
+    "Removable_Lid"
+  ],
+  "archive": "C:\\Users/aayus/Desktop/Fall2026/TPJ/ZeroTrustUSB-push/firmware/mechanical/ina219-904-rear-access/ZeroTrustUSB_PinAccess_INA219_RearPassThroughs_EDITABLE.f3d",
+  "archive_bytes": 10489373,
+  "images": [
+    "open-interior.png",
+    "click-open-pin-access.png",
+    "ina219-installed-frame.png",
+    "closed-rear-pass-throughs.png",
+    "closed-assembly.png",
+    "assembly-user-lid-position.png"
+  ],
+  "PCB_headroom_revision_applied": true,
+  "protected_PCB_height_mm": 25.0,
+  "PCB_headroom_validation_passed": true,
+  "PCB_headroom_status": "Approved 25mm PCB component/header/wiring space verified clear in the modeled assembly",
+  "version": 117,
+  "document_modified": false,
+  "base_is_solid": true,
+  "lid_is_solid": true
+}

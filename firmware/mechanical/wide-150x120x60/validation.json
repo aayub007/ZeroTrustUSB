@@ -1,0 +1,327 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing v72",
+  "outside_mm": [
+    150,
+    120,
+    60
+  ],
+  "pcb_reference_mm": [
+    130,
+    80,
+    1.6
+  ],
+  "pcb_mounting_unverified": true,
+  "pcb_local_mounting_centers_mm": [
+    [
+      5,
+      5
+    ],
+    [
+      125,
+      5
+    ],
+    [
+      5,
+      75
+    ],
+    [
+      125,
+      75
+    ]
+  ],
+  "pcb_mount_pitch_mm": [
+    120,
+    70
+  ],
+  "lid_boss_offset_mm": 6,
+  "pcb_corner_to_lid_boss_gap_mm": 0.6568542494923806,
+  "inside_walls_mm": [
+    144,
+    114
+  ],
+  "pcb_to_walls_mm": {
+    "x": 7,
+    "y": 17
+  },
+  "pcb_underside_clearance_mm": 8,
+  "display_real_outline_unchanged": true,
+  "bounds": {
+    "base": {
+      "min_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_mm": [
+        150.0,
+        120.0,
+        57.0
+      ]
+    },
+    "lid": {
+      "min_mm": [
+        0.0,
+        0.0,
+        54.0
+      ],
+      "max_mm": [
+        150.0,
+        120.0,
+        60.0
+      ]
+    },
+    "pcb": {
+      "min_mm": [
+        10.0,
+        20.0,
+        11.0
+      ],
+      "max_mm": [
+        140.0,
+        100.0,
+        12.600000000000001
+      ]
+    },
+    "display_pcb": {
+      "min_mm": [
+        26.739999999999995,
+        26.980000000000004,
+        53.0
+      ],
+      "max_mm": [
+        123.26,
+        93.02,
+        55.0
+      ]
+    },
+    "lcd": {
+      "min_mm": [
+        33.25,
+        32.830000000000005,
+        55.3
+      ],
+      "max_mm": [
+        117.32,
+        87.17000000000002,
+        58.599999999999994
+      ]
+    },
+    "rfid": {
+      "min": [
+        45.05,
+        3.999999999999999,
+        10.0
+      ],
+      "max": [
+        104.95000000000002,
+        5.999999999999998,
+        49.7
+      ]
+    }
+  },
+  "collisions": [],
+  "fasteners": [
+    {
+      "set": "lid",
+      "center_mm": [
+        6.000000000000001,
+        6.000000000000001
+      ],
+      "engagement_mm": 10.8,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "lid",
+      "center_mm": [
+        144.0,
+        6.000000000000001
+      ],
+      "engagement_mm": 10.8,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "lid",
+      "center_mm": [
+        6.000000000000001,
+        114.0
+      ],
+      "engagement_mm": 10.8,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "lid",
+      "center_mm": [
+        144.0,
+        114.0
+      ],
+      "engagement_mm": 10.8,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "pcb",
+      "center_mm": [
+        15.0,
+        25.0
+      ],
+      "engagement_mm": 6.399999999999999,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "pcb",
+      "center_mm": [
+        135.0,
+        25.0
+      ],
+      "engagement_mm": 6.399999999999999,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "pcb",
+      "center_mm": [
+        15.0,
+        95.0
+      ],
+      "engagement_mm": 6.399999999999999,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "pcb",
+      "center_mm": [
+        135.0,
+        95.0
+      ],
+      "engagement_mm": 6.399999999999999,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "display",
+      "center_mm": [
+        29.279999999999994,
+        29.519999999999996
+      ],
+      "engagement_mm": 4.000000000000001,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "display",
+      "center_mm": [
+        120.72000000000001,
+        29.519999999999996
+      ],
+      "engagement_mm": 4.000000000000001,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "display",
+      "center_mm": [
+        29.279999999999994,
+        90.48
+      ],
+      "engagement_mm": 4.000000000000001,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    },
+    {
+      "set": "display",
+      "center_mm": [
+        120.72000000000001,
+        90.48
+      ],
+      "engagement_mm": 4.000000000000001,
+      "head_collision_mm3": 0,
+      "other_shank_collision_mm3": 0,
+      "driver_collision_mm3": 0
+    }
+  ],
+  "lid_removal": [
+    {
+      "lift_mm": 0.1,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 3,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 10,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 60,
+      "collision_mm3": 0
+    }
+  ],
+  "pcb_sweep_base_collision_mm3": 0,
+  "timeline_messages": [],
+  "user_lid_pose_preserved": true,
+  "history_enabled": true,
+  "rfid_antenna_orientation": "XZ plane; outward toward -Y through uncut front wall",
+  "rfid_mounting_verified": false,
+  "rfid_wall_air_gap_mm": 1,
+  "wall_thickness_at_tap_area_mm": 3,
+  "rfid_bounds_mm": {
+    "min": [
+      45.05,
+      3.999999999999999,
+      10.0
+    ],
+    "max": [
+      104.95000000000002,
+      5.999999999999998,
+      49.7
+    ]
+  },
+  "rfid_slide_out_lid_removed": [
+    {
+      "lift_mm": 0.1,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 3,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 10,
+      "collision_mm3": 0
+    },
+    {
+      "lift_mm": 50,
+      "collision_mm3": 0
+    }
+  ],
+  "rfid_envelope_to_bare_pcb_gap_mm": 6,
+  "cradle_back_to_bare_pcb_gap_mm": 12.2,
+  "rfid_header_and_wiring_unverified": true,
+  "rf_performance_tested": false,
+  "all_other_modules_fit_established": false,
+  "rfid_envelope_mm": [
+    59.900000000000006,
+    39.7,
+    2.0
+  ],
+  "rfid_depth_assumed": false,
+  "rfid_body_thickness_source": "User reported 0.2 cm = 2 mm; pins, plug and protruding parts not included in this body.",
+  "right_rear_lip_suppressed_for_connection_space": true,
+  "rfid_outline_source": "User-supplied SunFounder MFRC522 PDF, page 2: 59.9 x 39.7 mm; no detailed mechanical drawing"
+}

@@ -1,0 +1,29 @@
+{
+  "speaker": "SPEAKER_UXCELL_B0D9QXMKWG_31_BODY_44_TABSPAN_15_DEPTH_SOURCE_BASED_NOT_EXACT_STEP",
+  "source": "https://www.harfington.com/en-au/products/p-1535048",
+  "ASIN": "B0D9QXMKWG",
+  "sku": "a24060400ux0326",
+  "published_body_square_mm": 31,
+  "published_overall_tabspan_mm": 44,
+  "published_depth_mm": 15,
+  "published_lead_mm": 100,
+  "mount_hole_pattern_verified": false,
+  "exact_manufacturer_STEP_found": false,
+  "tab_geometry_and_cone_details_nominal": true,
+  "body_bounds_mm": [
+    [
+      60.5,
+      103.4,
+      4
+    ],
+    [
+      91.5,
+      118.4,
+      35
+    ]
+  ],
+  "mount_integral_with_base": true,
+  "base_bodies": 1,
+  "health": [],
+  "printed_solid_volume_mm3": 96520.80629631318
+}

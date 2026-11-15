@@ -1,0 +1,12 @@
+{
+  "sampled_downward_movements_mm": [
+    0.2,
+    1,
+    3,
+    6,
+    12
+  ],
+  "exact_tests": 0,
+  "interferences": [],
+  "conditions": "Lid removed from base,4screws removed, QT cable unplugged, opaque backing/cable seal peeled. Sensor parts translated as a group; deformable tape not simulated."
+}

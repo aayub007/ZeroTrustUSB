@@ -1,0 +1,480 @@
+{
+  "tests": [
+    {
+      "test": "Closed lid/base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs lid",
+      "part": "lid",
+      "mm3": 0
+    },
+    {
+      "test": "VEML vs base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid lift 0.2mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid lift 0.5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid lift 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid lift 2mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid lift 3mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid lift 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid lift 10mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 1mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor assembly lifts 5mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "left QT",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "left QT",
+      "part": "Removable_Lid/Removable_Lid",
+      "mm3": 0
+    },
+    {
+      "test": "right QT",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "right QT",
+      "part": "Removable_Lid/Removable_Lid",
+      "mm3": 0
+    },
+    {
+      "test": "5pin straight-header allowance",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "5pin straight-header allowance",
+      "part": "Removable_Lid/Removable_Lid",
+      "mm3": 0
+    }
+  ],
+  "interferences": [],
+  "base_solids": 1,
+  "lid_solids": 1,
+  "health": [],
+  "actual_QT_cables_and_header_height_unmeasured": true,
+  "QT_seals_must_be_removed_for_unplugging": true
+}

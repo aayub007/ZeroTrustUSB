@@ -1,0 +1,1191 @@
+{
+  "tests": [
+    {
+      "test": "Closed lid/base",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body2",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body3",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body4",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body5",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body6",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body7",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body8",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body9",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body10",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body11",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body12",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body13",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body14",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Body15",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal/Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal (1)",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_BL_M2x6_NOMINAL/HARDWARE_VEML7700_BL_M2x6_NOMINAL",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_BR_M2x6_NOMINAL/HARDWARE_VEML7700_BR_M2x6_NOMINAL",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_TL_M2x6_NOMINAL/HARDWARE_VEML7700_TL_M2x6_NOMINAL",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_TR_M2x6_NOMINAL/HARDWARE_VEML7700_TR_M2x6_NOMINAL",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (1)",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (1)",
+      "part": "Removable_Lid/Removable_Lid",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (2)",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (2)",
+      "part": "Removable_Lid/Removable_Lid",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (3)",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (3)",
+      "part": "Removable_Lid/Removable_Lid",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (4)",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (4)",
+      "part": "Removable_Lid/Removable_Lid",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (5)",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (5)",
+      "part": "Removable_Lid/Removable_Lid",
+      "mm3": 0
+    },
+    {
+      "test": "Sensor/header/plug vs existing assembly HARDWARE_VEML7700_5PIN_MATING_SOCKET_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_MATING_SOCKET_NOMINAL_NOT_FOR_PRINT",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Removable_Lid",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_BL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_BR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_TL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_TR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.2mm HARDWARE_VEML7700_5PIN_MATING_SOCKET_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Removable_Lid",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_BL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_BR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_TL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_TR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 0.5mm HARDWARE_VEML7700_5PIN_MATING_SOCKET_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Removable_Lid",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_BL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_BR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_TL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_TR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 1mm HARDWARE_VEML7700_5PIN_MATING_SOCKET_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Removable_Lid",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_BL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_BR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_TL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_TR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 2mm HARDWARE_VEML7700_5PIN_MATING_SOCKET_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Removable_Lid",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_BL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_BR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_TL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_TR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 3mm HARDWARE_VEML7700_5PIN_MATING_SOCKET_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Removable_Lid",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_BL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_BR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_TL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_TR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 5mm HARDWARE_VEML7700_5PIN_MATING_SOCKET_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_BL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_BR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_TL_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_TR_M2x6_NOMINAL",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 10mm HARDWARE_VEML7700_5PIN_MATING_SOCKET_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Lid assembly lift 20mm HARDWARE_VEML7700_5PIN_MATING_SOCKET_NOMINAL_NOT_FOR_PRINT",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Nominal plug and wire bend reserved envelope",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Plug removal with lid lifted20mm, down2mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Plug removal with lid lifted20mm, down4mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Plug removal with lid lifted20mm, down6mm",
+      "part": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Plug removal with lid lifted20mm, down8mm",
+      "part": "base",
+      "mm3": 0
+    }
+  ],
+  "interferences": [],
+  "health": [],
+  "actual_header_socket_and_wire_dimensions_unmeasured": true,
+  "wire_bend_envelope_mm": [
+    [
+      50.35,
+      91.54,
+      42.39000000000001
+    ],
+    [
+      64.05,
+      95.54,
+      61.39000000000001
+    ]
+  ],
+  "base_solids": 1,
+  "lid_solids": 1
+}

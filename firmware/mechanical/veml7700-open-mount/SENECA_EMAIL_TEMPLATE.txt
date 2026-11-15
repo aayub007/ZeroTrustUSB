@@ -1,0 +1,27 @@
+To: Seneca.3dprinting@senecapolytechnic.ca
+Subject: TPJ655 - ZeroTrustUSB enclosure - base and lid - [student name / ID]
+
+Hello,
+
+I would like to submit my ZeroTrustUSB enclosure for TPJ655. I designed it in Autodesk Fusion. Your published requirements ask for SolidWorks files; can you accept the attached native Fusion F3D, STEP and STL files instead? Please confirm before manufacturing.
+
+Please print one PRINT_Base_mm.stl and one PRINT_Lid_mm.stl as two separate parts/jobs for this single project, in grey PLA, with a 0.4 mm nozzle. Use millimetres and 100% scale, preserving the supplied orientation: base floor down, lid outside face down.
+
+Oriented base: 120 x 150 x 75 mm.
+Oriented lid including mounts: 120 x 150 x 10.5 mm.
+Closed assembled enclosure: 150 x 120 x 76 mm.
+Combined CAD solid volume: 96,966.24 mm3 (about 5.92 in3), excluding supports/brim.
+
+Please print only the two PRINT_ STL files. Electronics, connectors and screws in the Fusion assembly are reference hardware, not printed parts. All integral mounts are included in the base/lid meshes.
+
+Please review the thin 0.8 mm walls/floor, 1 mm lid, overhangs and accessible support removal in your slicer before approval. If the allowance includes supports or the parts need changes, please let me know before printing.
+
+Name: [full name]
+Student ID: [ID]
+Course and section: TPJ655 [section]
+Instructor: [name]
+Project partner, if applicable: [name / ID]
+Requested date: [date; please confirm availability]
+
+Thank you,
+[name]

@@ -1,0 +1,46 @@
+{
+  "assumptions": [
+    [
+      "Front_Logic_Bundle_Nominal_5mm",
+      [
+        35,
+        10,
+        34
+      ],
+      [
+        55,
+        5,
+        6
+      ]
+    ],
+    [
+      "Rear_Power_Bundle_Nominal_5mm",
+      [
+        55,
+        105,
+        30
+      ],
+      [
+        75,
+        5,
+        5
+      ]
+    ],
+    [
+      "USB_Data_Pair_Approach_Nominal_4mm",
+      [
+        50.5,
+        87,
+        48
+      ],
+      [
+        13.5,
+        4,
+        4
+      ]
+    ]
+  ],
+  "not_physical_wires": true,
+  "excluded_from_print": true,
+  "individual_wires_not_added": true
+}

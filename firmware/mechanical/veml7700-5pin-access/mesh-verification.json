@@ -1,0 +1,62 @@
+[
+  {
+    "file": "PRINT_Base_mm.stl",
+    "units": "mm (STL has no intrinsic units; checked against CAD bounds)",
+    "triangles": 18334,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        120.0,
+        150.0,
+        75.0
+      ]
+    ],
+    "dimensions_mm": [
+      120.0,
+      150.0,
+      75.0
+    ],
+    "signed_mesh_volume_mm3": 80092.92313799848,
+    "nonmanifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "watertight_edge_manifold": true,
+    "strict_machine_fit": true,
+    "orientation": "floor down; 150mm along bed Y",
+    "mesh_vertices_read_at_precision_mm": 1e-06,
+    "sha256": "451ce9c8c19244c9686793c4acedc1f099b62ac40f5b37f294fa9c4e84f42d61"
+  },
+  {
+    "file": "PRINT_Lid_mm.stl",
+    "units": "mm (STL has no intrinsic units; checked against CAD bounds)",
+    "triangles": 5556,
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        120.0,
+        150.0,
+        12.169998168945312
+      ]
+    ],
+    "dimensions_mm": [
+      120.0,
+      150.0,
+      12.169998168945312
+    ],
+    "signed_mesh_volume_mm3": 17749.616930671513,
+    "nonmanifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "watertight_edge_manifold": true,
+    "strict_machine_fit": true,
+    "orientation": "outside face down; 150mm along bed Y",
+    "mesh_vertices_read_at_precision_mm": 1e-06,
+    "sha256": "04538e8eefc872d45632e54de8cb3b97787bcadd56f38bfd2d6c337325061f0a"
+  }
+]

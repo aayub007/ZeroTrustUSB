@@ -1,0 +1,31 @@
+{
+  "tests": [
+    [
+      "Front_Logic_Bundle_Nominal_5mm",
+      "Enclosure_Base/Enclosure_Base",
+      0
+    ],
+    [
+      "Rear_Power_Bundle_Nominal_5mm",
+      "Enclosure_Base/Enclosure_Base",
+      0
+    ],
+    [
+      "USB_Data_Pair_Approach_Nominal_4mm",
+      "Enclosure_Base/Enclosure_Base",
+      0
+    ],
+    [
+      "Display8mmHeaderAssumption",
+      "Enclosure_Base/Enclosure_Base",
+      0
+    ],
+    [
+      "Display8mmHeaderAssumption",
+      "Enclosure_Base/Enclosure_Base",
+      0
+    ]
+  ],
+  "interferences": [],
+  "actual_installed_stack_not_measured": true
+}

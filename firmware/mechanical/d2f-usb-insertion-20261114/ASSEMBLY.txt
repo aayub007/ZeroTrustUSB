@@ -1,0 +1,31 @@
+ZeroTrustUSB D2F USB-insertion detector - ADJUSTABLE PROTOTYPE
+
+Only the existing mechanical Fusion document is modified. The prior board-placement/routing work is not continued by this revision. Firmware, schematic, PCB, GPIO assignments and nets are untouched.
+
+PART AND SOURCES
+Exact requested part: plain D2F, pin plunger, straight PCB terminals, DigiKey83270.
+https://www.digikey.ca/en/products/detail/aratas-formerly-omron-components/D2F/83270
+Official manufacturer drawing saved as Omron_D2F_manufacturer.pdf:
+https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf
+Model is source-dimensioned simplified geometry, NOT an exact manufacturer STEP.
+Body12.8 x6.5 x5.8mm. Mount axes6.5mm apart, at3.15/9.65mm along body,1.5mm above terminal-side body datum; source hole diameters2.2 and2.0mm. Operating point5.5 +/-0.3mm from mounting-hole axis. Pretravel max0.5mm; overtravel min0.25mm; differential max0.12mm; operating force max1.47N, releasing force min0.20N.
+The drawn free plunger height6.0mm is an ASSUMPTION. It is not supplied as a fixed guaranteed dimension in the manufacturer table. Terminal shape and minor details are simplified.
+
+MECHANISM
+USER CONFIRMED TARGET: DETECT FULLY SEATED PLUG. A switch below the female adapter faces its plunger outward. A vertical printed flexure carries an external contact paddle below the socket mouth. The USB plug's PLASTIC SHOULDER presses this paddle inward near the end of insertion. The metal plug tip bypasses it and enters the socket. The shoulder holds the paddle while fully seated; the printed flexure and switch spring release it as withdrawal starts. This intentionally does not stay pressed until the metal tip fully exits. The user explicitly accepted fully-seated detection. Calibration and physical testing are still required before claiming reliable operation.
+The default paddle projects5.3mm from the case wall. Its top is43.1mm, below the reconstructed socket's43.6mm lower edge. These are adjustable case-coordinate dimensions and depend on the provisional female adapter model.
+The switch mount has two3mm travel slots (plus clearance), M2 screws and3mm spacers. Adjust the physical switch along the insertion axis to set the click point. Hard stops limit nominal finger travel to0.65mm; intended nominal switch movement0.6mm. Flexure deformation is not1:1 at every height. Actual movement, contact force, click point and release MUST be calibrated; CAD is not an elastic/contact simulation.
+
+DO NOT ASSUME UNIVERSAL USB-PLUG DETECTION
+USB connector overmoulds and exposed-metal lengths differ. A thin body may miss the paddle, or another shoulder may contact it too early. The actual adapter remains an unverified reconstruction. This prototype does not prove fully seated detection, all-plug compatibility, retention force, cycling durability or creep resistance. It is not an electrical-contact/USB-enumeration detector.
+
+ASSEMBLY AND CALIBRATION
+Install two M2x12 screws upward through the platform slots. Add3mm spacers below the switch, then switch, plain washers and M2 nuts. Supplied hardware CAD is nominal, not threaded manufacturing detail. Fastener references are native editable BaseFeature snapshots of the current parameter values; regenerate those references after changing the mount parameters. The switch, platform and flexure use real parametric sketches/extrusions. Keep the three terminals exposed toward the enclosure for soldered wires and insulation.
+With power disconnected, monitor COM-NO continuity. Slide the switch until it is released without a plug and clicks shortly before the chosen plug reaches full seating. Set only about0.1mm additional travel after the MEASURED click, within actual switch overtravel. Adjust the stops or paddle projection if needed. Tighten gently, then verify full insertion, maintained closure, easy removal and reliable release repeatedly. Never use the switch as the USB insertion hard stop; reject any setting that prevents complete seating or bottoms the plunger.
+Plain D2F uses general-load silver contacts; Omron cautions about micro-load contact reliability. Its table gives100mA at5V as the minimum reference load for general D2F, unlike D2F-01. Suitability for an existing3.3V GPIO pull-up circuit requires separate electrical review; this mechanical task makes no wiring or circuit changes and does not substitute a different part.
+
+PRINTING
+The platform, flexure, paddle and stops are integral with the base; no extra printed moving part. The removable lid remains its own print. The switch, screws, nuts, washers and two spacers are purchased hardware; do not print them.
+Use the new PRINT_Base_mm.stl and PRINT_Lid_mm.stl only, millimetres,100% scale. The base is larger by the external paddle projection; do not apply old width/volume assumptions. Slice with the friend's actual printer/material profile. Check supports beneath external ledges and the platform, flexure path continuity, stop gaps and clearance-pocket support removal. Do not bridge/fuse the free flexure to its stops with permanent material. Supports must be removable. Printed flexure strength, layer adhesion, fatigue and creep are untested; this remains a prototype until physical evaluation.
+
+The before-change backup and final editable F3D are included locally. Earlier STL packages do not contain this detector; use only this revision for the prototype.

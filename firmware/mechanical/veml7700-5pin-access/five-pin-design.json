@@ -1,0 +1,31 @@
+{
+  "part_confirmed": "Adafruit4162 standard broad-face",
+  "header_direction": "Down into enclosure from PCB underside",
+  "source_pitch_mm": 2.54,
+  "nominal_plug_mm": [
+    12.7,
+    3,
+    14
+  ],
+  "header_access_mm": [
+    13.3,
+    3.2
+  ],
+  "module_origin_mm": [
+    44.5,
+    91,
+    63.93
+  ],
+  "top_view_pin_order_positive_X": [
+    "VIN",
+    "3Vo regulator output",
+    "GND",
+    "SCL",
+    "SDA"
+  ],
+  "underside_view_is_mirrored": true,
+  "actual_header_and_plug_unmeasured": true,
+  "both_QT_ports_unused_opaque_blanks": true,
+  "seal_around_plastic_strip_not_pin_ends": true,
+  "health": []
+}

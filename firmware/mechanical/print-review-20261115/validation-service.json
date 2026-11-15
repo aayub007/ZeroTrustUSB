@@ -1,0 +1,1220 @@
+{
+  "stage": "service",
+  "candidate_pairs": 5868,
+  "exact_bbox_candidates": 242,
+  "tests": [
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit2050_Display_SOURCE_BASED_NoCompleteSTEP/Adafruit2050_PCB_ExactOutline_NominalThickness",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit2050_Display_SOURCE_BASED_NoCompleteSTEP/Adafruit2050_LCD_DatasheetModel_StackUnverified",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body2",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body3",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body4",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body5",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body6",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body7",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body8",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body9",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body10",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body11",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body12",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body13",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (1)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (2)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (3)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (4)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (5)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Lid and its installed model",
+      "other": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (6)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Preserved USB insertion switch hardware",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Retainer removal +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Retainer removal +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Retainer removal +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Retainer removal +X 10mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 1mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 3mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click removal retainer removed +X 6mm",
+      "other": "base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Female USB mouth remains open",
+      "other": "base",
+      "overlap_mm3": 0
+    }
+  ],
+  "interferences": [],
+  "health": [],
+  "clearance_limits": "Exact closed-position CAD intersections; nominal cable/header envelopes, not physical measured fit. Lid transforms normalized in temporary copies only."
+}

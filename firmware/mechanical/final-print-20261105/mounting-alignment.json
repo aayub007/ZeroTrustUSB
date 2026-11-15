@@ -1,0 +1,136 @@
+{
+  "PCB": [
+    {
+      "mount": "BL",
+      "assembly_xy_mm": [
+        19.130000000000003,
+        28.415
+      ],
+      "PCB_hole_axis_xy_mm": [
+        19.130000000000003,
+        28.415
+      ],
+      "base_pilot_axis_xy_mm": [
+        19.130000000000003,
+        28.415
+      ],
+      "misalignment_mm": 0.0,
+      "PCB_drill_mm": 5.08
+    },
+    {
+      "mount": "BR",
+      "assembly_xy_mm": [
+        130.89000000000001,
+        28.415
+      ],
+      "PCB_hole_axis_xy_mm": [
+        130.89000000000001,
+        28.415
+      ],
+      "base_pilot_axis_xy_mm": [
+        130.89000000000001,
+        28.415
+      ],
+      "misalignment_mm": 0.0,
+      "PCB_drill_mm": 5.08
+    },
+    {
+      "mount": "TL",
+      "assembly_xy_mm": [
+        20.0726,
+        91.91500000000002
+      ],
+      "PCB_hole_axis_xy_mm": [
+        20.0726,
+        91.91500000000002
+      ],
+      "base_pilot_axis_xy_mm": [
+        20.0726,
+        91.91500000000002
+      ],
+      "misalignment_mm": 0.0,
+      "PCB_drill_mm": 5.08
+    },
+    {
+      "mount": "TR",
+      "assembly_xy_mm": [
+        130.89000000000001,
+        91.91500000000002
+      ],
+      "PCB_hole_axis_xy_mm": [
+        130.89000000000001,
+        91.91500000000002
+      ],
+      "base_pilot_axis_xy_mm": [
+        130.89000000000001,
+        91.91500000000002
+      ],
+      "misalignment_mm": 0.0,
+      "PCB_drill_mm": 5.08
+    }
+  ],
+  "independent_asymmetric_constraints": true,
+  "fully_constrained_mount_sketches": [
+    {
+      "name": "PCB_BL_Aligned_Integral_Standoff_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "name": "PCB_BL_M3_Blind_Pilot_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "name": "PCB_BR_Aligned_Integral_Standoff_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "name": "PCB_BR_M3_Blind_Pilot_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "name": "PCB_TL_Aligned_Integral_Standoff_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "name": "PCB_TL_M3_Blind_Pilot_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "name": "PCB_TR_Aligned_Integral_Standoff_Sketch",
+      "fully_constrained": true
+    },
+    {
+      "name": "PCB_TR_M3_Blind_Pilot_Sketch",
+      "fully_constrained": true
+    }
+  ],
+  "TPS_source_centres_mm": [
+    [
+      2.54,
+      6.35
+    ],
+    [
+      22.86,
+      6.35003
+    ]
+  ],
+  "TPS_mount_design_centres_mm": [
+    [
+      2.54,
+      6.35
+    ],
+    [
+      22.86,
+      6.35
+    ]
+  ],
+  "TPS_axis_misalignment_mm": [
+    0,
+    3e-05
+  ],
+  "TPS_report_rounded_3dp_mm": [
+    "0.000",
+    "0.000"
+  ],
+  "actual_board_and_hardware_verification_pending": true
+}

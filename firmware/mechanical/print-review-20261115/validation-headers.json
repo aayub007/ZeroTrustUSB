@@ -1,0 +1,55 @@
+{
+  "stage": "headers",
+  "candidate_pairs": 1940,
+  "exact_bbox_candidates": 9,
+  "tests": [
+    {
+      "test": "Click upper 8pin jumper allowance",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click upper 8pin jumper allowance",
+      "other": "Removable_Lid/Removable_Lid",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click upper 8pin jumper allowance",
+      "other": "Click4999_REMOVABLE_PRINTED_RETAINER_M2x8/Click4999_REMOVABLE_PRINTED_RETAINER_M2x8",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click lower 8pin jumper allowance",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click lower 8pin jumper allowance",
+      "other": "Click4999_REMOVABLE_PRINTED_RETAINER_M2x8/Click4999_REMOVABLE_PRINTED_RETAINER_M2x8",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click screw front screwdriver",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Click screw rear screwdriver",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Display nominal 8mm header allowance",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Display nominal 8mm header allowance",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    }
+  ],
+  "interferences": [],
+  "health": [],
+  "clearance_limits": "Exact closed-position CAD intersections; nominal cable/header envelopes, not physical measured fit. Lid transforms normalized in temporary copies only."
+}

@@ -1,0 +1,63 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing",
+  "document_id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "version_observed": 131,
+  "isModified": false,
+  "outside_mm": [
+    150.0,
+    120.0,
+    76.0
+  ],
+  "capture_design_history": true,
+  "timeline_features": 1069,
+  "health": [],
+  "parts": [
+    {
+      "component": "Enclosure_Base",
+      "solid": true,
+      "volume_mm3": 80070.6725579674,
+      "native_bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          150.0,
+          120.0,
+          75.00000000000001
+        ]
+      ]
+    },
+    {
+      "component": "Removable_Lid",
+      "solid": true,
+      "volume_mm3": 16895.571317713675,
+      "native_bounds_mm": [
+        [
+          0.0,
+          0.0,
+          65.5
+        ],
+        [
+          150.0,
+          120.0,
+          76.0
+        ]
+      ]
+    }
+  ],
+  "combined_printed_solid_mm3": 96966.24387568107,
+  "material_limit_mm3": 98322.384,
+  "print_parts": [
+    "Enclosure_Base",
+    "Removable_Lid"
+  ],
+  "open_four_post_mount_no_optical_hood_or_masks": true,
+  "user_lid_inspection_pose_preserved": true,
+  "no_firmware_or_electronics_edits": true,
+  "physical_optical_test_performed": false,
+  "optical_shielding_removed_at_user_request": true,
+  "firmware_low_light_trigger_conflict_preserved": true,
+  "nominal_female_plug_reference_hidden": true
+}

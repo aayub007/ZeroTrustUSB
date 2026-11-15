@@ -1,0 +1,19 @@
+[
+  {
+    "path": "SOURCE_POLOLU_3729_usb09b_OFFICIAL_STEP_HIDDEN:1+usb09a:1",
+    "body": "Body1",
+    "mm_bounds": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        25.4,
+        13.695,
+        4.275999999999993
+      ]
+    ],
+    "volume_mm3": 433.6728316302554
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "tests": [
+    {
+      "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "hardware": "HARDWARE_VEML7700_BL_M2x6_NOMINAL/HARDWARE_VEML7700_BL_M2x6_NOMINAL",
+      "mm3": 0
+    },
+    {
+      "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "hardware": "HARDWARE_VEML7700_BR_M2x6_NOMINAL/HARDWARE_VEML7700_BR_M2x6_NOMINAL",
+      "mm3": 0
+    },
+    {
+      "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "hardware": "HARDWARE_VEML7700_TL_M2x6_NOMINAL/HARDWARE_VEML7700_TL_M2x6_NOMINAL",
+      "mm3": 0
+    },
+    {
+      "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "hardware": "HARDWARE_VEML7700_TR_M2x6_NOMINAL/HARDWARE_VEML7700_TR_M2x6_NOMINAL",
+      "mm3": 0
+    },
+    {
+      "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "hardware": "HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (1)",
+      "mm3": 0
+    },
+    {
+      "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "hardware": "HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (2)",
+      "mm3": 0
+    },
+    {
+      "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "hardware": "HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (3)",
+      "mm3": 0
+    },
+    {
+      "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "hardware": "HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (4)",
+      "mm3": 0
+    },
+    {
+      "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+      "hardware": "HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT/HARDWARE_VEML7700_5PIN_DOWNWARD_HEADER_NOMINAL_NOT_FOR_PRINT (5)",
+      "mm3": 0
+    }
+  ],
+  "interferences": []
+}

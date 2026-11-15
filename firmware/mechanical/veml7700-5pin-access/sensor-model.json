@@ -1,0 +1,105 @@
+{
+  "model": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+  "part": "Adafruit4162 standard broad-face, explicitly user confirmed",
+  "PCB_mm": [
+    25.4,
+    17.78,
+    1.57
+  ],
+  "mount_holes_mm": [
+    [
+      2.54,
+      2.54
+    ],
+    [
+      22.86,
+      2.54
+    ],
+    [
+      2.54,
+      15.24
+    ],
+    [
+      22.86,
+      15.24
+    ]
+  ],
+  "mount_hole_diameter_mm": 2.5,
+  "PCB_source": "https://github.com/adafruit/Adafruit-VEML7700-PCB",
+  "sensor_source": "https://www.vishay.com/docs/84286/veml7700.pdf",
+  "sensor_XY_footprint_mm": [
+    6.8,
+    3
+  ],
+  "sensor_conservative_height_mm": 3,
+  "sensor_window_geometry_simplified": true,
+  "not_complete_4162_manufacturer_STEP": true,
+  "5378_board_and_right_angle_sensor_excluded": true,
+  "shared_step_parts": [
+    {
+      "part": "0805-NO (1)",
+      "source_volume_mm3": 2.496102400000001
+    },
+    {
+      "part": "SOT23-5",
+      "source_volume_mm3": 6.33106613476587
+    },
+    {
+      "part": "0603-NO (2)",
+      "source_volume_mm3": 1.1499216000000008
+    },
+    {
+      "part": "RESPACK_4X0603 (1)",
+      "source_volume_mm3": 2.3384899999999997
+    },
+    {
+      "part": "SOT363",
+      "source_volume_mm3": 2.6467246826877426
+    },
+    {
+      "part": "JST_SH4 (1)",
+      "source_volume_mm3": 44.037631216351585
+    },
+    {
+      "part": "CHIPLED_0603_NOOUTLINE (1)",
+      "source_volume_mm3": 0.001135329097395065
+    },
+    {
+      "part": "CHIPLED_0603_NOOUTLINE (1)",
+      "source_volume_mm3": 0.004530715772568046
+    },
+    {
+      "part": "CHIPLED_0603_NOOUTLINE (1)",
+      "source_volume_mm3": 0.004530715772568032
+    },
+    {
+      "part": "CHIPLED_0603_NOOUTLINE (1)",
+      "source_volume_mm3": 0.3340016470952872
+    },
+    {
+      "part": "CHIPLED_0603_NOOUTLINE (1)",
+      "source_volume_mm3": 0.34086755674523117
+    },
+    {
+      "part": "0805-NO (1)",
+      "source_volume_mm3": 2.496102400000001
+    },
+    {
+      "part": "0603-NO (2)",
+      "source_volume_mm3": 1.1499216000000008
+    },
+    {
+      "part": "JST_SH4 (1)",
+      "source_volume_mm3": 44.037631216351585
+    }
+  ],
+  "shared_XY_and_package_match_checked": true,
+  "physical_revision_and_header_height_unverified": false,
+  "sensor_faces_lid_chamber": true,
+  "power_LED_outside_chamber": false,
+  "health": [],
+  "power_LED_is_masked_instead": true,
+  "physical_revision_confirmed": true,
+  "header_direction": "Downward underside",
+  "actual_header_height_and_mating_plug_unverified": true
+}

@@ -1,0 +1,44 @@
+{
+  "sensor_board_mm": [
+    25.4,
+    17.78,
+    1.57
+  ],
+  "sensor_board_back_z_mm": 63.93000000000001,
+  "sensor_front_z_mm": 65.5,
+  "chamber_mm": [
+    27.6,
+    19.980000000000004,
+    11.17
+  ],
+  "print_parts": [
+    "Enclosure_Base",
+    "Removable_Lid"
+  ],
+  "base_solids": 1,
+  "lid_solids": 1,
+  "total_print_solid_mm3": 98022.05783906992,
+  "screws": "Four nominal M2x6,4.43mm engagement in5mm pilots",
+  "gasket": "Initial central-ring reference hidden/superseded. Final nonconductive opaque backing, cable seal/blank and LED mask are nominal consumable references, not printed parts.",
+  "opaque_lining_needed": "Thin grey PLA may transmit light; line chamber with opaque matte black nonconductive material and seal gaps. Not optically tested.",
+  "no_external_always_open_sensor_window": true,
+  "rear_channel_closed_by_base_wall_and_occluder": true,
+  "lid_removal_path_must_be_verified": true,
+  "firmware_conflict": "Current source triggerslux<3, unlike light rise on opening. Preserved unchanged.",
+  "health": [],
+  "full_board_hood": true,
+  "own_power_LED_inside_hood_requires_opaque_cover": true,
+  "nominal_LED_cover_modelled_not_printed": true,
+  "underside_closure": "Nonconductive opaque tape/foam closure around PCB and hood perimeter, opaque PCB backing; actual seal shape/compression to fit real hardware. The initial sensor-only seal reference is hidden.",
+  "QT_entry_sealing": "Opaque collars around used QT cable; blank/cover unused slot. No always-open leak to the case interior.",
+  "channel_floor_z_mm": 67.50000000000001,
+  "opaque_masks_required": [
+    "own power LED cover",
+    "unused right QT port blank",
+    "left used QT wire collar after plugging",
+    "opaque formed PCB back/perimeter closure",
+    "matte opaque chamber lining and rear occluder interface seal as physically required"
+  ],
+  "nominal_cover_materials_unverified": true,
+  "header_clearance_note": "9.5mm above front PCB; nominal8.5mm header allowance only. Actual installed headers, underside solder tails and cable housings must be checked; left QT connection is the intended low-profile route."
+}

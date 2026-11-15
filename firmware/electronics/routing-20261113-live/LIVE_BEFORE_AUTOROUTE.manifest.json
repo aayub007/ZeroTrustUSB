@@ -1,0 +1,12 @@
+{
+  "board": "ZeroTrustUSB_C15_Final_Schematic",
+  "elements": 31,
+  "signals": 36,
+  "contacts": 120,
+  "holes": 4,
+  "errors": 18,
+  "files": {
+    "C:/Users/aayus/Desktop/Fall2026/TPJ/ZeroTrustUSB-push/firmware/electronics/routing-20261113-live/LIVE_BEFORE_AUTOROUTE.brd": "d4f2429a1a203b95423e5cb5cc5d9b5299241e122eabbd027a7372d997b18ed9",
+    "C:/Users/aayus/Desktop/Fall2026/TPJ/ZeroTrustUSB-push/firmware/electronics/routing-20261113-live/LIVE_BEFORE_AUTOROUTE.sch": "d4f2429a1a203b95423e5cb5cc5d9b5299241e122eabbd027a7372d997b18ed9"
+  }
+}

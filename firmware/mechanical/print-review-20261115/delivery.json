@@ -1,0 +1,86 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing",
+  "id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "version": 137,
+  "saved": true,
+  "history_enabled": true,
+  "timeline_count": 1238,
+  "health": [],
+  "parts": [
+    {
+      "component": "Enclosure_Base",
+      "file": "Base_native_mm.stl",
+      "volume_mm3": 80090.0366990669,
+      "CAD_connected_lumps": 1,
+      "CAD_boundary_shells": 5,
+      "native_bounds_mm": [
+        [
+          -5.300000000000001,
+          0.0,
+          0.0
+        ],
+        [
+          150.0,
+          120.0,
+          75.00000000000001
+        ]
+      ]
+    },
+    {
+      "component": "Removable_Lid",
+      "file": "Lid_native_mm.stl",
+      "volume_mm3": 16895.571317713675,
+      "CAD_connected_lumps": 1,
+      "CAD_boundary_shells": 1,
+      "native_bounds_mm": [
+        [
+          0.0,
+          0.0,
+          65.5
+        ],
+        [
+          150.0,
+          120.0,
+          76.0
+        ]
+      ]
+    },
+    {
+      "component": "Click4999_REMOVABLE_PRINTED_RETAINER_M2x8",
+      "file": "Retainer_native_mm.stl",
+      "volume_mm3": 659.0326435153253,
+      "CAD_connected_lumps": 1,
+      "CAD_boundary_shells": 1,
+      "native_bounds_mm": [
+        [
+          25.9799638,
+          18.799999999999997,
+          39.199999999999996
+        ],
+        [
+          32.0,
+          74.12599999999999,
+          68.2
+        ]
+      ]
+    }
+  ],
+  "outside_case_mm": [
+    150.0,
+    120.0,
+    76.0
+  ],
+  "PCB_reference_mm": [
+    130,
+    80,
+    1.6
+  ],
+  "PCB_clearance_mm": 25,
+  "printer_nozzle_mm": 0.4,
+  "reported_layer_mm": 0.2,
+  "PrusaSlicer_executed": false,
+  "printer_model_material_unknown": true,
+  "physical_fit_verified": false,
+  "Click_screws": "2xM2x8 nominal thread-forming; retainer D2.4, base blind pilots D1.6x6, no holes in Click PCB",
+  "no_firmware_or_electronics_edits": true
+}

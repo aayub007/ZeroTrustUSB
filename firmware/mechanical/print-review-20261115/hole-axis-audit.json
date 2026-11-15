@@ -1,0 +1,204 @@
+{
+  "source_geometry_alignment_only_not_printed_fit_certification": true,
+  "rows": [
+    {
+      "prefix": "PCB_Reference_",
+      "source_bodies_found": 1,
+      "source_cylinders": [
+        {
+          "source_body": "PCB_Reference_PROVISIONAL_130x80_Mounts_Unverified",
+          "source_axis_point_mm": [
+            130.89000000000001,
+            91.91500000000002,
+            11.0
+          ],
+          "source_diameter_mm": 5.08,
+          "pilot_diameter_mm": 2.5,
+          "axis_offset_mm": 0.0,
+          "closest_support_axis_mm": [
+            130.89000000000001,
+            91.91500000000002,
+            4.0
+          ]
+        },
+        {
+          "source_body": "PCB_Reference_PROVISIONAL_130x80_Mounts_Unverified",
+          "source_axis_point_mm": [
+            20.0726,
+            91.91500000000002,
+            11.0
+          ],
+          "source_diameter_mm": 5.08,
+          "pilot_diameter_mm": 2.5,
+          "axis_offset_mm": 0.0,
+          "closest_support_axis_mm": [
+            20.0726,
+            91.91500000000002,
+            4.0
+          ]
+        },
+        {
+          "source_body": "PCB_Reference_PROVISIONAL_130x80_Mounts_Unverified",
+          "source_axis_point_mm": [
+            130.89000000000001,
+            28.415,
+            11.0
+          ],
+          "source_diameter_mm": 5.08,
+          "pilot_diameter_mm": 2.5,
+          "axis_offset_mm": 0.0,
+          "closest_support_axis_mm": [
+            130.89000000000001,
+            28.415,
+            4.0
+          ]
+        },
+        {
+          "source_body": "PCB_Reference_PROVISIONAL_130x80_Mounts_Unverified",
+          "source_axis_point_mm": [
+            19.130000000000003,
+            28.415,
+            11.0
+          ],
+          "source_diameter_mm": 5.08,
+          "pilot_diameter_mm": 2.5,
+          "axis_offset_mm": 0.0,
+          "closest_support_axis_mm": [
+            19.130000000000003,
+            28.415,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "Adafruit2050_Display",
+      "source_bodies_found": 2,
+      "source_cylinders": []
+    },
+    {
+      "prefix": "MFR_Adafruit_5858",
+      "source_bodies_found": 102,
+      "source_cylinders": [
+        {
+          "source_body": "Body1",
+          "source_axis_point_mm": [
+            141.5,
+            23.739999999999995,
+            45.540000000000006
+          ],
+          "source_diameter_mm": 2.54,
+          "pilot_diameter_mm": 1.6,
+          "axis_offset_mm": 0.0,
+          "closest_support_axis_mm": [
+            141.5,
+            23.739999999999995,
+            45.540000000000006
+          ]
+        },
+        {
+          "source_body": "Body1",
+          "source_axis_point_mm": [
+            141.5,
+            23.739999999999995,
+            63.32000000000001
+          ],
+          "source_diameter_mm": 2.54,
+          "pilot_diameter_mm": 1.6,
+          "axis_offset_mm": 0.0,
+          "closest_support_axis_mm": [
+            141.5,
+            23.739999999999995,
+            63.32000000000001
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "Adafruit5871",
+      "source_bodies_found": 82,
+      "source_cylinders": []
+    },
+    {
+      "prefix": "MFR_Adafruit_904",
+      "source_bodies_found": 0,
+      "source_cylinders": []
+    },
+    {
+      "prefix": "MFR_Pololu",
+      "source_bodies_found": 0,
+      "source_cylinders": []
+    },
+    {
+      "prefix": "Adafruit4162",
+      "source_bodies_found": 16,
+      "source_cylinders": [
+        {
+          "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+          "source_axis_point_mm": [
+            47.04000000000004,
+            106.23999999999992,
+            65.5
+          ],
+          "source_diameter_mm": 2.5,
+          "pilot_diameter_mm": 1.6,
+          "axis_offset_mm": 2.1316282072803006e-14,
+          "closest_support_axis_mm": [
+            47.04000000000002,
+            106.23999999999992,
+            65.5
+          ]
+        },
+        {
+          "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+          "source_axis_point_mm": [
+            67.36000000000004,
+            106.23999999999992,
+            65.5
+          ],
+          "source_diameter_mm": 2.5,
+          "pilot_diameter_mm": 1.6,
+          "axis_offset_mm": 1.4210854715202e-14,
+          "closest_support_axis_mm": [
+            67.36000000000003,
+            106.23999999999992,
+            65.50000000000001
+          ]
+        },
+        {
+          "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+          "source_axis_point_mm": [
+            47.04000000000004,
+            93.53999999999992,
+            65.5
+          ],
+          "source_diameter_mm": 2.5,
+          "pilot_diameter_mm": 1.6,
+          "axis_offset_mm": 2.1316282072803002e-14,
+          "closest_support_axis_mm": [
+            47.04000000000002,
+            93.53999999999992,
+            65.50000000000001
+          ]
+        },
+        {
+          "source_body": "Adafruit4162_VEML7700_QT_SOURCE_PCB_DatasheetChip_HeightsPartlyNominal",
+          "source_axis_point_mm": [
+            67.36000000000004,
+            93.53999999999992,
+            65.5
+          ],
+          "source_diameter_mm": 2.5,
+          "pilot_diameter_mm": 1.6,
+          "axis_offset_mm": 1.4210854715202004e-14,
+          "closest_support_axis_mm": [
+            67.36000000000003,
+            93.53999999999992,
+            65.5
+          ]
+        }
+      ]
+    }
+  ],
+  "health": []
+}

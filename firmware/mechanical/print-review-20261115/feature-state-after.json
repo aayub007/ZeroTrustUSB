@@ -1,0 +1,206 @@
+[
+  {
+    "name": "Click_Lower_Integral_Wall_Ledge",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Lower_Edge_Channel_Front_Lip",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Lower_Rear_Edge_Guide",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Upper_Integral_Wall_Ledge",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Upper_Edge_Channel_Front_Lip",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Upper_Rear_Edge_Guide",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Integral_Clamp_Boss_1",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Blind_M2p5_Pilot_1",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Integral_Clamp_Boss_2",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Blind_M2p5_Pilot_2",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Rear_Integral_End_Stop",
+    "suppressed": true
+  },
+  {
+    "name": "OpenClick_Lower_Rear_Edge_Ledge",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Lower_Outer_Edge_Lip",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Lower_Back_Edge_Guide",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Lower_Integral_Tie_Anchor",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Lower_Tie_Back_Slot",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Lower_Tie_Front_Notch",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Upper_Rear_Edge_Ledge",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Upper_Outer_Edge_Lip",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Upper_Back_Edge_Guide",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Upper_Integral_Tie_Anchor",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Upper_Tie_Back_Slot",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Upper_Tie_Front_Notch",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Front_Margin_Back_Bearing",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Rear_Edge_Stop",
+    "suppressed": false
+  },
+  {
+    "name": "OpenClick_Upper_Header_Housing_Slide_Clearance",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Upper_Guide_Integral_FrontEdge_Bypass_Beam",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Upper_Bypass_FrontWall_Connected_Crossbar",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Upper_Bypass_Beam_Front_Extension",
+    "suppressed": true
+  },
+  {
+    "name": "Click_Rear_BackGuide_To_UpperLedge_Connector",
+    "suppressed": true
+  },
+  {
+    "name": "D2F_Clearance_Pocket_Below_USB_Leaves_Socket_Untouched",
+    "suppressed": false
+  },
+  {
+    "name": "D2F_Integral_Adjustment_Platform",
+    "suppressed": false
+  },
+  {
+    "name": "D2F_M2_Adjustment_Slot_1",
+    "suppressed": false
+  },
+  {
+    "name": "D2F_M2_Adjustment_Slot_2",
+    "suppressed": false
+  },
+  {
+    "name": "D2F_Integral_Flexure_Root",
+    "suppressed": false
+  },
+  {
+    "name": "D2F_Integral_Vertical_Flexure_Prototype",
+    "suppressed": false
+  },
+  {
+    "name": "D2F_USB_Plastic_Shoulder_Contact_Paddle_Below_Metal_Opening",
+    "suppressed": false
+  },
+  {
+    "name": "D2F_Flexure_To_Plastic_Plunger_Contact_Finger",
+    "suppressed": false
+  },
+  {
+    "name": "D2F_Integral_Plunger_Travel_Stop_Front",
+    "suppressed": false
+  },
+  {
+    "name": "D2F_Integral_Plunger_Travel_Stop_Rear",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Front_Integral_45deg_Brace",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Front_Boss_Load_Spread_Plate",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Front_M2_Print_Boss",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Front_M2_Blind_Pilot",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Rear_Integral_45deg_Brace",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Rear_Boss_Load_Spread_Plate",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Rear_M2_Print_Boss",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Rear_M2_Blind_Pilot",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Blank_Strip_Back_Bearing",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Front_PCB_Edge_End_Stop",
+    "suppressed": false
+  },
+  {
+    "name": "Click4999_Rear_PCB_Edge_End_Stop",
+    "suppressed": false
+  }
+]

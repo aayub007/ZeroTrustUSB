@@ -1,0 +1,290 @@
+[
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+Board (3):1",
+    "component": "Board (3)",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        25.4,
+        17.78,
+        1.5700000000000003
+      ]
+    ],
+    "volume_mm3": 659.1104289565225
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+0805-NO (1):1",
+    "component": "0805-NO (1)",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        6.487,
+        7.8900000000000015,
+        1.5700000000000003
+      ],
+      [
+        7.737,
+        9.89,
+        2.5700000000000003
+      ]
+    ],
+    "volume_mm3": 2.496102400000001
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+SOT23-5:1",
+    "component": "SOT23-5",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        8.659999999999998,
+        7.516999999999998,
+        1.5700000000000003
+      ],
+      [
+        11.660000000000002,
+        10.517000000000001,
+        2.9700000000000006
+      ]
+    ],
+    "volume_mm3": 6.33106613476587
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+0603-NO (2):1",
+    "component": "0603-NO (2)",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        11.773,
+        10.98,
+        1.5700000000000003
+      ],
+      [
+        13.373000000000001,
+        11.879999999999999,
+        2.3700000000000006
+      ]
+    ],
+    "volume_mm3": 1.1499216000000008
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+RESPACK_4X0603 (1):1",
+    "component": "RESPACK_4X0603 (1)",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        15.365999999999998,
+        9.614,
+        1.5700000000000003
+      ],
+      [
+        18.416,
+        11.214000000000002,
+        2.0700000000000003
+      ]
+    ],
+    "volume_mm3": 2.3384899999999997
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+SOT363:1",
+    "component": "SOT363",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        15.968000000000002,
+        5.731,
+        1.5700000000000003
+      ],
+      [
+        18.068,
+        7.731000000000002,
+        2.67
+      ]
+    ],
+    "volume_mm3": 2.6467246826877426
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+JST_SH4 (1):1",
+    "component": "JST_SH4 (1)",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        20.258000000000003,
+        5.89,
+        1.5700000000000003
+      ],
+      [
+        25.208000000000006,
+        11.890000000000002,
+        4.52999999999998
+      ]
+    ],
+    "volume_mm3": 44.037631216351585
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+CHIPLED_0603_NOOUTLINE (1):1",
+    "component": "CHIPLED_0603_NOOUTLINE (1)",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        3.302,
+        12.279706063251734,
+        1.5700000000000003
+      ],
+      [
+        3.8100000000000005,
+        12.866293936748267,
+        1.5776200000000005
+      ]
+    ],
+    "volume_mm3": 0.001135329097395065
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+CHIPLED_0603_NOOUTLINE (1):1",
+    "component": "CHIPLED_0603_NOOUTLINE (1)",
+    "body": "Body2",
+    "bounds_mm": [
+      [
+        2.7559,
+        12.192,
+        1.5712700000000002
+      ],
+      [
+        3.2004000000000006,
+        12.954,
+        1.8760700000000003
+      ]
+    ],
+    "volume_mm3": 0.004530715772568046
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+CHIPLED_0603_NOOUTLINE (1):1",
+    "component": "CHIPLED_0603_NOOUTLINE (1)",
+    "body": "Body3",
+    "bounds_mm": [
+      [
+        3.9116,
+        12.192,
+        1.5712700000000002
+      ],
+      [
+        4.3561000000000005,
+        12.954,
+        1.8760700000000003
+      ]
+    ],
+    "volume_mm3": 0.004530715772568032
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+CHIPLED_0603_NOOUTLINE (1):1",
+    "component": "CHIPLED_0603_NOOUTLINE (1)",
+    "body": "Body4",
+    "bounds_mm": [
+      [
+        2.76225,
+        12.179300000000001,
+        1.5776200000000005
+      ],
+      [
+        4.34975,
+        12.9667,
+        1.8697200000000003
+      ]
+    ],
+    "volume_mm3": 0.3340016470952872
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+CHIPLED_0603_NOOUTLINE (1):1",
+    "component": "CHIPLED_0603_NOOUTLINE (1)",
+    "body": "Body5",
+    "bounds_mm": [
+      [
+        3.0100331157594216,
+        12.179300000000001,
+        1.8722600000000003
+      ],
+      [
+        4.1019668842405785,
+        12.9667,
+        2.2786600000000012
+      ]
+    ],
+    "volume_mm3": 0.34086755674523117
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+VEML7700:1",
+    "component": "VEML7700",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        9.24014977567119,
+        14.550627270892981,
+        1.5700000000000003
+      ],
+      [
+        16.14014977567125,
+        17.650627270892933,
+        4.07
+      ]
+    ],
+    "volume_mm3": 40.12165102167725
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+0805-NO (1):2",
+    "component": "0805-NO (1)",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        12.583000000000002,
+        8.017,
+        1.5700000000000003
+      ],
+      [
+        13.833000000000002,
+        10.017,
+        2.5700000000000003
+      ]
+    ],
+    "volume_mm3": 2.496102400000001
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+0603-NO (2):2",
+    "component": "0603-NO (2)",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        5.804,
+        11.107000000000003,
+        1.5700000000000003
+      ],
+      [
+        7.404000000000002,
+        12.007000000000001,
+        2.3700000000000006
+      ]
+    ],
+    "volume_mm3": 1.1499216000000008
+  },
+  {
+    "path": "SOURCE_5378_RIGHTANGLE_NOT_INSTALLED_CONNECTORS_ONLY:1+PCB Component (2):1+JST_SH4 (1):2",
+    "component": "JST_SH4 (1)",
+    "body": "Body1",
+    "bounds_mm": [
+      [
+        0.19199999999999828,
+        5.89,
+        1.5700000000000003
+      ],
+      [
+        5.142000000000002,
+        11.890000000000002,
+        4.52999999999998
+      ]
+    ],
+    "volume_mm3": 44.037631216351585
+  }
+]

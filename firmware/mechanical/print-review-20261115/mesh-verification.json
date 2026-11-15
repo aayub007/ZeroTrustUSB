@@ -1,0 +1,238 @@
+{
+  "parts": [
+    {
+      "file": "PRINT_Base_mm.stl",
+      "triangles": 19406,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          120.0,
+          155.30000019073486,
+          75.0
+        ]
+      ],
+      "size_mm": [
+        120.0,
+        155.30000019073486,
+        75.0
+      ],
+      "signed_volume_mm3": 80055.59617658047,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "degenerate_triangles": 0,
+      "connected_boundary_shells": 5,
+      "boundary_shells": [
+        {
+          "signed_volume_mm3": 80202.11091585242,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              120.0,
+              155.3,
+              75.0
+            ]
+          ],
+          "type": "exterior"
+        },
+        {
+          "signed_volume_mm3": -36.62888184195084,
+          "bounds_mm": [
+            [
+              111.699997,
+              87.25,
+              43.75
+            ],
+            [
+              119.199997,
+              89.75,
+              46.25
+            ]
+          ],
+          "type": "internal_void"
+        },
+        {
+          "signed_volume_mm3": -36.62890520458252,
+          "bounds_mm": [
+            [
+              111.699997,
+              59.949997,
+              43.75
+            ],
+            [
+              119.199997,
+              62.449997,
+              46.25
+            ]
+          ],
+          "type": "internal_void"
+        },
+        {
+          "signed_volume_mm3": -36.628918814709685,
+          "bounds_mm": [
+            [
+              73.75,
+              141.7,
+              42.75
+            ],
+            [
+              76.25,
+              149.2,
+              45.25
+            ]
+          ],
+          "type": "internal_void"
+        },
+        {
+          "signed_volume_mm3": -36.628918814831295,
+          "bounds_mm": [
+            [
+              103.75,
+              141.7,
+              42.75
+            ],
+            [
+              106.25,
+              149.2,
+              45.25
+            ]
+          ],
+          "type": "internal_void"
+        }
+      ],
+      "exterior_shells": 1,
+      "internal_void_shells": 4,
+      "watertight": true,
+      "bed_contact_plane_min_z_mm": 0.0,
+      "fits_supplied_Seneca_envelope": true,
+      "units": "millimetres",
+      "sha256": "a1098fb81c7e596537763a5d07e1d037909be902297d51a904cc98753661fe52",
+      "CAD_volume_mm3": 80090.0366990669,
+      "CAD_connected_lumps": 1,
+      "CAD_boundary_shells": 5,
+      "volume_error_percent": 0.04300225584343195
+    },
+    {
+      "file": "PRINT_Lid_mm.stl",
+      "triangles": 5964,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          120.0,
+          150.0,
+          10.5
+        ]
+      ],
+      "size_mm": [
+        120.0,
+        150.0,
+        10.5
+      ],
+      "signed_volume_mm3": 16891.839563560767,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "degenerate_triangles": 0,
+      "connected_boundary_shells": 1,
+      "boundary_shells": [
+        {
+          "signed_volume_mm3": 16891.839862078716,
+          "bounds_mm": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              120.0,
+              150.0,
+              10.5
+            ]
+          ],
+          "type": "exterior"
+        }
+      ],
+      "exterior_shells": 1,
+      "internal_void_shells": 0,
+      "watertight": true,
+      "bed_contact_plane_min_z_mm": 0.0,
+      "fits_supplied_Seneca_envelope": true,
+      "units": "millimetres",
+      "sha256": "5dd33fa0b008ce0fb3ede913c6ecebadae07576a4548e8e8739be837f8347956",
+      "CAD_volume_mm3": 16895.571317713675,
+      "CAD_connected_lumps": 1,
+      "CAD_boundary_shells": 1,
+      "volume_error_percent": 0.02208717351271692
+    },
+    {
+      "file": "PRINT_Click_Retainer_mm.stl",
+      "triangles": 452,
+      "bounds_mm": [
+        [
+          -7.629394538355427e-07,
+          3.051757815342171e-06,
+          0.0
+        ],
+        [
+          55.3259994506836,
+          28.99999923706055,
+          6.020036697387695
+        ]
+      ],
+      "size_mm": [
+        55.32600021362305,
+        28.999996185302734,
+        6.020036697387695
+      ],
+      "signed_volume_mm3": 659.0941184361146,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "degenerate_triangles": 0,
+      "connected_boundary_shells": 1,
+      "boundary_shells": [
+        {
+          "signed_volume_mm3": 659.0941304876221,
+          "bounds_mm": [
+            [
+              -1e-06,
+              3e-06,
+              0.0
+            ],
+            [
+              55.325999,
+              28.999999,
+              6.020037
+            ]
+          ],
+          "type": "exterior"
+        }
+      ],
+      "exterior_shells": 1,
+      "internal_void_shells": 0,
+      "watertight": true,
+      "bed_contact_plane_min_z_mm": 0.0,
+      "fits_supplied_Seneca_envelope": true,
+      "units": "millimetres",
+      "sha256": "60f02f2711b86782dfda8634e8b9764720418d92b0f434545e989a0354d8d710",
+      "CAD_volume_mm3": 659.0326435153253,
+      "CAD_connected_lumps": 1,
+      "CAD_boundary_shells": 1,
+      "volume_error_percent": 0.00932805398856111
+    }
+  ],
+  "total_CAD_solid_mm3": 97644.6406602959,
+  "supplied_material_limit_mm3": 98322.384,
+  "checks_passed": true,
+  "slicer_run": false,
+  "supports_infill_skirts_brims_not_in_CAD_solid_volume": true
+}

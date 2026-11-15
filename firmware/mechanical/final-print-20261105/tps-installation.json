@@ -1,0 +1,26 @@
+{
+  "source_STEP": "https://www.pololu.com/file/0J2237/tps2116-power-mux-with-usb-type-c.step",
+  "drawing": "https://www.pololu.com/file/0J2236/tps2116-power-mux-with-usb-type-c-dimensions.pdf",
+  "DXF": "https://www.pololu.com/file/0J2238/usb09-drill.dxf",
+  "source_STEP_name_usb09a_shared_for_3728_and_3729": true,
+  "installed_electrical_variant": "3729 usb09b USB VBUS internally VIN2",
+  "source_volume_mm3": 433.6728316302554,
+  "installed_volume_mm3": 433.6728316302538,
+  "hole_centres_mm": [
+    [
+      2.54,
+      6.35
+    ],
+    [
+      22.86,
+      6.35
+    ]
+  ],
+  "CAD_axis_misalignment_mm": [
+    0,
+    0
+  ],
+  "hardware": "Two nominal M2x5, assumed1.02mm board,3.98mm engagement in4mm pilots",
+  "populated_headers_and_plug_not_measured": true,
+  "health": []
+}

@@ -1,0 +1,1095 @@
+{
+  "mount_axes": [
+    {
+      "mount": "MainPCB 1",
+      "source_CAD_pattern_axis_point_mm": [
+        19.130000000000003,
+        28.415,
+        11
+      ],
+      "reference_clearance_diameter_mm": 5.08,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 2.5,
+      "support_axis_point_mm": [
+        19.130000000000003,
+        28.415,
+        4.0
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 5.08,
+          "offset_mm": 0.0
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "MainPCB 2",
+      "source_CAD_pattern_axis_point_mm": [
+        130.89000000000001,
+        28.415,
+        11
+      ],
+      "reference_clearance_diameter_mm": 5.08,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 2.5,
+      "support_axis_point_mm": [
+        130.89000000000001,
+        28.415,
+        4.0
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 5.08,
+          "offset_mm": 0.0
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "MainPCB 3",
+      "source_CAD_pattern_axis_point_mm": [
+        20.0726,
+        91.91500000000002,
+        11
+      ],
+      "reference_clearance_diameter_mm": 5.08,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 2.5,
+      "support_axis_point_mm": [
+        20.0726,
+        91.91500000000002,
+        4.0
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 5.08,
+          "offset_mm": 0.0
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "MainPCB 4",
+      "source_CAD_pattern_axis_point_mm": [
+        130.89000000000001,
+        91.91500000000002,
+        11
+      ],
+      "reference_clearance_diameter_mm": 5.08,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 2.5,
+      "support_axis_point_mm": [
+        130.89000000000001,
+        91.91500000000002,
+        4.0
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 5.08,
+          "offset_mm": 0.0
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Lid corner 1",
+      "source_CAD_pattern_axis_point_mm": [
+        6,
+        6,
+        75
+      ],
+      "reference_clearance_diameter_mm": 3.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 2.5,
+      "support_axis_point_mm": [
+        6.000000000000001,
+        6.000000000000001,
+        63.00000000000001
+      ],
+      "axis_offset_mm": 1.2560739669470201e-15,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Lid corner 2",
+      "source_CAD_pattern_axis_point_mm": [
+        6,
+        114,
+        75
+      ],
+      "reference_clearance_diameter_mm": 3.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 2.5,
+      "support_axis_point_mm": [
+        6.000000000000001,
+        114.0,
+        63.00000000000001
+      ],
+      "axis_offset_mm": 8.881784197001252e-16,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Lid corner 3",
+      "source_CAD_pattern_axis_point_mm": [
+        144,
+        6,
+        75
+      ],
+      "reference_clearance_diameter_mm": 3.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 2.5,
+      "support_axis_point_mm": [
+        144.0,
+        6.000000000000001,
+        63.00000000000001
+      ],
+      "axis_offset_mm": 8.881784197001252e-16,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Lid corner 4",
+      "source_CAD_pattern_axis_point_mm": [
+        144,
+        114,
+        75
+      ],
+      "reference_clearance_diameter_mm": 3.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 2.5,
+      "support_axis_point_mm": [
+        144.0,
+        114.0,
+        63.00000000000001
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Lid screw clearance 1",
+      "source_CAD_pattern_axis_point_mm": [
+        6,
+        6,
+        75
+      ],
+      "reference_clearance_diameter_mm": 3.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 3.4,
+      "support_axis_point_mm": [
+        6.000000000000001,
+        6.000000000000001,
+        75.00000000000001
+      ],
+      "axis_offset_mm": 1.2560739669470201e-15,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Lid screw clearance 2",
+      "source_CAD_pattern_axis_point_mm": [
+        6,
+        114,
+        75
+      ],
+      "reference_clearance_diameter_mm": 3.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 3.4,
+      "support_axis_point_mm": [
+        6.000000000000001,
+        114.0,
+        75.00000000000001
+      ],
+      "axis_offset_mm": 8.881784197001252e-16,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Lid screw clearance 3",
+      "source_CAD_pattern_axis_point_mm": [
+        144,
+        6,
+        75
+      ],
+      "reference_clearance_diameter_mm": 3.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 3.4,
+      "support_axis_point_mm": [
+        144.0,
+        6.000000000000001,
+        75.00000000000001
+      ],
+      "axis_offset_mm": 8.881784197001252e-16,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Lid screw clearance 4",
+      "source_CAD_pattern_axis_point_mm": [
+        144,
+        114,
+        75
+      ],
+      "reference_clearance_diameter_mm": 3.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 3.4,
+      "support_axis_point_mm": [
+        144.0,
+        114.0,
+        75.00000000000001
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "RGB ring clamp 1",
+      "source_CAD_pattern_axis_point_mm": [
+        143.70000000000002,
+        92.19999999999999,
+        72
+      ],
+      "reference_clearance_diameter_mm": 2.2,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        143.70000000000002,
+        92.19999999999999,
+        69.0
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "RGB ring clamp 2",
+      "source_CAD_pattern_axis_point_mm": [
+        122.2,
+        113.69999999999999,
+        72
+      ],
+      "reference_clearance_diameter_mm": 2.2,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        122.2,
+        113.69999999999999,
+        69.0
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "RGB ring clamp 3",
+      "source_CAD_pattern_axis_point_mm": [
+        122.2,
+        70.69999999999999,
+        72
+      ],
+      "reference_clearance_diameter_mm": 2.2,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        122.2,
+        70.69999999999999,
+        69.0
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Display2050 1",
+      "source_CAD_pattern_axis_point_mm": [
+        8.14,
+        14.540000000000003,
+        69.0
+      ],
+      "reference_clearance_diameter_mm": 3.0,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 2.1,
+      "support_axis_point_mm": [
+        8.139999999999999,
+        14.540000000000003,
+        71.0
+      ],
+      "axis_offset_mm": 1.7763568394002505e-15,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 3.0,
+          "offset_mm": 1.5177199488856151e-13
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Display2050 2",
+      "source_CAD_pattern_axis_point_mm": [
+        8.14,
+        75.5,
+        69.0
+      ],
+      "reference_clearance_diameter_mm": 3.0,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 2.1,
+      "support_axis_point_mm": [
+        8.139999999999999,
+        75.5,
+        71.0
+      ],
+      "axis_offset_mm": 1.7763568394002505e-15,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 3.0,
+          "offset_mm": 1.537138960314901e-13
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Display2050 3",
+      "source_CAD_pattern_axis_point_mm": [
+        99.58,
+        14.540000000000003,
+        69.0
+      ],
+      "reference_clearance_diameter_mm": 3.0,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 2.1,
+      "support_axis_point_mm": [
+        99.58000000000001,
+        14.540000000000003,
+        71.0
+      ],
+      "axis_offset_mm": 1.4210854715202004e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 3.0,
+          "offset_mm": 1.5177199488856151e-13
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "Display2050 4",
+      "source_CAD_pattern_axis_point_mm": [
+        99.58,
+        75.5,
+        69.0
+      ],
+      "reference_clearance_diameter_mm": 3.0,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 2.1,
+      "support_axis_point_mm": [
+        99.58000000000001,
+        75.5,
+        71.0
+      ],
+      "axis_offset_mm": 1.4210854715202004e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 3.0,
+          "offset_mm": 1.537138960314901e-13
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "MAX5858 1",
+      "source_CAD_pattern_axis_point_mm": [
+        141.5,
+        69.46,
+        45.540000000000006
+      ],
+      "reference_clearance_diameter_mm": 2.54,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        141.5,
+        69.46,
+        45.540000000000006
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 0.0
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "MAX5858 2",
+      "source_CAD_pattern_axis_point_mm": [
+        141.5,
+        69.46,
+        63.32000000000001
+      ],
+      "reference_clearance_diameter_mm": 2.54,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        141.5,
+        69.46,
+        63.32000000000001
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 0.0
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "MAX5858 3",
+      "source_CAD_pattern_axis_point_mm": [
+        141.5,
+        23.740000000000002,
+        45.540000000000006
+      ],
+      "reference_clearance_diameter_mm": 2.54,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        141.5,
+        23.739999999999995,
+        45.540000000000006
+      ],
+      "axis_offset_mm": 7.105427357601002e-15,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.54,
+          "offset_mm": 7.105427357601002e-15
+        },
+        {
+          "diameter": 2.54,
+          "offset_mm": 7.105427357601002e-15
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "MAX5858 4",
+      "source_CAD_pattern_axis_point_mm": [
+        141.5,
+        23.740000000000002,
+        63.32000000000001
+      ],
+      "reference_clearance_diameter_mm": 2.54,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        141.5,
+        23.739999999999995,
+        63.32000000000001
+      ],
+      "axis_offset_mm": 7.105427357601002e-15,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.54,
+          "offset_mm": 7.105427357601002e-15
+        },
+        {
+          "diameter": 2.54,
+          "offset_mm": 7.105427357601002e-15
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "TS5871 1",
+      "source_CAD_pattern_axis_point_mm": [
+        67.54,
+        83.54,
+        46.49999999999999
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        67.53999999999999,
+        83.53999999999999,
+        41.49999999999999
+      ],
+      "axis_offset_mm": 2.0097183471152322e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "TS5871 2",
+      "source_CAD_pattern_axis_point_mm": [
+        67.54,
+        101.32,
+        46.49999999999999
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        67.53999999999999,
+        101.32,
+        41.49999999999999
+      ],
+      "axis_offset_mm": 1.4210854715202004e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.4210854715202004e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.4210854715202004e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.4210854715202004e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.4210854715202004e-14
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "TS5871 3",
+      "source_CAD_pattern_axis_point_mm": [
+        82.78,
+        83.54,
+        46.49999999999999
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        82.78,
+        83.53999999999999,
+        41.49999999999999
+      ],
+      "axis_offset_mm": 1.4210854715202004e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.4210854715202004e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.4210854715202004e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.4210854715202004e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.4210854715202004e-14
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "TS5871 4",
+      "source_CAD_pattern_axis_point_mm": [
+        82.78,
+        101.32,
+        46.49999999999999
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        82.78,
+        101.32,
+        41.49999999999999
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 0.0
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 0.0
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 0.0
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 0.0
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "INA904 1",
+      "source_CAD_pattern_axis_point_mm": [
+        92.54,
+        27.0,
+        41.04
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        92.53999999999999,
+        22.0,
+        41.04
+      ],
+      "axis_offset_mm": 1.4210854715202004e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.5888218580782548e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.5888218580782548e-14
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "INA904 2",
+      "source_CAD_pattern_axis_point_mm": [
+        92.54,
+        27.0,
+        56.28
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        92.53999999999999,
+        22.0,
+        56.28
+      ],
+      "axis_offset_mm": 1.4210854715202004e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.4210854715202004e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 1.4210854715202004e-14
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "INA904 3",
+      "source_CAD_pattern_axis_point_mm": [
+        112.86,
+        27.0,
+        41.04
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        112.86,
+        22.0,
+        41.04
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 7.105427357601002e-15
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 7.105427357601002e-15
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "INA904 4",
+      "source_CAD_pattern_axis_point_mm": [
+        112.86,
+        27.0,
+        56.28
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        112.86,
+        22.0,
+        56.28
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 0.0
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 0.0
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "TPS3729 1",
+      "source_CAD_pattern_axis_point_mm": [
+        117.04000000000002,
+        5.0,
+        52.35000000000001
+      ],
+      "reference_clearance_diameter_mm": 2.1844,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        117.04,
+        0.9999999999999998,
+        52.35000000000001
+      ],
+      "axis_offset_mm": 1.4210854715202004e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.1844,
+          "offset_mm": 1.4210854715202004e-14
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "TPS3729 2",
+      "source_CAD_pattern_axis_point_mm": [
+        137.36,
+        5.0,
+        52.35000000000001
+      ],
+      "reference_clearance_diameter_mm": 2.1844,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        137.36,
+        0.9999999999999998,
+        52.35000000000001
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.1844,
+          "offset_mm": 3.0000000002416982e-05
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "PAM2130 1",
+      "source_CAD_pattern_axis_point_mm": [
+        41.59,
+        103.58599999999998,
+        7.000000000000001
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        41.59,
+        103.58599999999998,
+        2.1
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.54,
+          "offset_mm": 0.0
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "PAM2130 2",
+      "source_CAD_pattern_axis_point_mm": [
+        41.59,
+        114.25399999999999,
+        7.000000000000001
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        41.59,
+        114.25399999999999,
+        2.1
+      ],
+      "axis_offset_mm": 0.0,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.54,
+          "offset_mm": 0.0
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "VEML4162 1",
+      "source_CAD_pattern_axis_point_mm": [
+        47.04,
+        93.54,
+        65.5
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        47.040000000000006,
+        93.53999999999999,
+        65.5
+      ],
+      "axis_offset_mm": 1.5888218580782548e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "VEML4162 2",
+      "source_CAD_pattern_axis_point_mm": [
+        47.04,
+        106.24,
+        65.5
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        47.040000000000006,
+        106.23999999999998,
+        65.5
+      ],
+      "axis_offset_mm": 1.5888218580782548e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "VEML4162 3",
+      "source_CAD_pattern_axis_point_mm": [
+        67.36,
+        93.54,
+        65.5
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        67.36000000000001,
+        93.53999999999999,
+        65.5
+      ],
+      "axis_offset_mm": 2.0097183471152322e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "VEML4162 4",
+      "source_CAD_pattern_axis_point_mm": [
+        67.36,
+        106.24,
+        65.5
+      ],
+      "reference_clearance_diameter_mm": 2.5,
+      "source_is_electronic_PCB": true,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        67.36000000000001,
+        106.23999999999998,
+        65.5
+      ],
+      "axis_offset_mm": 2.0097183471152322e-14,
+      "source_analytic_cylinder_matches": [
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        },
+        {
+          "diameter": 2.5,
+          "offset_mm": 2.0097183471152322e-14
+        }
+      ],
+      "source_geometry_method": "source analytic cylinder",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "ClickRetainer base 1",
+      "source_CAD_pattern_axis_point_mm": [
+        30,
+        21.799999999999997,
+        60.5
+      ],
+      "reference_clearance_diameter_mm": 2.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        24.0,
+        21.799999999999997,
+        60.50000000000001
+      ],
+      "axis_offset_mm": 7.105427357601002e-15,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "ClickRetainer base 2",
+      "source_CAD_pattern_axis_point_mm": [
+        30,
+        71.126,
+        60.5
+      ],
+      "reference_clearance_diameter_mm": 2.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 1.6,
+      "support_axis_point_mm": [
+        24.0,
+        71.126,
+        60.50000000000001
+      ],
+      "axis_offset_mm": 7.105427357601002e-15,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "ClickRetainer clearance 1",
+      "source_CAD_pattern_axis_point_mm": [
+        30,
+        21.799999999999997,
+        60.5
+      ],
+      "reference_clearance_diameter_mm": 2.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 2.4,
+      "support_axis_point_mm": [
+        29.900000000000002,
+        21.799999999999997,
+        60.50000000000001
+      ],
+      "axis_offset_mm": 7.105427357601002e-15,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    },
+    {
+      "mount": "ClickRetainer clearance 2",
+      "source_CAD_pattern_axis_point_mm": [
+        30,
+        71.126,
+        60.5
+      ],
+      "reference_clearance_diameter_mm": 2.4,
+      "source_is_electronic_PCB": false,
+      "printed_pilot_or_clearance_mm": 2.4,
+      "support_axis_point_mm": [
+        29.900000000000002,
+        71.126,
+        60.50000000000001
+      ],
+      "axis_offset_mm": 7.105427357601002e-15,
+      "source_analytic_cylinder_matches": [],
+      "source_geometry_method": "printed joint design-axis parameters; not a drill in an electronic PCB",
+      "physical_fit_not_certified": true
+    }
+  ],
+  "failure_axes": [],
+  "units": "mm",
+  "rule": "Source board drill is clearance. Printed pilot is intentionally smaller for thread forming. Actual FDM shrinkage, hole ovality and actual hardware unmeasured."
+}

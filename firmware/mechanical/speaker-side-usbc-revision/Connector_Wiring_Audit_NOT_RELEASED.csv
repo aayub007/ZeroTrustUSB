@@ -1,0 +1,94 @@
+wire_id,pcb_reference_in_OLD_FILE,pin,signal_in_OLD_FILE,destination_pin_label,voltage,GPIO_SUPPLIED_BASELINE_ONLY,suggested_colour_NOT_polarity_evidence,rough_cut_allowance_mm_NOT_measured_route,status
+W053,J_FRONT_USB,1,USB_5V_SENSED,female USB-A VBUS,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W079,J_FRONT_USB,2,DEVICE_USB_DM,D-,3.3V logic / signal; confirm destination,,white labelled D-,160,OLD schematic snapshot; confirm against current PCB before wiring
+W081,J_FRONT_USB,3,DEVICE_USB_DP,D+,3.3V logic / signal; confirm destination,,green labelled D+,160,OLD schematic snapshot; confirm against current PCB before wiring
+W026,J_FRONT_USB,4,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W002,J_INA219,1,+3V3,VIN logic,3.3V,,orange,160,OLD schematic snapshot; confirm against current PCB before wiring
+W010,J_INA219,2,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W044,J_INA219,3,I2C_SDA,SDA,3.3V logic / signal; confirm destination,4,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W047,J_INA219,4,I2C_SCL,SCL,3.3V logic / signal; confirm destination,5,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W050,J_INA219_POWER,1,USB_5V_LIMITED,VIN+,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W052,J_INA219_POWER,2,USB_5V_SENSED,VIN-,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W093,J_INSERT_SWITCH,1,INSERT_SW,"microswitch signal, COM/NO orientation unverified",3.3V logic / signal; confirm destination,,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W032,J_INSERT_SWITCH,2,GND,microswitch GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W006,J_LIMIT_CTRL,1,+3V3,3V3,3.3V,,orange,160,OLD schematic snapshot; confirm against current PCB before wiring
+W019,J_LIMIT_CTRL,2,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W046,J_LIMIT_CTRL,3,I2C_SDA,SDA,3.3V logic / signal; confirm destination,4,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W049,J_LIMIT_CTRL,4,I2C_SCL,SCL,3.3V logic / signal; confirm destination,5,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W071,J_LIMIT_CTRL,5,LIMIT_EN,EN,3.3V logic / signal; confirm destination,6,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W072,J_LIMIT_CTRL,6,LIMIT_FAULT,FLT,3.3V logic / signal; confirm destination,7,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W068,J_LIMIT_IN,1,USB_5V_SELECTED,VIN terminal +,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W017,J_LIMIT_IN,2,GND,VIN terminal GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W051,J_LIMIT_OUT,1,USB_5V_LIMITED,VOUT terminal +,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W018,J_LIMIT_OUT,2,GND,VOUT terminal GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W083,J_MAX_USB_DATA,1,HOST_USB_DM,MAX USB D-,3.3V logic / signal; confirm destination,,white labelled D-,160,OLD schematic snapshot; confirm against current PCB before wiring
+W085,J_MAX_USB_DATA,2,HOST_USB_DP,MAX USB D+,3.3V logic / signal; confirm destination,,green labelled D+,160,OLD schematic snapshot; confirm against current PCB before wiring
+W028,J_MAX_USB_DATA,3,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W055,J_PAM8302,1,EXT_5V,VIN,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W012,J_PAM8302,2,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W004,J_PAM8302,3,+3V3,SD,3.3V,,orange,160,OLD schematic snapshot; confirm against current PCB before wiring
+W060,J_PAM8302,4,AUDIO_PWM,A+ through existing PCB audio filter,3.3V logic / signal; confirm destination,15,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W013,J_PAM8302,5,GND,A- / input reference,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W062,J_PAM8302_OUT,1,SPK_P,OUT+,3.3V logic / signal; confirm destination,,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W064,J_PAM8302_OUT,2,SPK_N,OUT-,3.3V logic / signal; confirm destination,,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W066,J_PC_USB,1,PC_USB_5V,PC VBUS -> TPS VIN2,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W087,J_PC_USB,2,PC_USB_DM,PC D-,3.3V logic / signal; confirm destination,,white labelled D-,160,OLD schematic snapshot; confirm against current PCB before wiring
+W089,J_PC_USB,3,PC_USB_DP,PC D+,3.3V logic / signal; confirm destination,,green labelled D+,160,OLD schematic snapshot; confirm against current PCB before wiring
+W027,J_PC_USB,4,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W056,J_POWER_IN,1,EXT_5V,external regulated 5V,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W014,J_POWER_IN,2,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W033,J_RFID,1,RFID_CS,SDA / SS,3.3V logic / signal; confirm destination,8,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W034,J_RFID,2,SPI_SCK,SCK,3.3V logic / signal; confirm destination,17,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W037,J_RFID,3,SPI_MOSI,MOSI,3.3V logic / signal; confirm destination,16,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W040,J_RFID,4,SPI_MISO,MISO,3.3V logic / signal; confirm destination,18,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W009,J_RFID,6,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W043,J_RFID,7,RFID_RST,RST,3.3V logic / signal; confirm destination,9,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W001,J_RFID,8,+3V3,3.3V,3.3V,,orange,160,OLD schematic snapshot; confirm against current PCB before wiring
+W059,J_RING,1,EXT_5V,5V external supply,5V power (verify source/path),,red,220,OLD schematic snapshot; confirm against current PCB before wiring
+W092,J_RING,2,RING_DATA,DIN via existing 330ohm and 0ohm PCB path,3.3V logic / signal; confirm destination,3,labelled neutral colour,220,OLD schematic snapshot; confirm against current PCB before wiring
+W031,J_RING,3,GND,GND,GND,,black,220,OLD schematic snapshot; confirm against current PCB before wiring
+W061,J_SPEAKER,1,SPK_P,speaker +,3.3V logic / signal; confirm destination,,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W063,J_SPEAKER,2,SPK_N,speaker -; NOT ground,3.3V logic / signal; confirm destination,,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W008,J_TFT,1,+3V3,VIN logic [check actual breakout power pin],3.3V,,orange,220,OLD schematic snapshot; confirm against current PCB before wiring
+W030,J_TFT,2,GND,GND,GND,,black,220,OLD schematic snapshot; confirm against current PCB before wiring
+W036,J_TFT,3,SPI_SCK,CLK,3.3V logic / signal; confirm destination,17,labelled neutral colour,220,OLD schematic snapshot; confirm against current PCB before wiring
+W039,J_TFT,4,SPI_MOSI,MOSI,3.3V logic / signal; confirm destination,16,labelled neutral colour,220,OLD schematic snapshot; confirm against current PCB before wiring
+W042,J_TFT,5,SPI_MISO,MISO,3.3V logic / signal; confirm destination,18,labelled neutral colour,220,OLD schematic snapshot; confirm against current PCB before wiring
+W090,J_TFT,6,TFT_CS,CS,3.3V logic / signal; confirm destination,10,labelled neutral colour,220,OLD schematic snapshot; confirm against current PCB before wiring
+W091,J_TFT,7,TFT_DC,D/C,3.3V logic / signal; confirm destination,11,labelled neutral colour,220,OLD schematic snapshot; confirm against current PCB before wiring
+W016,J_TPS2116_CTRL,1,GND,GND [OLD FILE; supplied baseline says MODE],GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W005,J_TPS2116_CTRL,2,+3V3,MODE [OLD FILE; supplied baseline says GND],3.3V,,orange,160,OLD schematic snapshot; confirm against current PCB before wiring
+W069,J_TPS2116_CTRL,3,USB_POWER_SELECT,PR1,3.3V logic / signal; confirm destination,21,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W070,J_TPS2116_CTRL,4,USB_POWER_STATUS,ST,3.3V logic / signal; confirm destination,47,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W015,J_TPS2116_POWER,1,GND,GND [OLD FILE; conflicts with supplied baseline],GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W065,J_TPS2116_POWER,2,PC_USB_5V,VIN2 [OLD FILE; conflicts with supplied baseline],5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W057,J_TPS2116_POWER,3,EXT_5V,VIN1 [OLD FILE; conflicts with supplied baseline],5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W067,J_TPS2116_POWER,4,USB_5V_SELECTED,VOUT,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W078,J_TS_COMMON,1,DEVICE_USB_DM,common D-,3.3V logic / signal; confirm destination,,white labelled D-,160,OLD schematic snapshot; confirm against current PCB before wiring
+W080,J_TS_COMMON,2,DEVICE_USB_DP,common D+,3.3V logic / signal; confirm destination,,green labelled D+,160,OLD schematic snapshot; confirm against current PCB before wiring
+W023,J_TS_COMMON,3,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W082,J_TS_HOST,1,HOST_USB_DM,MAX-side D- (confirm switched-port label),3.3V logic / signal; confirm destination,,white labelled D-,160,OLD schematic snapshot; confirm against current PCB before wiring
+W084,J_TS_HOST,2,HOST_USB_DP,MAX-side D+ (confirm switched-port label),3.3V logic / signal; confirm destination,,green labelled D+,160,OLD schematic snapshot; confirm against current PCB before wiring
+W024,J_TS_HOST,3,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W086,J_TS_PC,1,PC_USB_DM,PC-side D- (confirm switched-port label),3.3V logic / signal; confirm destination,,white labelled D-,160,OLD schematic snapshot; confirm against current PCB before wiring
+W088,J_TS_PC,2,PC_USB_DP,PC-side D+ (confirm switched-port label),3.3V logic / signal; confirm destination,,green labelled D+,160,OLD schematic snapshot; confirm against current PCB before wiring
+W025,J_TS_PC,3,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W054,J_TS_POWER,1,USB_5V_SENSED,VIN / 5V input,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W029,J_TS_POWER,2,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W007,J_USB_HOST_CTRL,1,+3V3,3V,3.3V,,orange,160,OLD schematic snapshot; confirm against current PCB before wiring
+W020,J_USB_HOST_CTRL,2,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W038,J_USB_HOST_CTRL,3,SPI_MOSI,MOSI,3.3V logic / signal; confirm destination,16,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W041,J_USB_HOST_CTRL,4,SPI_MISO,MISO,3.3V logic / signal; confirm destination,18,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W035,J_USB_HOST_CTRL,5,SPI_SCK,SCK,3.3V logic / signal; confirm destination,17,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W073,J_USB_HOST_CTRL,6,USB_CS,CS,3.3V logic / signal; confirm destination,12,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W074,J_USB_HOST_CTRL,7,USB_IRQ,IRQ,3.3V logic / signal; confirm destination,13,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W075,J_USB_HOST_CTRL,8,USB_RST,RST,3.3V logic / signal; confirm destination,14,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W058,J_USB_HOST_POWER,1,EXT_5V,USB host power input: verify breakout jumper configuration,5V power (verify source/path),,red,160,OLD schematic snapshot; confirm against current PCB before wiring
+W021,J_USB_HOST_POWER,2,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W022,J_USB_SWITCH_CTRL,1,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W076,J_USB_SWITCH_CTRL,2,TS_SELECT,S,3.3V logic / signal; confirm destination,40,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W077,J_USB_SWITCH_CTRL,3,TS_OE,OE,3.3V logic / signal; confirm destination,41,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W003,J_VEML7700,1,+3V3,VIN (breakout revision unknown),3.3V,,orange,160,OLD schematic snapshot; confirm against current PCB before wiring
+W011,J_VEML7700,2,GND,GND,GND,,black,160,OLD schematic snapshot; confirm against current PCB before wiring
+W045,J_VEML7700,3,I2C_SDA,SDA,3.3V logic / signal; confirm destination,4,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring
+W048,J_VEML7700,4,I2C_SCL,SCL,3.3V logic / signal; confirm destination,5,labelled neutral colour,160,OLD schematic snapshot; confirm against current PCB before wiring

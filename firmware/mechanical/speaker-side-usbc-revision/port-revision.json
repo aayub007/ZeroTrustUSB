@@ -1,0 +1,42 @@
+{
+  "ESP32_USB_C": {
+    "wall": "X=150 MAX3421E side",
+    "centre_yz_mm": [
+      47,
+      23
+    ],
+    "opening_mm": [
+      18,
+      12
+    ],
+    "radius_mm": 3
+  },
+  "PC_USB": {
+    "wall": "Y=120 rear",
+    "centre_xz_mm": [
+      46,
+      23
+    ],
+    "opening_mm": [
+      18,
+      10
+    ]
+  },
+  "external_power": {
+    "wall": "Y=120 rear",
+    "centre_xz_mm": [
+      111,
+      23
+    ],
+    "opening_mm": [
+      18,
+      12
+    ]
+  },
+  "old_rear_ESP_passage_removed_by_suppression": true,
+  "actual_plugs_unmeasured": true,
+  "PCB_rear_and_side_cable_access_keepouts_required": true,
+  "base_bodies": 1,
+  "health": [],
+  "printed_solid_volume_mm3": 96516.5731125132
+}

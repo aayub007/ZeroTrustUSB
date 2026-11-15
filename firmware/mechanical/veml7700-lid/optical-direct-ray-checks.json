@@ -1,0 +1,1478 @@
+{
+  "method": "Analytic direct segment vs nominal opaque surfaces; not optical simulation",
+  "sources": 18,
+  "rays": 90,
+  "unblocked_internal_rays": [],
+  "results": [
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        12.110000000000136,
+        17.85000000000009,
+        74.60000000000002
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        12.110000000000136,
+        17.85000000000009,
+        74.60000000000002
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        12.110000000000136,
+        17.85000000000009,
+        74.60000000000002
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        12.110000000000136,
+        17.85000000000009,
+        74.60000000000002
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        12.110000000000136,
+        17.85000000000009,
+        74.60000000000002
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        12.110000000000136,
+        72.1900000000001,
+        74.60000000000002
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        12.110000000000136,
+        72.1900000000001,
+        74.60000000000002
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        12.110000000000136,
+        72.1900000000001,
+        74.60000000000002
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front",
+        "hood left before QT"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        12.110000000000136,
+        72.1900000000001,
+        74.60000000000002
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        12.110000000000136,
+        72.1900000000001,
+        74.60000000000002
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        96.18000000000012,
+        17.85000000000009,
+        74.60000000000002
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        96.18000000000012,
+        17.85000000000009,
+        74.60000000000002
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        96.18000000000012,
+        17.85000000000009,
+        74.60000000000002
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        96.18000000000012,
+        17.85000000000009,
+        74.60000000000002
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        96.18000000000012,
+        17.85000000000009,
+        74.60000000000002
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        96.18000000000012,
+        72.1900000000001,
+        74.60000000000002
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right above QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        96.18000000000012,
+        72.1900000000001,
+        74.60000000000002
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right before QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        96.18000000000012,
+        72.1900000000001,
+        74.60000000000002
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right above QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        96.18000000000012,
+        72.1900000000001,
+        74.60000000000002
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        96.18000000000012,
+        72.1900000000001,
+        74.60000000000002
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        54.14500000000013,
+        45.020000000000095,
+        74.60000000000002
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        54.14500000000013,
+        45.020000000000095,
+        74.60000000000002
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        54.14500000000013,
+        45.020000000000095,
+        74.60000000000002
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        54.14500000000013,
+        45.020000000000095,
+        74.60000000000002
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "LCD sample",
+      "source_mm": [
+        54.14500000000013,
+        45.020000000000095,
+        74.60000000000002
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood front"
+      ]
+    },
+    {
+      "source": "RGB Body2",
+      "source_mm": [
+        122.2000000000001,
+        106.93199999999989,
+        71.27000000000001
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body2",
+      "source_mm": [
+        122.2000000000001,
+        106.93199999999989,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body2",
+      "source_mm": [
+        122.2000000000001,
+        106.93199999999989,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body2",
+      "source_mm": [
+        122.2000000000001,
+        106.93199999999989,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body2",
+      "source_mm": [
+        122.2000000000001,
+        106.93199999999989,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body3",
+      "source_mm": [
+        129.5660000000001,
+        104.95799999999987,
+        71.27
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body3",
+      "source_mm": [
+        129.5660000000001,
+        104.95799999999987,
+        71.27
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body3",
+      "source_mm": [
+        129.5660000000001,
+        104.95799999999987,
+        71.27
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body3",
+      "source_mm": [
+        129.5660000000001,
+        104.95799999999987,
+        71.27
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body3",
+      "source_mm": [
+        129.5660000000001,
+        104.95799999999987,
+        71.27
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body4",
+      "source_mm": [
+        134.95800000000008,
+        99.56599999999989,
+        71.27
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body4",
+      "source_mm": [
+        134.95800000000008,
+        99.56599999999989,
+        71.27
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body4",
+      "source_mm": [
+        134.95800000000008,
+        99.56599999999989,
+        71.27
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body4",
+      "source_mm": [
+        134.95800000000008,
+        99.56599999999989,
+        71.27
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body4",
+      "source_mm": [
+        134.95800000000008,
+        99.56599999999989,
+        71.27
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body5",
+      "source_mm": [
+        136.9320000000001,
+        92.19999999999987,
+        71.27
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body5",
+      "source_mm": [
+        136.9320000000001,
+        92.19999999999987,
+        71.27
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body5",
+      "source_mm": [
+        136.9320000000001,
+        92.19999999999987,
+        71.27
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body5",
+      "source_mm": [
+        136.9320000000001,
+        92.19999999999987,
+        71.27
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body5",
+      "source_mm": [
+        136.9320000000001,
+        92.19999999999987,
+        71.27
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body6",
+      "source_mm": [
+        134.95800000000008,
+        84.83399999999988,
+        71.27
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body6",
+      "source_mm": [
+        134.95800000000008,
+        84.83399999999988,
+        71.27
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body6",
+      "source_mm": [
+        134.95800000000008,
+        84.83399999999988,
+        71.27
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body6",
+      "source_mm": [
+        134.95800000000008,
+        84.83399999999988,
+        71.27
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body6",
+      "source_mm": [
+        134.95800000000008,
+        84.83399999999988,
+        71.27
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body7",
+      "source_mm": [
+        129.5660000000001,
+        79.4419999999999,
+        71.27000000000001
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body7",
+      "source_mm": [
+        129.5660000000001,
+        79.4419999999999,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body7",
+      "source_mm": [
+        129.5660000000001,
+        79.4419999999999,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body7",
+      "source_mm": [
+        129.5660000000001,
+        79.4419999999999,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body7",
+      "source_mm": [
+        129.5660000000001,
+        79.4419999999999,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body8",
+      "source_mm": [
+        122.2000000000001,
+        77.46799999999988,
+        71.27000000000001
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body8",
+      "source_mm": [
+        122.2000000000001,
+        77.46799999999988,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body8",
+      "source_mm": [
+        122.2000000000001,
+        77.46799999999988,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body8",
+      "source_mm": [
+        122.2000000000001,
+        77.46799999999988,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body8",
+      "source_mm": [
+        122.2000000000001,
+        77.46799999999988,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body9",
+      "source_mm": [
+        114.83400000000009,
+        79.4419999999999,
+        71.27000000000001
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body9",
+      "source_mm": [
+        114.83400000000009,
+        79.4419999999999,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body9",
+      "source_mm": [
+        114.83400000000009,
+        79.4419999999999,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body9",
+      "source_mm": [
+        114.83400000000009,
+        79.4419999999999,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body9",
+      "source_mm": [
+        114.83400000000009,
+        79.4419999999999,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body10",
+      "source_mm": [
+        109.44200000000009,
+        84.83399999999988,
+        71.27000000000001
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body10",
+      "source_mm": [
+        109.44200000000009,
+        84.83399999999988,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body10",
+      "source_mm": [
+        109.44200000000009,
+        84.83399999999988,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body10",
+      "source_mm": [
+        109.44200000000009,
+        84.83399999999988,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body10",
+      "source_mm": [
+        109.44200000000009,
+        84.83399999999988,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body11",
+      "source_mm": [
+        107.46800000000009,
+        92.19999999999987,
+        71.27000000000001
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body11",
+      "source_mm": [
+        107.46800000000009,
+        92.19999999999987,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body11",
+      "source_mm": [
+        107.46800000000009,
+        92.19999999999987,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body11",
+      "source_mm": [
+        107.46800000000009,
+        92.19999999999987,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body11",
+      "source_mm": [
+        107.46800000000009,
+        92.19999999999987,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body12",
+      "source_mm": [
+        109.44200000000009,
+        99.56599999999989,
+        71.27000000000001
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body12",
+      "source_mm": [
+        109.44200000000009,
+        99.56599999999989,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body12",
+      "source_mm": [
+        109.44200000000009,
+        99.56599999999989,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body12",
+      "source_mm": [
+        109.44200000000009,
+        99.56599999999989,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body12",
+      "source_mm": [
+        109.44200000000009,
+        99.56599999999989,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body13",
+      "source_mm": [
+        114.83400000000009,
+        104.95799999999987,
+        71.27000000000001
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body13",
+      "source_mm": [
+        114.83400000000009,
+        104.95799999999987,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body13",
+      "source_mm": [
+        114.83400000000009,
+        104.95799999999987,
+        71.27000000000001
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "RGB Body13",
+      "source_mm": [
+        114.83400000000009,
+        104.95799999999987,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT",
+        "required opaque right QT blank"
+      ]
+    },
+    {
+      "source": "RGB Body13",
+      "source_mm": [
+        114.83400000000009,
+        104.95799999999987,
+        71.27000000000001
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "hood right after QT"
+      ]
+    },
+    {
+      "source": "own power LED requiring opaque cover",
+      "source_mm": [
+        28.556,
+        103.57300000000001,
+        66.20866
+      ],
+      "target_mm": [
+        37.7,
+        104.716,
+        68.5
+      ],
+      "blocked_by": [
+        "LED cover roof"
+      ]
+    },
+    {
+      "source": "own power LED requiring opaque cover",
+      "source_mm": [
+        28.556,
+        103.57300000000001,
+        66.20866
+      ],
+      "target_mm": [
+        35.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "LED cover roof"
+      ]
+    },
+    {
+      "source": "own power LED requiring opaque cover",
+      "source_mm": [
+        28.556,
+        103.57300000000001,
+        66.20866
+      ],
+      "target_mm": [
+        35.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "LED cover roof"
+      ]
+    },
+    {
+      "source": "own power LED requiring opaque cover",
+      "source_mm": [
+        28.556,
+        103.57300000000001,
+        66.20866
+      ],
+      "target_mm": [
+        40.2,
+        103.916,
+        68.5
+      ],
+      "blocked_by": [
+        "LED cover roof"
+      ]
+    },
+    {
+      "source": "own power LED requiring opaque cover",
+      "source_mm": [
+        28.556,
+        103.57300000000001,
+        66.20866
+      ],
+      "target_mm": [
+        40.2,
+        105.51599999999999,
+        68.5
+      ],
+      "blocked_by": [
+        "LED cover roof"
+      ]
+    }
+  ],
+  "right_QT_opaque_blank_REQUIRED": true,
+  "left_used_QT_entry_and_PCB_back_opaque_sealing_REQUIRED": true,
+  "own_LED_opaque_cover_REQUIRED": true,
+  "closed_ambient_ray_blocked_by_rear_wall": true,
+  "open_3mm_representative_ambient_ray_clear": true,
+  "opening_ray_mm": [
+    [
+      37.7,
+      121,
+      77.50000000000001
+    ],
+    [
+      37.7,
+      104.716,
+      71.5
+    ]
+  ],
+  "material_transmission_reflections_scattering_AND_real_lux_not_tested": true
+}

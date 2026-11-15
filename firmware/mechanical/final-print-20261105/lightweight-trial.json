@@ -1,0 +1,26 @@
+{
+  "changes": {
+    "wall_thickness": "1.2 mm",
+    "floor_thickness": "1.2 mm",
+    "lid_thickness": "1.6 mm",
+    "outside_corner_radius": "1 mm",
+    "lid_counterbore_depth": "0.4 mm",
+    "pcb_underside_clearance": "9.8 mm"
+  },
+  "health": [
+    {
+      "component": "Enclosure_Base",
+      "feature": "RGB_Insulating_Washer_Lift_Clearance_Pocket_1",
+      "message": "No target body!Compute FailedRGB_Insulating_Washer_Lift_Clearance_Pocket_1"
+    },
+    {
+      "component": "Enclosure_Base",
+      "feature": "RGB_Insulating_Washer_Lift_Clearance_Pocket_2",
+      "message": "No target body!Compute FailedRGB_Insulating_Washer_Lift_Clearance_Pocket_2"
+    }
+  ],
+  "volumes": {
+    "Enclosure_Base": 135304.3843071831,
+    "Removable_Lid": 24787.010248306087
+  }
+}

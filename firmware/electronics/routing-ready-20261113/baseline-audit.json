@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "components": true,
+    "nets": true,
+    "outline": true,
+    "holes": true,
+    "rules": true,
+    "packages": true
+  },
+  "before_counts": {
+    "components": 31,
+    "nets": 36,
+    "contacts": 120
+  },
+  "after_counts": {
+    "components": 31,
+    "nets": 36,
+    "contacts": 120
+  },
+  "route_segment_layers": {
+    "19": 84
+  },
+  "native_DRC_or_connectivity_NOT_performed_by_this_script": true,
+  "net_differences": {},
+  "schematic_pad_memberships_match": true
+}

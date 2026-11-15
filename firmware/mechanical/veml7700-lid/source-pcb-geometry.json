@@ -1,0 +1,819 @@
+{
+  "outline": [
+    {
+      "x1": "0",
+      "y1": "15.24",
+      "x2": "0",
+      "y2": "2.54",
+      "width": "0",
+      "layer": "20"
+    },
+    {
+      "x1": "0",
+      "y1": "2.54",
+      "x2": "2.54",
+      "y2": "0",
+      "width": "0",
+      "layer": "20",
+      "curve": "90"
+    },
+    {
+      "x1": "2.54",
+      "y1": "0",
+      "x2": "22.86",
+      "y2": "0",
+      "width": "0",
+      "layer": "20"
+    },
+    {
+      "x1": "22.86",
+      "y1": "0",
+      "x2": "25.4",
+      "y2": "2.54",
+      "width": "0",
+      "layer": "20",
+      "curve": "90"
+    },
+    {
+      "x1": "25.4",
+      "y1": "2.54",
+      "x2": "25.4",
+      "y2": "15.24",
+      "width": "0",
+      "layer": "20"
+    },
+    {
+      "x1": "25.4",
+      "y1": "15.24",
+      "x2": "22.86",
+      "y2": "17.78",
+      "width": "0",
+      "layer": "20",
+      "curve": "90"
+    },
+    {
+      "x1": "22.86",
+      "y1": "17.78",
+      "x2": "2.54",
+      "y2": "17.78",
+      "width": "0",
+      "layer": "20"
+    },
+    {
+      "x1": "2.54",
+      "y1": "17.78",
+      "x2": "0",
+      "y2": "15.24",
+      "width": "0",
+      "layer": "20",
+      "curve": "90"
+    }
+  ],
+  "elements": [
+    {
+      "name": "C2",
+      "library": "microbuilder",
+      "package": "0805-NO",
+      "value": "10uF",
+      "x": "7.112",
+      "y": "8.89",
+      "smashed": "yes",
+      "rot": "R270"
+    },
+    {
+      "name": "U2",
+      "library": "adafruit_power",
+      "package": "SOT23-5",
+      "value": "AP2112K-3.3",
+      "x": "10.16",
+      "y": "9.017",
+      "smashed": "yes",
+      "rot": "R270"
+    },
+    {
+      "name": "C3",
+      "library": "microbuilder",
+      "package": "0805-NO",
+      "value": "10uF",
+      "x": "13.208",
+      "y": "9.017",
+      "smashed": "yes",
+      "rot": "R270"
+    },
+    {
+      "name": "C1",
+      "library": "microbuilder",
+      "package": "0603-NO",
+      "value": "0.1uF",
+      "x": "12.573",
+      "y": "11.43",
+      "smashed": "yes"
+    },
+    {
+      "name": "R3",
+      "library": "microbuilder",
+      "package": "RESPACK_4X0603",
+      "value": "4.7K",
+      "x": "16.891",
+      "y": "10.414",
+      "smashed": "yes",
+      "rot": "R180"
+    },
+    {
+      "name": "Q2",
+      "library": "microbuilder",
+      "package": "SOT363",
+      "value": "BSS138",
+      "x": "17.018",
+      "y": "6.731",
+      "smashed": "yes",
+      "rot": "R90"
+    },
+    {
+      "name": "U$1",
+      "library": "adafruit_electromech",
+      "package": "MOUNTINGHOLE_2.5_PLATED",
+      "value": "MOUNTINGHOLE2.5",
+      "x": "2.54",
+      "y": "15.24",
+      "smashed": "yes"
+    },
+    {
+      "name": "U$17",
+      "library": "adafruit_electromech",
+      "package": "MOUNTINGHOLE_2.5_PLATED",
+      "value": "MOUNTINGHOLE2.5",
+      "x": "22.86",
+      "y": "15.24",
+      "smashed": "yes"
+    },
+    {
+      "name": "CONN3",
+      "library": "microbuilder",
+      "package": "JST_SH4",
+      "value": "STEMMA_I2C_QT",
+      "x": "22.733",
+      "y": "8.89",
+      "smashed": "yes",
+      "rot": "R90"
+    },
+    {
+      "name": "CONN4",
+      "library": "microbuilder",
+      "package": "JST_SH4",
+      "value": "STEMMA_I2C_QT",
+      "x": "2.667",
+      "y": "8.89",
+      "smashed": "yes",
+      "rot": "R270"
+    },
+    {
+      "name": "FID3",
+      "library": "microbuilder",
+      "package": "FIDUCIAL_1MM",
+      "value": "FIDUCIAL_1MM",
+      "x": "5.08",
+      "y": "4.572",
+      "smashed": "yes"
+    },
+    {
+      "name": "FID4",
+      "library": "microbuilder",
+      "package": "FIDUCIAL_1MM",
+      "value": "FIDUCIAL_1MM",
+      "x": "20.066",
+      "y": "16.764",
+      "smashed": "yes"
+    },
+    {
+      "name": "U$19",
+      "library": "adafruit_electromech",
+      "package": "MOUNTINGHOLE_2.5_PLATED",
+      "value": "MOUNTINGHOLE2.5",
+      "x": "2.54",
+      "y": "2.54",
+      "smashed": "yes"
+    },
+    {
+      "name": "U$21",
+      "library": "adafruit_electromech",
+      "package": "MOUNTINGHOLE_2.5_PLATED",
+      "value": "MOUNTINGHOLE2.5",
+      "x": "22.86",
+      "y": "2.54",
+      "smashed": "yes"
+    },
+    {
+      "name": "U$22",
+      "library": "microbuilder",
+      "package": "ADAFRUIT_3.5MM",
+      "value": "",
+      "x": "5.08",
+      "y": "13.335",
+      "smashed": "yes"
+    },
+    {
+      "name": "U$25",
+      "library": "microbuilder",
+      "package": "PCBFEAT-REV-040",
+      "value": "",
+      "x": "5.969",
+      "y": "15.875",
+      "smashed": "yes",
+      "rot": "MR0"
+    },
+    {
+      "name": "U$30",
+      "library": "silks",
+      "package": "STEMMAQT",
+      "value": "",
+      "x": "22.479",
+      "y": "4.445",
+      "smashed": "yes",
+      "rot": "MR90"
+    },
+    {
+      "name": "U$31",
+      "library": "silks",
+      "package": "STEMMAQT",
+      "value": "",
+      "x": "2.921",
+      "y": "13.335",
+      "smashed": "yes",
+      "rot": "MR270"
+    },
+    {
+      "name": "D1",
+      "library": "microbuilder",
+      "package": "CHIPLED_0603_NOOUTLINE",
+      "value": "GREEN",
+      "x": "3.556",
+      "y": "12.573",
+      "smashed": "yes",
+      "rot": "R90"
+    },
+    {
+      "name": "R1",
+      "library": "microbuilder",
+      "package": "0603-NO",
+      "value": "47K",
+      "x": "6.604",
+      "y": "11.557",
+      "smashed": "yes",
+      "rot": "R180"
+    },
+    {
+      "name": "JP2",
+      "library": "microbuilder",
+      "package": "1X05_ROUND",
+      "value": "",
+      "x": "12.7",
+      "y": "2.54",
+      "smashed": "yes"
+    },
+    {
+      "name": "IC1",
+      "library": "VEML7700",
+      "package": "VEML7700",
+      "value": "VEML7700",
+      "x": "12.7",
+      "y": "13.716",
+      "smashed": "yes",
+      "rot": "R180"
+    },
+    {
+      "name": "SJ1",
+      "library": "microbuilder",
+      "package": "SOLDERJUMPER_CLOSEDWIRE",
+      "value": "",
+      "x": "8.255",
+      "y": "12.065",
+      "smashed": "yes",
+      "rot": "MR180"
+    },
+    {
+      "name": "U$2",
+      "library": "silks",
+      "package": "KATTNI_STOP",
+      "value": "",
+      "x": "15.748",
+      "y": "7.874",
+      "smashed": "yes",
+      "rot": "MR0"
+    },
+    {
+      "name": "U$4",
+      "library": "microbuilder",
+      "package": "ADAFRUIT_3.5MM",
+      "value": "",
+      "x": "16.51",
+      "y": "13.335",
+      "smashed": "yes"
+    }
+  ],
+  "holes": [],
+  "packages": [
+    {
+      "library": "microbuilder",
+      "package": "FIDUCIAL_1MM",
+      "holes": [],
+      "pads": [],
+      "smds": [
+        {
+          "name": "1",
+          "x": "0",
+          "y": "0",
+          "dx": "1",
+          "dy": "1",
+          "layer": "1",
+          "roundness": "100",
+          "cream": "no"
+        }
+      ]
+    },
+    {
+      "library": "microbuilder",
+      "package": "0603-NO",
+      "holes": [],
+      "pads": [],
+      "smds": [
+        {
+          "name": "1",
+          "x": "-0.85",
+          "y": "0",
+          "dx": "1.075",
+          "dy": "1",
+          "layer": "1"
+        },
+        {
+          "name": "2",
+          "x": "0.85",
+          "y": "0",
+          "dx": "1.075",
+          "dy": "1",
+          "layer": "1"
+        }
+      ]
+    },
+    {
+      "library": "microbuilder",
+      "package": "0805-NO",
+      "holes": [],
+      "pads": [],
+      "smds": [
+        {
+          "name": "1",
+          "x": "-0.95",
+          "y": "0",
+          "dx": "1.24",
+          "dy": "1.5",
+          "layer": "1"
+        },
+        {
+          "name": "2",
+          "x": "0.95",
+          "y": "0",
+          "dx": "1.24",
+          "dy": "1.5",
+          "layer": "1"
+        }
+      ]
+    },
+    {
+      "library": "microbuilder",
+      "package": "RESPACK_4X0603",
+      "holes": [],
+      "pads": [],
+      "smds": [
+        {
+          "name": "8",
+          "x": "-1.3",
+          "y": "0.85",
+          "dx": "0.45",
+          "dy": "0.9",
+          "layer": "1"
+        },
+        {
+          "name": "1",
+          "x": "-1.3",
+          "y": "-0.85",
+          "dx": "0.45",
+          "dy": "0.9",
+          "layer": "1"
+        },
+        {
+          "name": "7",
+          "x": "-0.4",
+          "y": "0.85",
+          "dx": "0.45",
+          "dy": "0.9",
+          "layer": "1"
+        },
+        {
+          "name": "6",
+          "x": "0.4",
+          "y": "0.85",
+          "dx": "0.45",
+          "dy": "0.9",
+          "layer": "1"
+        },
+        {
+          "name": "5",
+          "x": "1.3",
+          "y": "0.85",
+          "dx": "0.45",
+          "dy": "0.9",
+          "layer": "1"
+        },
+        {
+          "name": "4",
+          "x": "1.3",
+          "y": "-0.85",
+          "dx": "0.45",
+          "dy": "0.9",
+          "layer": "1"
+        },
+        {
+          "name": "2",
+          "x": "-0.4",
+          "y": "-0.85",
+          "dx": "0.45",
+          "dy": "0.9",
+          "layer": "1"
+        },
+        {
+          "name": "3",
+          "x": "0.4",
+          "y": "-0.85",
+          "dx": "0.45",
+          "dy": "0.9",
+          "layer": "1"
+        }
+      ]
+    },
+    {
+      "library": "microbuilder",
+      "package": "PCBFEAT-REV-040",
+      "holes": [],
+      "pads": [],
+      "smds": []
+    },
+    {
+      "library": "microbuilder",
+      "package": "SOT363",
+      "holes": [],
+      "pads": [],
+      "smds": [
+        {
+          "name": "1",
+          "x": "-0.75",
+          "y": "-0.9",
+          "dx": "0.5",
+          "dy": "0.5",
+          "layer": "1"
+        },
+        {
+          "name": "2",
+          "x": "0",
+          "y": "-0.9",
+          "dx": "0.4",
+          "dy": "0.5",
+          "layer": "1"
+        },
+        {
+          "name": "3",
+          "x": "0.75",
+          "y": "-0.9",
+          "dx": "0.5",
+          "dy": "0.5",
+          "layer": "1"
+        },
+        {
+          "name": "4",
+          "x": "0.75",
+          "y": "0.9",
+          "dx": "0.5",
+          "dy": "0.5",
+          "layer": "1"
+        },
+        {
+          "name": "5",
+          "x": "0",
+          "y": "0.9",
+          "dx": "0.4",
+          "dy": "0.5",
+          "layer": "1"
+        },
+        {
+          "name": "6",
+          "x": "-0.75",
+          "y": "0.9",
+          "dx": "0.5",
+          "dy": "0.5",
+          "layer": "1"
+        }
+      ]
+    },
+    {
+      "library": "microbuilder",
+      "package": "JST_SH4",
+      "holes": [],
+      "pads": [],
+      "smds": [
+        {
+          "name": "2",
+          "x": "-0.5",
+          "y": "2.514",
+          "dx": "1.55",
+          "dy": "0.6",
+          "layer": "1",
+          "rot": "R90"
+        },
+        {
+          "name": "3",
+          "x": "0.5",
+          "y": "2.514",
+          "dx": "1.55",
+          "dy": "0.6",
+          "layer": "1",
+          "rot": "R90"
+        },
+        {
+          "name": "1",
+          "x": "-1.5",
+          "y": "2.514",
+          "dx": "1.55",
+          "dy": "0.6",
+          "layer": "1",
+          "rot": "R90"
+        },
+        {
+          "name": "4",
+          "x": "1.5",
+          "y": "2.514",
+          "dx": "1.55",
+          "dy": "0.6",
+          "layer": "1",
+          "rot": "R90"
+        },
+        {
+          "name": "MT1",
+          "x": "-2.8",
+          "y": "-1.386",
+          "dx": "1.8",
+          "dy": "1.2",
+          "layer": "1",
+          "rot": "R90"
+        },
+        {
+          "name": "MT2",
+          "x": "2.8",
+          "y": "-1.386",
+          "dx": "1.8",
+          "dy": "1.2",
+          "layer": "1",
+          "rot": "R90"
+        }
+      ]
+    },
+    {
+      "library": "microbuilder",
+      "package": "ADAFRUIT_3.5MM",
+      "holes": [],
+      "pads": [],
+      "smds": []
+    },
+    {
+      "library": "microbuilder",
+      "package": "CHIPLED_0603_NOOUTLINE",
+      "holes": [],
+      "pads": [],
+      "smds": [
+        {
+          "name": "C",
+          "x": "0",
+          "y": "0.75",
+          "dx": "0.8",
+          "dy": "0.8",
+          "layer": "1"
+        },
+        {
+          "name": "A",
+          "x": "0",
+          "y": "-0.75",
+          "dx": "0.8",
+          "dy": "0.8",
+          "layer": "1"
+        }
+      ]
+    },
+    {
+      "library": "microbuilder",
+      "package": "1X05_ROUND",
+      "holes": [],
+      "pads": [
+        {
+          "name": "1",
+          "x": "-5.08",
+          "y": "0",
+          "drill": "1",
+          "diameter": "1.6764",
+          "rot": "R90"
+        },
+        {
+          "name": "2",
+          "x": "-2.54",
+          "y": "0",
+          "drill": "1",
+          "diameter": "1.6764",
+          "rot": "R90"
+        },
+        {
+          "name": "3",
+          "x": "0",
+          "y": "0",
+          "drill": "1",
+          "diameter": "1.6764",
+          "rot": "R90"
+        },
+        {
+          "name": "4",
+          "x": "2.54",
+          "y": "0",
+          "drill": "1",
+          "diameter": "1.6764",
+          "rot": "R90"
+        },
+        {
+          "name": "5",
+          "x": "5.08",
+          "y": "0",
+          "drill": "1",
+          "diameter": "1.6764",
+          "rot": "R90"
+        }
+      ],
+      "smds": []
+    },
+    {
+      "library": "microbuilder",
+      "package": "SOLDERJUMPER_CLOSEDWIRE",
+      "holes": [],
+      "pads": [],
+      "smds": [
+        {
+          "name": "1",
+          "x": "-0.762",
+          "y": "0",
+          "dx": "1.1684",
+          "dy": "1.6002",
+          "layer": "1",
+          "stop": "no",
+          "cream": "no"
+        },
+        {
+          "name": "2",
+          "x": "0.762",
+          "y": "0",
+          "dx": "1.1684",
+          "dy": "1.6002",
+          "layer": "1",
+          "stop": "no",
+          "cream": "no"
+        },
+        {
+          "name": "WIRE",
+          "x": "0",
+          "y": "0",
+          "dx": "0.635",
+          "dy": "0.2032",
+          "layer": "1",
+          "rot": "R180",
+          "stop": "no",
+          "cream": "no"
+        }
+      ]
+    },
+    {
+      "library": "silks",
+      "package": "STEMMAQT",
+      "holes": [],
+      "pads": [],
+      "smds": []
+    },
+    {
+      "library": "silks",
+      "package": "KATTNI_STOP",
+      "holes": [],
+      "pads": [],
+      "smds": []
+    },
+    {
+      "library": "adafruit_electromech",
+      "package": "MOUNTINGHOLE_2.5_PLATED",
+      "holes": [],
+      "pads": [
+        {
+          "name": "P$1",
+          "x": "0",
+          "y": "0",
+          "drill": "2.5",
+          "diameter": "3.2"
+        }
+      ],
+      "smds": []
+    },
+    {
+      "library": "adafruit_power",
+      "package": "SOT23-5",
+      "holes": [],
+      "pads": [],
+      "smds": [
+        {
+          "name": "1",
+          "x": "-0.95",
+          "y": "-1.3001",
+          "dx": "0.55",
+          "dy": "1.2",
+          "layer": "1"
+        },
+        {
+          "name": "2",
+          "x": "0",
+          "y": "-1.3001",
+          "dx": "0.55",
+          "dy": "1.2",
+          "layer": "1"
+        },
+        {
+          "name": "3",
+          "x": "0.95",
+          "y": "-1.3001",
+          "dx": "0.55",
+          "dy": "1.2",
+          "layer": "1"
+        },
+        {
+          "name": "4",
+          "x": "0.95",
+          "y": "1.3001",
+          "dx": "0.55",
+          "dy": "1.2",
+          "layer": "1"
+        },
+        {
+          "name": "5",
+          "x": "-0.95",
+          "y": "1.3001",
+          "dx": "0.55",
+          "dy": "1.2",
+          "layer": "1"
+        }
+      ]
+    },
+    {
+      "library": "VEML7700",
+      "package": "VEML7700",
+      "holes": [],
+      "pads": [],
+      "smds": [
+        {
+          "name": "1",
+          "x": "-1.905",
+          "y": "-1.1",
+          "dx": "1.6",
+          "dy": "0.7",
+          "layer": "1",
+          "rot": "R270"
+        },
+        {
+          "name": "2",
+          "x": "-0.635",
+          "y": "-1.1",
+          "dx": "1.6",
+          "dy": "0.7",
+          "layer": "1",
+          "rot": "R270"
+        },
+        {
+          "name": "3",
+          "x": "0.635",
+          "y": "-1.1",
+          "dx": "1.6",
+          "dy": "0.7",
+          "layer": "1",
+          "rot": "R270"
+        },
+        {
+          "name": "4",
+          "x": "1.905",
+          "y": "-1.1",
+          "dx": "1.6",
+          "dy": "0.7",
+          "layer": "1",
+          "rot": "R270"
+        }
+      ]
+    }
+  ]
+}

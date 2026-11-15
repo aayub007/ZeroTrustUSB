@@ -1,0 +1,121 @@
+{
+  "nominal_plug_grip_mm": [
+    14,
+    8
+  ],
+  "approach_depth_mm": 25,
+  "clearance_boxes_mm": [
+    [
+      "PC_USB_Rear",
+      [
+        39,
+        95,
+        19
+      ],
+      [
+        53,
+        121,
+        27
+      ]
+    ],
+    [
+      "External_Power_Rear",
+      [
+        104,
+        95,
+        19
+      ],
+      [
+        118,
+        121,
+        27
+      ]
+    ],
+    [
+      "ESP32_USB_C_Side",
+      [
+        125,
+        40,
+        19
+      ],
+      [
+        151,
+        54,
+        27
+      ]
+    ]
+  ],
+  "tests": [
+    {
+      "clearance": "PC_USB_Rear",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "intersection_mm3": 0
+    },
+    {
+      "clearance": "External_Power_Rear",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "intersection_mm3": 0
+    },
+    {
+      "clearance": "ESP32_USB_C_Side",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "intersection_mm3": 0
+    }
+  ],
+  "interferences": [],
+  "speaker_to_rear_inner_wall_mm": 0.799999999999983,
+  "speaker_top_to_carrier_underside_mm": 3.9999999999999947,
+  "holder_and_speaker_fit_provisional": true,
+  "actual_plug_header_and_wire_sizes_unmeasured": true,
+  "cables_use_part_of_PCB_25mm_wiring_budget": true,
+  "future_PCB_keepouts_local_mm": [
+    {
+      "name": "PC cable",
+      "xy_box": [
+        [
+          29,
+          75
+        ],
+        [
+          43,
+          80
+        ]
+      ],
+      "max_component_height_recommendation_mm": 6
+    },
+    {
+      "name": "Power cable",
+      "xy_box": [
+        [
+          94,
+          75
+        ],
+        [
+          108,
+          80
+        ]
+      ],
+      "max_component_height_recommendation_mm": 6
+    },
+    {
+      "name": "ESP cable",
+      "xy_box": [
+        [
+          115,
+          20
+        ],
+        [
+          130,
+          34
+        ]
+      ],
+      "max_component_height_recommendation_mm": 6
+    }
+  ],
+  "no_electronics_or_firmware_changes": true,
+  "health": [],
+  "actual_rounded_rear_hole_corner_checks": {
+    "R_mm": 3,
+    "interferences": []
+  }
+}

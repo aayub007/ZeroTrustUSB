@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "test": "HARDWARE_D2F_PIN_PLUNGER_SOURCE_DIMENSIONS_FP_NOMINAL",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_PIN_PLUNGER_SOURCE_DIMENSIONS_FP_NOMINAL",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_PIN_PLUNGER_SOURCE_DIMENSIONS_FP_NOMINAL",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_PIN_PLUNGER_SOURCE_DIMENSIONS_FP_NOMINAL",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_MOVING_PLUNGER_FREE_POSITION_NOMINAL",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_M2x12_Assembly_1_NOMINAL_SNAPSHOT",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_M2x12_Assembly_1_NOMINAL_SNAPSHOT",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_M2x12_Assembly_1_NOMINAL_SNAPSHOT",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_M2x12_Assembly_1_NOMINAL_SNAPSHOT",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_M2x12_Assembly_1_NOMINAL_SNAPSHOT",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_M2x12_Assembly_2_NOMINAL_SNAPSHOT",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_M2x12_Assembly_2_NOMINAL_SNAPSHOT",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_M2x12_Assembly_2_NOMINAL_SNAPSHOT",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_M2x12_Assembly_2_NOMINAL_SNAPSHOT",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "HARDWARE_D2F_M2x12_Assembly_2_NOMINAL_SNAPSHOT",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "mm3": 0
+    },
+    {
+      "test": "Unobstructed female socket mouth",
+      "other": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Exterior USB metal insertion corridor",
+      "other": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Screwdriver below M2 head",
+      "other": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Screwdriver below M2 head",
+      "other": "base",
+      "mm3": 0
+    },
+    {
+      "test": "Closed lid/base",
+      "other": "base",
+      "mm3": 0
+    }
+  ],
+  "interferences": [],
+  "health": [],
+  "unchanged_socket_mouth_clear": true,
+  "PCB25mm_component_header_budget_clear_of_new_hardware": true,
+  "nominal_plunger_press_mm": 0.6,
+  "nominal_stop_mm": 0.65,
+  "free_plunger_height6mm_ASSUMED": true,
+  "switch_free_height_operating_point_and_USB_plug_shoulder_require_physical_calibration": true,
+  "elastic_FEA_or_cycle_testing_performed": false,
+  "positive_press_hold_release_NOT_physically_verified": true,
+  "internal_USB_mating_geometry_NOT_verified": true,
+  "base_solids": 1,
+  "lid_solids": 1
+}

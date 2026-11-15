@@ -1,0 +1,27 @@
+{
+  "version": 122,
+  "speaker_features": [
+    "MiniSpeaker_Provisional_Bottom_Ledge",
+    "MiniSpeaker_Left_Side_Cradle",
+    "MiniSpeaker_Right_Side_Cradle",
+    "MiniSpeaker_Two_Retainer_Bosses",
+    "MiniSpeaker_Two_M2_Retainer_Pilots",
+    "MiniSpeaker_Provisional_Right_Wire_Notch",
+    "MiniSpeaker_PROVISIONAL_Sound_Slot_1",
+    "MiniSpeaker_PROVISIONAL_Sound_Slot_2",
+    "MiniSpeaker_PROVISIONAL_Sound_Slot_3",
+    "MiniSpeaker_PROVISIONAL_Sound_Slot_4",
+    "MiniSpeaker_PROVISIONAL_Sound_Slot_5",
+    "Speaker_Lead_Guide_Wall_Arm",
+    "Speaker_Lead_Guide_Front",
+    "Speaker_Lead_Guide_Rear",
+    "Speaker_Lead_CableTie_Anchor_Slot",
+    "Speaker_Wire_Guide_Left_Floor_Rib",
+    "Speaker_Wire_Guide_Right_Floor_Rib",
+    "Speaker_Retainer_Boss_Floor_Supports",
+    "Speaker_Ledge_Centre_Floor_Rib",
+    "Speaker_M2_Pilots_Recomputed_At_Current_Moved_Pattern",
+    "Speaker_Integral_Floor_Rooted_Flex_Arm",
+    "Speaker_Integral_Frame_Retaining_Lip"
+  ]
+}

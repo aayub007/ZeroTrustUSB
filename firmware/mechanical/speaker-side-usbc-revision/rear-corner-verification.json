@@ -1,0 +1,8 @@
+{
+  "explicit_current_edge_fillets_R_mm": 3,
+  "ports": [
+    "PC_USB",
+    "External_Power"
+  ],
+  "health": []
+}

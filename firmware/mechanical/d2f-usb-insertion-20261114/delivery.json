@@ -1,0 +1,52 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing",
+  "id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "version": 134,
+  "saved": true,
+  "native_history": true,
+  "parts": [
+    {
+      "component": "Enclosure_Base",
+      "volume_mm3": 80590.0225579674,
+      "bounds_mm": [
+        [
+          -5.300000000000001,
+          0.0,
+          0.0
+        ],
+        [
+          150.0,
+          120.0,
+          75.00000000000001
+        ]
+      ]
+    },
+    {
+      "component": "Removable_Lid",
+      "volume_mm3": 16895.571317713675,
+      "bounds_mm": [
+        [
+          0.0,
+          0.0,
+          65.5
+        ],
+        [
+          150.0,
+          120.0,
+          76.0
+        ]
+      ]
+    }
+  ],
+  "total_print_solid_volume_mm3": 97485.59387568108,
+  "outside_case_mm": [
+    150,
+    120,
+    76
+  ],
+  "external_paddle_projection_mm": 5.300000000000001,
+  "manufacturing_model": "PROTOTYPE_REQUIRES_PHYSICAL_PLUG_AND_SWITCH_CALIBRATION",
+  "hardware_model": "Source-dimensioned simplified D2F, not a manufacturer STEP; terminals simplified; free height nominal",
+  "no_electronics_or_firmware_edits": true,
+  "health": []
+}

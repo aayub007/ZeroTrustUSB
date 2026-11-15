@@ -1,0 +1,8 @@
+{
+  "wall_thickness": "3 mm",
+  "floor_thickness": "3 mm",
+  "lid_thickness": "3 mm",
+  "outside_corner_radius": "2 mm",
+  "lid_counterbore_depth": "1.8 mm",
+  "pcb_underside_clearance": "8 mm"
+}

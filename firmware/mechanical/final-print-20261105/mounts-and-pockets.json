@@ -1,0 +1,30 @@
+{
+  "health": [],
+  "volume_mm3": {
+    "Enclosure_Base": 81698.01756016866,
+    "Removable_Lid": 16458.261620334128
+  },
+  "board_pattern_source": "User supplied, not matched to old local board",
+  "coordinates": [
+    [
+      "BL",
+      9.13,
+      8.415
+    ],
+    [
+      "BR",
+      120.89,
+      8.415
+    ],
+    [
+      "TL",
+      10.0726,
+      71.915
+    ],
+    [
+      "TR",
+      120.89,
+      71.915
+    ]
+  ]
+}

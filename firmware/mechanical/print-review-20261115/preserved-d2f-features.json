@@ -1,0 +1,62 @@
+[
+  {
+    "source": "D2F_Clearance_Pocket_Below_USB_Leaves_Socket_Untouched",
+    "new_faces": 6,
+    "op": 1,
+    "length": "8.5 mm"
+  },
+  {
+    "source": "D2F_Integral_Adjustment_Platform",
+    "new_faces": 10,
+    "op": 0,
+    "length": "1.2 mm"
+  },
+  {
+    "source": "D2F_M2_Adjustment_Slot_1",
+    "new_faces": 4,
+    "op": 1,
+    "length": "1.4 mm"
+  },
+  {
+    "source": "D2F_M2_Adjustment_Slot_2",
+    "new_faces": 4,
+    "op": 1,
+    "length": "1.4 mm"
+  },
+  {
+    "source": "D2F_Integral_Flexure_Root",
+    "new_faces": 6,
+    "op": 0,
+    "length": "2 mm"
+  },
+  {
+    "source": "D2F_Integral_Vertical_Flexure_Prototype",
+    "new_faces": 5,
+    "op": 0,
+    "length": "d2f_paddle_top - 19.8 mm"
+  },
+  {
+    "source": "D2F_USB_Plastic_Shoulder_Contact_Paddle_Below_Metal_Opening",
+    "new_faces": 6,
+    "op": 0,
+    "length": "2.3 mm"
+  },
+  {
+    "source": "D2F_Flexure_To_Plastic_Plunger_Contact_Finger",
+    "new_faces": 5,
+    "op": 0,
+    "length": "1.2 mm"
+  },
+  {
+    "source": "D2F_Integral_Plunger_Travel_Stop_Front",
+    "new_faces": 6,
+    "op": 0,
+    "length": "d2f_z + 3.5 mm - d2f_platform_z"
+  },
+  {
+    "source": "D2F_Integral_Plunger_Travel_Stop_Rear",
+    "new_faces": 6,
+    "op": 0,
+    "length": "d2f_z + 3.5 mm - d2f_platform_z"
+  }
+]

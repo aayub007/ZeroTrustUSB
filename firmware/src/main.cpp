@@ -1,4 +1,4 @@
-// ZeroTrustUSB: developed with ChatGPT assistance. Existing credits retained.
+﻿// ZeroTrustUSB: developed with ChatGPT assistance. Existing credits retained.
 #include <Arduino.h>
 #include <WiFi.h>
 #include <WebServer.h>
@@ -189,8 +189,7 @@ bool validCardName(const String &name) {
   if (name.isEmpty() || name.length() > 60) return false;
   for (size_t i = 0; i < name.length(); ++i) if ((uint8_t)name[i] < 32 || (uint8_t)name[i] == 127) return false;
   return true;
-}
-// Separate role blobs, double-buffered; active is the single NVS commit point.
+}// Separate role blobs, double-buffered; active is the single NVS commit point.
 // Legacy combined registry remains untouched for migration/provenance.
 bool saveRegistry(const CardRegistry &value) {
   Preferences p; if(!p.begin("ztusb-rfid",false)) return false;

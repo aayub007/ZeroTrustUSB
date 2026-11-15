@@ -1,0 +1,33 @@
+{
+  "stage": "tps",
+  "tests": [
+    {
+      "test": "TPS installed",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "TPS installed headers and wire allowance",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "TPS USB-C plug downward approach nominal",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "TPS screwdriver left",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "TPS screwdriver right",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    }
+  ],
+  "interferences": [],
+  "health": [],
+  "actual_headers_plugs_populated_PCB_unmeasured": true
+}

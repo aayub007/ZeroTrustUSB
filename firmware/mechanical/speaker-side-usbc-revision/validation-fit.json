@@ -1,0 +1,18 @@
+{
+  "stage": "fit",
+  "tests": [
+    {
+      "test": "Closed base/lid",
+      "part": "Removable_Lid",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "25mm full PCB headroom",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    }
+  ],
+  "interferences": [],
+  "health": [],
+  "actual_headers_plugs_populated_PCB_unmeasured": true
+}

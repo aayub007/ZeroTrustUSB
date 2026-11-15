@@ -1,0 +1,610 @@
+{
+  "stage": "click",
+  "candidate_pairs": 21691,
+  "exact_bbox_candidates": 120,
+  "tests": [
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs existing assembly",
+      "other": "Removable_Lid/Removable_Lid",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs existing assembly",
+      "other": "Removable_Lid/Removable_Lid",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs existing assembly",
+      "other": "Removable_Lid/Removable_Lid",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs integral holder",
+      "other": "cropped base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Flipped source board vs removable retainer",
+      "other": "printed retainer",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Printed retainer vs assembly",
+      "other": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Printed retainer vs assembly",
+      "other": "Removable_Lid/Removable_Lid",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Printed retainer vs assembly",
+      "other": "Entry_USB_Strap_M2p5x8_Screw_1_NOMINAL_NO_THREADS/Entry_USB_Strap_M2p5x10_Screw_1_NOMINAL_NO_THREADS",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Printed retainer vs assembly",
+      "other": "HARDWARE_EntryUSB_M2p5_Large_Washer_1_10mmOD_NOMINAL/HARDWARE_EntryUSB_M2p5_Large_Washer_1_10mmOD_NOMINAL",
+      "overlap_mm3": 0
+    }
+  ],
+  "interferences": [],
+  "health": [],
+  "clearance_limits": "Exact closed-position CAD intersections; nominal cable/header envelopes, not physical measured fit. Lid transforms normalized in temporary copies only."
+}

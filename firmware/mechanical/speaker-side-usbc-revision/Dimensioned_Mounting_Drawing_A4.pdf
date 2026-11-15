@@ -1,0 +1,62 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 2287 >>
+stream
+0.6 w
+BT /F1 14 Tf 42.51969 788.03150 Td (ZeroTrustUSB - dimensioned mounting drawing) Tj ET
+BT /F1 10 Tf 42.51969 759.68504 Td (All dimensions mm. TOP/component view; not mirrored.) Tj ET
+BT /F1 10 Tf 42.51969 737.00787 Td (User supplied PCB pattern; latest actual board comparison pending.) Tj ET
+70.86614173228347 311.8110236220473 425.19685039370086 340.15748031496065 re S
+99.21259842519686 368.5039370078741 368.5039370078741 226.7716535433071 re S
+116.58898 392.35748 m 133.59685 392.35748 l S
+125.09291 383.85354 m 125.09291 400.86142 l S
+BT /F1 8 Tf 116.58898 403.69606 Td (BL) Tj ET
+433.38898 392.35748 m 450.39685 392.35748 l S
+441.89291 383.85354 m 441.89291 400.86142 l S
+BT /F1 8 Tf 433.38898 403.69606 Td (BR) Tj ET
+119.26091 572.35748 m 136.26879 572.35748 l S
+127.76485 563.85354 m 127.76485 580.86142 l S
+BT /F1 8 Tf 119.26091 583.69606 Td (TL) Tj ET
+433.38898 572.35748 m 450.39685 572.35748 l S
+441.89291 563.85354 m 441.89291 580.86142 l S
+BT /F1 8 Tf 433.38898 583.69606 Td (TR) Tj ET
+BT /F1 10 Tf 255.11811 294.80315 Td (150.000) Tj ET
+BT /F1 8 Tf 501.73228 481.88976 Td (120.000) Tj ET
+BT /F1 10 Tf 42.51969 266.45669 Td (PCB local -> assembly: Xcase=10+Xpcb; Ycase=20+Ypcb.) Tj ET
+BT /F1 10 Tf 42.51969 243.77953 Td (Mount      PCB X / Y                 Case X / Y          Nominal error) Tj ET
+BT /F1 10 Tf 42.51969 221.10236 Td (BL        9.1300 / 8.4150       19.1300 / 28.4150       0.000) Tj ET
+BT /F1 10 Tf 42.51969 204.09449 Td (BR        120.8900 / 8.4150       130.8900 / 28.4150       0.000) Tj ET
+BT /F1 10 Tf 42.51969 187.08661 Td (TL        10.0726 / 71.9150       20.0726 / 91.9150       0.000) Tj ET
+BT /F1 10 Tf 42.51969 170.07874 Td (TR        120.8900 / 71.9150       130.8900 / 91.9150       0.000) Tj ET
+BT /F1 10 Tf 42.51969 136.06299 Td (PCB holes D5.080; M3x8 screws, 8OD/3.2ID/1mm washers nominal.) Tj ET
+BT /F1 10 Tf 42.51969 116.22047 Td (Base floor0.8; PCB bottom Z11.0; underside space10.2; PCB1.6 thick.) Tj ET
+BT /F1 10 Tf 42.51969 96.37795 Td (PCB pilot D2.5 x7 deep; support D8.0; screw engagement5.4.) Tj ET
+BT /F1 10 Tf 42.51969 76.53543 Td (Case150x120x76; base75 high; lid plate1.0; locating clearance0.3/side.) Tj ET
+BT /F1 10 Tf 42.51969 56.69291 Td (TPS: local holes2.54/6.35 and22.86/6.35003, D2.1844, M2x5 nominal.) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2660
+%%EOF

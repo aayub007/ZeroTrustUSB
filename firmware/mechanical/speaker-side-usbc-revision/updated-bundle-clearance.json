@@ -1,0 +1,16 @@
+{
+  "rear_bundle_mm": [
+    [
+      55,
+      105,
+      35.7
+    ],
+    [
+      130,
+      110,
+      38.2
+    ]
+  ],
+  "interferences": [],
+  "assumed_not_measured": true
+}

@@ -1,0 +1,77 @@
+{
+  "tests": [
+    {
+      "corridor": "Green terminal -Y plug wire approach",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "corridor": "Green terminal -Y plug wire approach",
+      "part": "Click4999_REMOVABLE_PRINTED_RETAINER_M2x8/Click4999_REMOVABLE_PRINTED_RETAINER_M2x8",
+      "overlap_mm3": 0
+    },
+    {
+      "corridor": "Green terminal screw approach -X",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "corridor": "New front M2 screwdriver",
+      "part": "Enclosure_Base/Enclosure_Base",
+      "overlap_mm3": 0
+    }
+  ],
+  "interferences": [],
+  "screw_alignment": [
+    {
+      "body": "base",
+      "screw": "front",
+      "axis_yz_mm": [
+        5,
+        60.5
+      ],
+      "offset_mm": 7.105427357601002e-15
+    },
+    {
+      "body": "base",
+      "screw": "rear",
+      "axis_yz_mm": [
+        71.126,
+        60.5
+      ],
+      "offset_mm": 7.105427357601002e-15
+    },
+    {
+      "body": "retainer",
+      "screw": "front",
+      "axis_yz_mm": [
+        5,
+        60.5
+      ],
+      "offset_mm": 7.105427357601002e-15
+    },
+    {
+      "body": "retainer",
+      "screw": "rear",
+      "axis_yz_mm": [
+        71.126,
+        60.5
+      ],
+      "offset_mm": 7.105427357601002e-15
+    },
+    {
+      "body": "nominal front screw model",
+      "screw": "front",
+      "axis_yz_mm": [
+        5,
+        60.5
+      ],
+      "offset_mm": 0.0
+    }
+  ],
+  "nominal_terminal_approach_mm": 17,
+  "component_and_pin_pose_unchanged": true,
+  "maximum_source_pose_change_mm": 0.0,
+  "actual_wire_plug_and_tool_unmeasured": true,
+  "health": []
+}

@@ -1,0 +1,61 @@
+{
+  "document": "ZeroTrustUSB_C15_Mechanical_Drawing",
+  "id": "urn:adsk.wipprod:dm.lineage:HuNoXnpKRzaUNEx4vQy8gQ",
+  "source_board_mm": [
+    25.4,
+    17.78,
+    1.57
+  ],
+  "sensor_component_face": "Down into enclosure",
+  "header": "Down, exposed; nominal removable 1x5 plug",
+  "mounts": "Four integral lid bosses, D4 outer, D1.6 blind pilot; nominal M2x6 screws with4.43mm engagement",
+  "mount_axes_mm": [
+    [
+      47.04,
+      93.54
+    ],
+    [
+      67.36,
+      93.54
+    ],
+    [
+      47.04,
+      106.24
+    ],
+    [
+      67.36,
+      106.24
+    ]
+  ],
+  "PCB_bottom_top_mm": [
+    63.93,
+    65.5
+  ],
+  "post_length_mm": 9.5,
+  "suppressed_optical_features": [
+    "VEML7700_Right_QT_Cable_Access_Slot",
+    "VEML7700_Left_QT_Cable_Access_Slot",
+    "VEML7700_Integral_Occluder_45deg_Print_Ramp",
+    "VEML7700_Integral_Rear_Seam_Occluder",
+    "VEML7700_Seam_Channel_Opening_Through_Chamber_And_Lip",
+    "VEML7700_Seam_Channel_Floor_Stops_Before_Occluder",
+    "VEML7700_Seam_Channel_Right",
+    "VEML7700_Seam_Channel_Left",
+    "VEML7700_Integral_Optical_Chamber_Rear",
+    "VEML7700_Integral_Optical_Chamber_Front",
+    "VEML7700_Integral_Optical_Chamber_Right",
+    "VEML7700_Integral_Optical_Chamber_Left"
+  ],
+  "hidden_retired_masks": [
+    "HARDWARE_VEML7700_OPAQUE_SEAL_0p25_COMPRESSED_NOMINAL_NOT_FOR_PRINT",
+    "HARDWARE_VEML7700_OPAQUE_LED_TAPE_COVER_NOMINAL_NOT_FOR_PRINT",
+    "HARDWARE_VEML7700_RIGHT_UNUSED_QT_OPAQUE_BLANK_NOMINAL_NOT_FOR_PRINT",
+    "HARDWARE_VEML7700_LEFT_USED_QT_WIRE_SEAL_NOMINAL_NOT_FOR_PRINT",
+    "HARDWARE_VEML7700_FORMED_OPAQUE_BACKING_NOMINAL_NOT_FOR_PRINT",
+    "HARDWARE_VEML7700_5PIN_OPAQUE_SOFT_COLLAR_NOMINAL_NOT_FOR_PRINT",
+    "HARDWARE_VEML7700_LEFT_UNUSED_QT_OPAQUE_BLANK_NOMINAL_NOT_FOR_PRINT"
+  ],
+  "optical_isolation_requested": false,
+  "firmware_electronics_untouched": true,
+  "health": []
+}

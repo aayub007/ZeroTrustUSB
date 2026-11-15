@@ -1,0 +1,1638 @@
+{
+  "stage": "mounts",
+  "tests": [
+    {
+      "test": "Final base vs model",
+      "part": "Removable_Lid/Removable_Lid",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit2050_Display_SOURCE_BASED_NoCompleteSTEP/Adafruit2050_PCB_ExactOutline_NominalThickness",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit2050_Display_SOURCE_BASED_NoCompleteSTEP/Adafruit2050_LCD_DatasheetModel_StackUnverified",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "RFID_RC522_COMMUNITY_STEP_59p9x39p2_NOT_VERIFIED_SUNFOUNDER/Body1",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_2130_PAM8302_STEP_ConnectorHeightsUnverified/Body1",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "SPEAKER_DWEII_B0D7SC3ZFG_15x10x3p5_LISTING_ENVELOPE/SPEAKER_DWEII_B0D7SC3ZFG_15x10x3p5_LISTING_ENVELOPE",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "PAM8302_Output_Terminal_CAD_Footprint_ASSUMED_HeightAndPorts/Source_7x7mm_Footprint_Assumed_Terminal_Height",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "PAM8302_Output_Terminal_CAD_Footprint_ASSUMED_HeightAndPorts/Body2",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "PAM8302_Output_Terminal_CAD_Footprint_ASSUMED_HeightAndPorts/Body3",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Speaker_Red_Lead_VO_PLUS_InsulationOD_UNMEASURED/Body2",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Speaker_Red_Lead_VO_PLUS_InsulationOD_UNMEASURED/Body3",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Speaker_Black_Lead_VO_MINUS_NOT_GND_InsulationOD_UNMEASURED/Body2",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Speaker_Black_Lead_VO_MINUS_NOT_GND_InsulationOD_UNMEASURED/Body3",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body1",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body2",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body3",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body4",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body5",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body6",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body7",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body8",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body9",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body10",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body11",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body12",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body13",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body14",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body15",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body16",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body17",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body18",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body19",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body20",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body21",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body22",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body23",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body24",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body25",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body26",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body27",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body28",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body29",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body30",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body31",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body32",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body33",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body34",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body35",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body36",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body37",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body38",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body39",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body40",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body41",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body42",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body43",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body44",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body45",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body46",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body47",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body48",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body49",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body50",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body51",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body52",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body53",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body54",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body55",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body56",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body57",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body58",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body59",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body60",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body61",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body62",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body63",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body64",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body65",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body66",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body67",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body68",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body69",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body70",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body71",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body72",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body73",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body74",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body75",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body76",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body77",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body78",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body79",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body80",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body81",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body82",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body83",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body84",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body85",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body86",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body87",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body88",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body89",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body90",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body91",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body92",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body93",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body94",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body95",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body96",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body97",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body98",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body99",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body100",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body101",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_Adafruit_5858_STEP_RevisionAndInstalledHeadersUnverified/Body102",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body2",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body3",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body4",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body5",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body6",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body7",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body8",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body9",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body10",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body11",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body12",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Body13",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (1)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (2)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (3)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (4)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (5)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified/Adafruit1643_RGB12_SOURCE_BASED_PCB_Verified_LED_PackageHeightsUnverified (6)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/Black_Moulded_Housing_Profile_UNVERIFIED",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/USB_A_Female_Shell_Illustrative_Not_Exact_Connector",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/USB_Female_Insulating_Tongue_Illustrative",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/Fixed_Terminal_Header_ASSUMED",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/Terminal_Screw_1_Illustrative",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/Terminal_Screw_2_Illustrative",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/Terminal_Screw_3_Illustrative",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/Terminal_Screw_4_Illustrative",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/Terminal_Screw_5_Illustrative",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/USB_Contact_1_Illustrative_No_Wiring",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/USB_Contact_2_Illustrative_No_Wiring",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/USB_Contact_3_Illustrative_No_Wiring",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "USB_A_Female_Terminal_Adapter_VISUAL_RECONSTRUCTION_FIT_UNVERIFIED/USB_Contact_4_Illustrative_No_Wiring",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/5871_PCB_20p32x22p86_R2p54_SOURCE_CAD",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (1)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (2)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (3)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (4)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (5)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (6)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (7)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (8)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (9)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (10)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (11)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (12)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (13)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (14)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (15)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (16)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_Plated_Pad (17)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (1)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (2)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (3)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (4)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (5)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (6)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (7)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (8)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (9)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (10)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (11)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (12)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (13)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (14)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (15)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (16)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (17)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (18)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (19)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (20)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (21)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (22)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (23)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (24)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (25)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (26)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (27)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (28)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (29)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (30)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (31)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (32)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (33)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (34)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (35)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (36)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (37)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (38)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (39)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (40)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (41)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (42)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (43)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (44)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (45)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (46)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (47)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (48)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Source_SMD_Pad (49)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Body70",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Body71",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Body72",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Body73",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Body74",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/Body75",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/capacitors_Source_XY_Nominal_Body",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/capacitors_Source_XY_Nominal_Body (1)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/capacitors_Source_XY_Nominal_Body (2)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/capacitors_Source_XY_Nominal_Body (3)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/U1_Source_XY_Nominal_Body",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/U2_Source_XY_Nominal_Body",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit5871_TS3USB30_SOURCE_CAD_Matched_USB_C_STEP_OtherHeightsNominal/D1_Source_XY_Nominal_Body",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body1",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body2",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body3",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body4",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body5",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body6",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body7",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body8",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body9",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body10",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body11",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body12",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body13",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body14",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body15",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body16",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body17",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body18",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body19",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body20",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body21",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body22",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body23",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body24",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body25",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body26",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body27",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body28",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body29",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body30",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body31",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body32",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body33",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body34",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body35",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body36",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body37",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body38",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body39",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body40",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body41",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body42",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body43",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body44",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body45",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body46",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body47",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body48",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body49",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body50",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body51",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body52",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body53",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body54",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body55",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body56",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body57",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body58",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body59",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body60",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body61",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body62",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body63",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body64",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body65",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body66",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "MFR_MIKROE_4999_Current_Limit_5_STEP_v101/Body67",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body1",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body2",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body3",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body4",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body5",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body6",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body7",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body8",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body9",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body10",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body11",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body12",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body13",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body14",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body15",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body16",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body17",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body18",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body19",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Body20",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Adafruit904_INA219_QT_MFR_STEP_TerminalHeightNominal_RevisionUnconfirmed",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Adafruit904_INA219_QT_MFR_STEP_TerminalHeightNominal_RevisionUnconfirmed (1)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Adafruit904_INA219_STEMMA_QT_MFR_STEP_TerminalHeightNominal/Adafruit904_INA219_QT_MFR_STEP_TerminalHeightNominal_RevisionUnconfirmed (2)",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Final base vs model",
+      "part": "Pololu3729_TPS2116_usb09b_OFFICIAL_STEP/Body1",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "PCB vs base",
+      "part": "Enclosure_Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Bare PCB initial lift 1mm",
+      "part": "Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Bare PCB initial lift 4mm",
+      "part": "Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Bare PCB initial lift 8mm",
+      "part": "Base",
+      "overlap_mm3": 0
+    },
+    {
+      "test": "Bare PCB initial lift 12mm",
+      "part": "Base",
+      "overlap_mm3": 0
+    }
+  ],
+  "interferences": [],
+  "health": [],
+  "actual_headers_plugs_populated_PCB_unmeasured": true
+}
